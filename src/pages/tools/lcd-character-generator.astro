@@ -2,9 +2,26 @@
 import Base from '@layouts/Base.astro';
 import Page from '@layouts/Page.astro';
 import CharGenerator from '@components/tools/CharGenerator.jsx';
+
+const title = 'LCD Custom Character Generator (5x8 HD44780) — Arduino & C Code';
+const description =
+  'Free online 5x8 pixel matrix designer for HD44780 16x2 and 20x4 character LCD displays. Draw custom glyphs and export Arduino byte arrays and C hex code instantly.';
 ---
 
-<Base meta_title="LCD Character Generator">
+<Base meta_title={title} description={description} image="/images/tools/lcd-generator.jpg" hideHero={true}>
+  <script
+    type="application/ld+json"
+    set:html={JSON.stringify({
+      '@context': 'https://schema.org',
+      '@type': 'WebApplication',
+      name: 'LCD Custom Character Generator',
+      description,
+      url: 'https://begemotik.ee/tools/lcd-character-generator/',
+      applicationCategory: 'DeveloperApplication',
+      operatingSystem: 'Any (Web Browser)',
+      offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+    })}
+  ></script>
   <Page title="LCD Character Generator">
     <h2>LCD Custom Character Generator</h2>
     <p>Create custom characters for 5x8 LCD displays. Click pixels to design your character and get the C code.</p>

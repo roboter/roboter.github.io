@@ -26,7 +26,19 @@ export default defineConfig({
       wrap: false,
     },
   },
-  integrations: [sitemap(), robotsTxt(), react(), mdx()],
+  integrations: [
+    sitemap({
+      filter: (page) =>
+        !page.includes('/lottiepage/') &&
+        !page.includes('/react/') &&
+        !page.includes('/404') &&
+        page !== 'https://begemotik.ee/circuitflow/' &&
+        page !== 'https://begemotik.ee/pulse/',
+    }),
+    robotsTxt(),
+    react(),
+    mdx(),
+  ],
   vite: {
     server: {
       watch: {

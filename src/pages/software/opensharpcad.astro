@@ -11,9 +11,25 @@ const pageDescription =
   title={pageTitle}
   meta_title={pageTitle}
   description={pageDescription}
+  image="/opensharpcad/main-ide.png"
   hideHero={true}
   hideVideos={true}
   fullWidth={false}
 >
+  <script
+    type="application/ld+json"
+    set:html={JSON.stringify({
+      '@context': 'https://schema.org',
+      '@type': 'SoftwareApplication',
+      name: 'OpenSharpCAD',
+      description: pageDescription,
+      url: 'https://begemotik.ee/software/opensharpcad/',
+      image: 'https://begemotik.ee/opensharpcad/main-ide.png',
+      applicationCategory: 'DesignApplication',
+      operatingSystem: 'Windows, macOS, Linux',
+      softwareVersion: '0.0.1',
+      offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+    })}
+  ></script>
   <OpenSharpCADPage client:load />
 </Base>

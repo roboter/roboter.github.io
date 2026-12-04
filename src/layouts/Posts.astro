@@ -41,7 +41,7 @@ type PostType = {
             height={270}
             decoding="async"
             loading={index < 3 ? 'eager' : 'lazy'}
-            fetchpriority={index === 0 ? 'high' : 'auto'}
+            fetchpriority={index === 0 ? 'high' : undefined}
           />
         </a>
       )}

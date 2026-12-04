@@ -16,6 +16,7 @@ import {
   Zap,
 } from 'lucide-react';
 import { softwareProjects } from '../../data/software';
+import { getThumbSrc } from '@utils/thumb';
 
 const pageTitle = 'Software & Desktop Applications — Robby roboter';
 const pageDescription =
@@ -50,7 +51,7 @@ const pageDescription =
 
     {/* SOFTWARE CARDS GRID */}
     <div class="space-y-10 max-w-4xl mx-auto">
-      {softwareProjects.map((software) => (
+      {softwareProjects.map((software, softwareIdx) => (
         <article
           key={software.id}
           class="rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900/80 shadow-lg hover:shadow-xl transition-all duration-300 overflow-hidden flex flex-col md:flex-row group"
@@ -70,10 +71,14 @@ const pageDescription =
                 />
               ) : (
                 <img
-                  src={software.previewImage}
+                  src={getThumbSrc(software.previewImage)}
                   alt={`${software.title} interface preview`}
+                  width={480}
+                  height={270}
+                  decoding="async"
                   class="w-full h-full object-cover object-top transition-transform duration-500 group-hover/img:scale-105"
-                  loading="lazy"
+                  loading={softwareIdx === 0 ? 'eager' : 'lazy'}
+                  fetchpriority={softwareIdx === 0 ? 'high' : undefined}
                 />
               )}
               <div class="absolute inset-0 bg-gradient-to-t from-zinc-950/80 via-transparent to-transparent md:bg-gradient-to-r md:from-transparent md:to-zinc-900/40 pointer-events-none"></div>

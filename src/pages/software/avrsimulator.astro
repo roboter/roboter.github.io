@@ -11,9 +11,25 @@ const pageDescription =
   title={pageTitle}
   meta_title={pageTitle}
   description={pageDescription}
+  image="/avrsimulator/main-window.png"
   hideHero={true}
   hideVideos={true}
   fullWidth={false}
 >
+  <script
+    type="application/ld+json"
+    set:html={JSON.stringify({
+      '@context': 'https://schema.org',
+      '@type': 'SoftwareApplication',
+      name: 'AVR Simulator',
+      description: pageDescription,
+      url: 'https://begemotik.ee/software/avrsimulator/',
+      image: 'https://begemotik.ee/avrsimulator/main-window.png',
+      applicationCategory: 'DeveloperApplication',
+      operatingSystem: 'Windows',
+      softwareVersion: '0.1',
+      offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+    })}
+  ></script>
   <AVRSimulatorPage client:load />
 </Base>

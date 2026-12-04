@@ -38,8 +38,14 @@ const {
 } = Astro.props;
 
 const siteUrl = config.site.base_url.replace(/\/+$/, '');
-const cleanPath = Astro.url.pathname.replace(/^\/+/, '');
-const canonicalUrl = canonical ? canonical : cleanPath ? `${siteUrl}/${cleanPath}` : `${siteUrl}/`;
+const cleanPath = Astro.url.pathname.replace(/^\/+|\/+$/g, '');
+const canonicalUrl = canonical
+  ? canonical
+  : cleanPath
+    ? cleanPath.includes('.')
+      ? `${siteUrl}/${cleanPath}`
+      : `${siteUrl}/${cleanPath}/`
+    : `${siteUrl}/`;
 
 const siteTitle = config.site.title || 'Robby roboter Blog';
 const rawTitle = meta_title || title || siteTitle;
@@ -52,7 +58,7 @@ const resolvedOgImage = image
   ? image.startsWith('http')
     ? image
     : `${siteUrl}${image.startsWith('/') ? '' : '/'}${image}`
-  : `${siteUrl}/blog-placeholder.jpg`;
+  : `${siteUrl}/images/begemotik-preview.png`;
 ---
 
 <!doctype html>
@@ -67,13 +73,21 @@ const resolvedOgImage = image
     ></script>
     <!-- favicon -->
     <link rel="shortcut icon" href={config.site.favicon} />
-    <!-- fonts -->
+    <!-- fonts (non-blocking) -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
+      rel="preload"
       href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,400;0,500;0,600;1,400&display=swap"
-      rel="stylesheet"
+      as="style"
+      onload="this.onload=null;this.rel='stylesheet'"
     />
+    <noscript>
+      <link
+        href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,400;0,500;0,600;1,400&display=swap"
+        rel="stylesheet"
+      />
+    </noscript>
     <!-- theme meta -->
     <meta name="theme-name" content="bookworm-light-astro" />
     <meta name="msapplication-TileColor" content="#000000" />

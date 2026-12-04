@@ -11,9 +11,25 @@ const pageDescription =
   title={pageTitle}
   meta_title={pageTitle}
   description={pageDescription}
+  image="/images/pulse/ui.png"
   hideHero={true}
   hideVideos={true}
   fullWidth={false}
 >
+  <script
+    type="application/ld+json"
+    set:html={JSON.stringify({
+      '@context': 'https://schema.org',
+      '@type': 'SoftwareApplication',
+      name: 'Pulse Wallpaper Changer',
+      description: pageDescription,
+      url: 'https://begemotik.ee/software/pulse/',
+      image: 'https://begemotik.ee/images/pulse/ui.png',
+      applicationCategory: 'UtilitiesApplication',
+      operatingSystem: 'Windows 7, Windows 8, Windows 10, Windows 11',
+      softwareVersion: '0.0.1',
+      offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+    })}
+  ></script>
   <PulsePage client:load />
 </Base>

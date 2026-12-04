@@ -2,9 +2,26 @@
 import Base from '@layouts/Base.astro';
 import Page from '@layouts/Page.astro';
 import LabelGenerator from '@components/tools/LabelGenerator.jsx';
+
+const title = 'Electronic Component Label Generator — QR Code & SVG Export';
+const description =
+  'Design printable drawer labels for SMD and through-hole electronic components with dynamic QR codes, custom fields, and crisp vector SVG export.';
 ---
 
-<Base meta_title="Component Label Generator">
+<Base meta_title={title} description={description} image="/images/tools/label-generator.jpg" hideHero={true}>
+  <script
+    type="application/ld+json"
+    set:html={JSON.stringify({
+      '@context': 'https://schema.org',
+      '@type': 'WebApplication',
+      name: 'Component Label Generator',
+      description,
+      url: 'https://begemotik.ee/tools/label-generator/',
+      applicationCategory: 'UtilitiesApplication',
+      operatingSystem: 'Any (Web Browser)',
+      offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+    })}
+  ></script>
   <Page title="Component Label Generator">
     <p>Create custom labels with QR code, dynamic properties, and export to SVG.</p>
     <LabelGenerator client:load />
