@@ -1,8 +1,735 @@
 [
   {
+    "title": "UDOO NEO",
+    "description": "",
+    "videoId": "_SZTSxJ31VM",
+    "channelId": "UCBHWZ3DA4f7c1eKFUC4f1cA",
+    "channelTitle": "Robby roboter",
+    "channelUrl": "https://www.youtube.com/channel/UCBHWZ3DA4f7c1eKFUC4f1cA",
+    "published": "12/9/2026",
+    "views": "156 views",
+    "thumbnails": {
+      "default": {
+        "url": "https://i.ytimg.com/vi/_SZTSxJ31VM/default.jpg",
+        "width": 120,
+        "height": 90
+      },
+      "medium": {
+        "url": "https://i.ytimg.com/vi/_SZTSxJ31VM/mqdefault.jpg",
+        "width": 320,
+        "height": 180
+      },
+      "high": {
+        "url": "https://i4.ytimg.com/vi/_SZTSxJ31VM/hqdefault.jpg",
+        "width": 480,
+        "height": 360
+      }
+    },
+    "tags": [
+      "Electronics"
+    ],
+    "categories": [
+      "electronics"
+    ],
+    "isShort": true
+  },
+  {
+    "title": "UDOO NEO in 2026: Powerful Dual-Core SBC or Software Nightmare?",
+    "description": "SECO (the company behind UDOO) sent me the UDOO NEO single-board computer to test and review. It packs an NXP i.MX 6SoloX processor with both a 1 GHz ARM Cortex-A9 (running Linux) and a 200 MHz Cortex-M4 (Arduino-compatible) on the same chip — plus built-in 9-axis motion sensors, Wi-Fi, Bluetooth, and Ethernet.\n\nI promised an honest review, so in this video I cover both what's great about the hardware and every real-world roadblock I hit getting it running: 3.3V-only logic warnings, Arduino shield clearance issues, a broken Web Control Panel &amp; 404 tutorials, Wi-Fi GUI bugs, Arduino IDE out-of-memory crashes, a broken M4 firmware uploader (which I had to disassemble and fix with Gemini), and getting /dev/ttyMCC working in the Arduino Serial Monitor.\n\n📝 Full written guide &amp; fixes (M4 uploader patch + /dev/ttyMCC in Arduino IDE):\nhttps://begemotik.ee\n\n🔌 Arduino Shields Documentation &amp; Schematics (OPEN-SMART Rich Shield TWO, etc.):\nhttps://github.com/roboter/hardware\n\n💡 Got a project idea for the UDOO NEO? Drop it in the comments — I'd love to build something with this board next!\n\n⏱️ Chapters\n00:00 Intro SECO Sent Me the UDOO NEO\n00:30 Hardware Specs Overview and 3.3V Warning\n01:15 UDOO Website Configurations and Projects\n04:15 Documentation M4 Boot Process and Flashing UDOObuntu\n07:00 Unboxing and Hardware Tour\n07:45 Testing Arduino Shields 5V vs 3.3V and Fitment Issue\n11:45 USB Connection and Web Control Panel Tour\n15:15 VNC Desktop WiFi Bug and Arduino IDE Memory Crash\n17:00 M4 Sketch Upload Failure and Fixing It with Gemini\n19:00 Fixing Serial Communication in Minicom and Arduino IDE\n22:45 Blog Post Final Verdict and Project Ideas\n\n\n🔧 Key Specs Covered\n• SoC: NXP i.MX 6SoloX (1 GHz Cortex-A9 + 200 MHz Cortex-M4 with RPMsg shared memory)\n• Sensors: 9-axis motion sensors (accelerometer, magnetometer, gyroscope)\n• Connectivity: Wi-Fi, Bluetooth 4.0, Fast Ethernet (varies by Basic / Extended / Full)\n• Logic Level: 3.3V ONLY on all I/O pins (watch out with 5V Arduino shields!)\n• OS Tested: UDOObuntu Beta 1 Desktop",
+    "videoId": "UVaZg-Dcz8U",
+    "channelId": "UCBHWZ3DA4f7c1eKFUC4f1cA",
+    "channelTitle": "Robby roboter",
+    "channelUrl": "https://www.youtube.com/channel/UCBHWZ3DA4f7c1eKFUC4f1cA",
+    "published": "12/8/2026",
+    "views": "21 views",
+    "thumbnails": {
+      "default": {
+        "url": "https://i.ytimg.com/vi/UVaZg-Dcz8U/default.jpg",
+        "width": 120,
+        "height": 90
+      },
+      "medium": {
+        "url": "https://i.ytimg.com/vi/UVaZg-Dcz8U/mqdefault.jpg",
+        "width": 320,
+        "height": 180
+      },
+      "high": {
+        "url": "https://i2.ytimg.com/vi/UVaZg-Dcz8U/hqdefault.jpg",
+        "width": 480,
+        "height": 360
+      }
+    },
+    "tags": [
+      "Arduino",
+      "Shield",
+      "Linux",
+      "DIY",
+      "Review",
+      "Tutorial"
+    ],
+    "categories": [
+      "arduino",
+      "embedded",
+      "electronics"
+    ],
+    "isShort": false
+  },
+  {
+    "title": "#msp430",
+    "description": "",
+    "videoId": "fC7PxDE-R6M",
+    "channelId": "UCBHWZ3DA4f7c1eKFUC4f1cA",
+    "channelTitle": "Robby roboter",
+    "channelUrl": "https://www.youtube.com/channel/UCBHWZ3DA4f7c1eKFUC4f1cA",
+    "published": "12/5/2026",
+    "views": "27 views",
+    "thumbnails": {
+      "default": {
+        "url": "https://i.ytimg.com/vi/fC7PxDE-R6M/default.jpg",
+        "width": 120,
+        "height": 90
+      },
+      "medium": {
+        "url": "https://i.ytimg.com/vi/fC7PxDE-R6M/mqdefault.jpg",
+        "width": 320,
+        "height": 180
+      },
+      "high": {
+        "url": "https://i3.ytimg.com/vi/fC7PxDE-R6M/hqdefault.jpg",
+        "width": 480,
+        "height": 360
+      }
+    },
+    "tags": [
+      "Msp430"
+    ],
+    "categories": [
+      "electronics"
+    ],
+    "isShort": true
+  },
+  {
+    "title": "#udoo neo",
+    "description": "",
+    "videoId": "sDc93pZMihE",
+    "channelId": "UCBHWZ3DA4f7c1eKFUC4f1cA",
+    "channelTitle": "Robby roboter",
+    "channelUrl": "https://www.youtube.com/channel/UCBHWZ3DA4f7c1eKFUC4f1cA",
+    "published": "12/4/2026",
+    "views": "778 views",
+    "thumbnails": {
+      "default": {
+        "url": "https://i.ytimg.com/vi/sDc93pZMihE/default.jpg",
+        "width": 120,
+        "height": 90
+      },
+      "medium": {
+        "url": "https://i.ytimg.com/vi/sDc93pZMihE/mqdefault.jpg",
+        "width": 320,
+        "height": 180
+      },
+      "high": {
+        "url": "https://i4.ytimg.com/vi/sDc93pZMihE/hqdefault.jpg",
+        "width": 480,
+        "height": 360
+      }
+    },
+    "tags": [
+      "Udoo"
+    ],
+    "categories": [
+      "electronics"
+    ],
+    "isShort": true
+  },
+  {
+    "title": "I wanna seat at home and play with #msp430",
+    "description": "",
+    "videoId": "osLfM-fRn_k",
+    "channelId": "UCBHWZ3DA4f7c1eKFUC4f1cA",
+    "channelTitle": "Robby roboter",
+    "channelUrl": "https://www.youtube.com/channel/UCBHWZ3DA4f7c1eKFUC4f1cA",
+    "published": "12/4/2026",
+    "views": "1,112 views",
+    "thumbnails": {
+      "default": {
+        "url": "https://i.ytimg.com/vi/osLfM-fRn_k/default.jpg",
+        "width": 120,
+        "height": 90
+      },
+      "medium": {
+        "url": "https://i.ytimg.com/vi/osLfM-fRn_k/mqdefault.jpg",
+        "width": 320,
+        "height": 180
+      },
+      "high": {
+        "url": "https://i4.ytimg.com/vi/osLfM-fRn_k/hqdefault.jpg",
+        "width": 480,
+        "height": 360
+      }
+    },
+    "tags": [
+      "Msp430"
+    ],
+    "categories": [
+      "electronics"
+    ],
+    "isShort": true
+  },
+  {
+    "title": "I Built a PCB Editor with Bezier Curve Copper Traces! 🔥 #shorts #pcb #electronics",
+    "description": "I saved the best for last — my own cross-platform PCB layout editor, **CircuitFlow.NET v1.0.3**! 🔥⚡\n\nThe killer feature of CircuitFlow is routing copper traces with smooth **Bezier curves** instead of rigid 45-degree straight segments — and every trace is glued to component pins. Drag any IC or connector across the board, and all connected Bezier traces dynamically flex and rebuild in real time!\n\nWhat is inside CircuitFlow.NET:\n• Cross-platform vector canvas built with .NET 10, C# 13, SkiaSharp, .NET MAUI, and WebAssembly (runs natively on Windows, macOS, iPad, and right in your browser!)\n• Built-in footprint library (DIP-8/14/16, resistors, capacitors, LEDs, Arduino headers) plus a custom footprint editor\n• Real-time Design Rule Checking (DRC) and a clean, human-readable JSON project format (Git-friendly and scriptable)\n• Direct manufacturing export to Gerber RS-274X, CNC milling GRBL G-code, and vector SVG\n\nTry it in your browser (WASM) or download CircuitFlow.NET:\n👉 https://begemotik.ee/software/circuitflow/\n\nSubscribe for deep-dive videos on each of the 5 projects!\n\n#shorts #circuitflow #pcb #pcbdesign #electronics #csharp #dotnet #skiasharp #maui #webassembly #hardware #arduino #opensource #coding",
+    "videoId": "G9o2eESePgo",
+    "channelId": "UCBHWZ3DA4f7c1eKFUC4f1cA",
+    "channelTitle": "Robby roboter",
+    "channelUrl": "https://www.youtube.com/channel/UCBHWZ3DA4f7c1eKFUC4f1cA",
+    "published": "11/29/2026",
+    "views": "149 views",
+    "thumbnails": {
+      "default": {
+        "url": "https://i.ytimg.com/vi/G9o2eESePgo/default.jpg",
+        "width": 120,
+        "height": 90
+      },
+      "medium": {
+        "url": "https://i.ytimg.com/vi/G9o2eESePgo/mqdefault.jpg",
+        "width": 320,
+        "height": 180
+      },
+      "high": {
+        "url": "https://i4.ytimg.com/vi/G9o2eESePgo/hqdefault.jpg",
+        "width": 480,
+        "height": 360
+      }
+    },
+    "tags": [
+      "Shorts",
+      "PCB",
+      "Electronics",
+      "Circuitflow",
+      "Pcbdesign",
+      "Csharp",
+      "Dotnet",
+      "Skiasharp",
+      "Maui",
+      "Webassembly",
+      "Hardware",
+      "Arduino",
+      "Opensource",
+      "Coding",
+      "NeoPixel",
+      "DIY"
+    ],
+    "categories": [
+      "arduino",
+      "pcb",
+      "electronics"
+    ],
+    "isShort": true
+  },
+  {
+    "title": "Code-First 3D CAD in C# with LINQ Queries — OpenSharpCAD! 🔥 #shorts #csharp #dotnet",
+    "description": "Code-first 3D CAD written in C# — meet **OpenSharpCAD v0.0.1**! 🔥\n\nIf you know OpenSCAD, you already get the idea: describe 3D parts directly in code. Projects like this exist in JavaScript and Python, but until now, there was nothing quite like this in **C# (.NET 10 / C# 13 + Roslyn + OpenGL)**.\n\nWhat makes OpenSharpCAD special:\n• Natural CSG boolean algebra in C#: `+` for union, `-` for difference, and `*` for intersection\n• **LINQ for 3D Topology**: query vertices and bounding edges with `.GetBoundingEdges().Where(...)`, filter by coordinates (like the right-side X axis), and attach spheres or struts directly\n• Live Roslyn compilation with instant OpenGL 3D viewport updates and full IntelliSense\n• Cross-platform desktop builds for Windows, macOS, and Linux\n\nDownload OpenSharpCAD and explore the C# examples:\n👉 https://begemotik.ee/software/opensharpcad/\n\nSubscribe to see all 5 solo-rebuilt software projects!\n\n#shorts #opensharpcad #csharp #dotnet #linq #openscad #3dcad #3dprinting #opengl #roslyn #opensource #coding",
+    "videoId": "wZ3F1GzALU4",
+    "channelId": "UCBHWZ3DA4f7c1eKFUC4f1cA",
+    "channelTitle": "Robby roboter",
+    "channelUrl": "https://www.youtube.com/channel/UCBHWZ3DA4f7c1eKFUC4f1cA",
+    "published": "11/28/2026",
+    "views": "151 views",
+    "thumbnails": {
+      "default": {
+        "url": "https://i.ytimg.com/vi/wZ3F1GzALU4/default.jpg",
+        "width": 120,
+        "height": 90
+      },
+      "medium": {
+        "url": "https://i.ytimg.com/vi/wZ3F1GzALU4/mqdefault.jpg",
+        "width": 320,
+        "height": 180
+      },
+      "high": {
+        "url": "https://i4.ytimg.com/vi/wZ3F1GzALU4/hqdefault.jpg",
+        "width": 480,
+        "height": 360
+      }
+    },
+    "tags": [
+      "Shorts",
+      "Csharp",
+      "Dotnet",
+      "Opensharpcad",
+      "Linq",
+      "OpenSCAD",
+      "3dcad",
+      "3dprinting",
+      "Opengl",
+      "Roslyn",
+      "Opensource",
+      "Coding",
+      "CAD",
+      "Linux"
+    ],
+    "categories": [
+      "electronics",
+      "embedded"
+    ],
+    "isShort": true
+  },
+  {
+    "title": "Medical device teardown",
+    "description": "",
+    "videoId": "I2PvpcRoVlY",
+    "channelId": "UCBHWZ3DA4f7c1eKFUC4f1cA",
+    "channelTitle": "Robby roboter",
+    "channelUrl": "https://www.youtube.com/channel/UCBHWZ3DA4f7c1eKFUC4f1cA",
+    "published": "11/26/2026",
+    "views": "46 views",
+    "thumbnails": {
+      "default": {
+        "url": "https://i.ytimg.com/vi/I2PvpcRoVlY/default.jpg",
+        "width": 120,
+        "height": 90
+      },
+      "medium": {
+        "url": "https://i.ytimg.com/vi/I2PvpcRoVlY/mqdefault.jpg",
+        "width": 320,
+        "height": 180
+      },
+      "high": {
+        "url": "https://i2.ytimg.com/vi/I2PvpcRoVlY/hqdefault.jpg",
+        "width": 480,
+        "height": 360
+      }
+    },
+    "tags": [
+      "Electronics"
+    ],
+    "categories": [
+      "electronics"
+    ],
+    "isShort": true
+  },
+  {
+    "title": "#UDOO NEO first boot, first problem",
+    "description": "#UDOO NEO first boot, and it already have a problem, it can’t connect to internet, there no npopup asking for wifi password.",
+    "videoId": "iyZSZ4TMC4A",
+    "channelId": "UCBHWZ3DA4f7c1eKFUC4f1cA",
+    "channelTitle": "Robby roboter",
+    "channelUrl": "https://www.youtube.com/channel/UCBHWZ3DA4f7c1eKFUC4f1cA",
+    "published": "11/26/2026",
+    "views": "61 views",
+    "thumbnails": {
+      "default": {
+        "url": "https://i.ytimg.com/vi/iyZSZ4TMC4A/default.jpg",
+        "width": 120,
+        "height": 90
+      },
+      "medium": {
+        "url": "https://i.ytimg.com/vi/iyZSZ4TMC4A/mqdefault.jpg",
+        "width": 320,
+        "height": 180
+      },
+      "high": {
+        "url": "https://i2.ytimg.com/vi/iyZSZ4TMC4A/hqdefault.jpg",
+        "width": 480,
+        "height": 360
+      }
+    },
+    "tags": [
+      "UDOO"
+    ],
+    "categories": [
+      "electronics"
+    ],
+    "isShort": true
+  },
+  {
+    "title": "Node-Based 3D CAD From a Parallel Universe — Now on Windows! ⚡ #shorts #antimony #opensource",
+    "description": "A graph-based 3D CAD tool from a parallel universe — **Antimony v0.9.7**, now ported to Windows and Linux with AI! 🔥\n\nThe original author built Antimony primarily for macOS and never shipped an official Windows build. Back in the pre-AI era, people were even offering $100 freelance bounties just to fix the C++11, Qt 5, Boost, and Python 3 dependencies and get it compiling on Windows!\n\nWith AI assistance, I built native Windows and Linux releases, fixed the broken packages, updated dependencies, and improved the 3D render quality.\n\nWhy Antimony is mind-blowing:\n• Node-graph modeling instead of traditional drafting tables — wire shapes together with live parametric sliders\n• Functional representations (Signed Distance Fields / F-Reps) and Python 3 scripting\n• Instant CSG booleans, polar arrays, and high-res STL mesh export for 3D printing\n\nDownload the Windows / Linux / macOS release:\n👉 https://begemotik.ee/software/antimony/\nOriginal upstream repo: https://github.com/mkeeter/antimony\n\nSubscribe to see all 5 solo-rebuilt software projects!\n\n#shorts #antimony #3dcad #opensource #cplusplus #qt5 #python #windows #3dprinting #ai #coding #cad",
+    "videoId": "wyL3CtrcJ2I",
+    "channelId": "UCBHWZ3DA4f7c1eKFUC4f1cA",
+    "channelTitle": "Robby roboter",
+    "channelUrl": "https://www.youtube.com/channel/UCBHWZ3DA4f7c1eKFUC4f1cA",
+    "published": "11/26/2026",
+    "views": "78 views",
+    "thumbnails": {
+      "default": {
+        "url": "https://i.ytimg.com/vi/wyL3CtrcJ2I/default.jpg",
+        "width": 120,
+        "height": 90
+      },
+      "medium": {
+        "url": "https://i.ytimg.com/vi/wyL3CtrcJ2I/mqdefault.jpg",
+        "width": 320,
+        "height": 180
+      },
+      "high": {
+        "url": "https://i4.ytimg.com/vi/wyL3CtrcJ2I/hqdefault.jpg",
+        "width": 480,
+        "height": 360
+      }
+    },
+    "tags": [
+      "Shorts",
+      "Antimony",
+      "Opensource",
+      "3dcad",
+      "Cplusplus",
+      "Qt5",
+      "Python",
+      "Windows",
+      "3dprinting",
+      "Ai",
+      "Coding",
+      "CAD",
+      "Linux"
+    ],
+    "categories": [
+      "electronics",
+      "embedded"
+    ],
+    "isShort": true
+  },
+  {
+    "title": "Got interesting board today for review #udoo #neo #singleboardcomputer  with #arduino pinout",
+    "description": "Today we’re taking a hands-on look at the UDOO Neo, an intriguing hybrid development board that bridges the gap between a full single-board computer and a microcontroller.\n\nPowered by the NXP® i.MX 6SoloX processor, it features both an ARM Cortex-A9 core running Linux or Android and an embedded Cortex-M4 core paired directly with standard Arduino-compatible pinouts. Whether you’re building robotics, IoT setups, or custom maker projects, here’s a full rundown of what this board brings to the bench.\nKey Specifications:\n\n    Processor: NXP® i.MX 6SoloX (ARM Cortex-A9 + Cortex-M4)\n    Graphics: Integrated 2D/3D graphics controller\n    Memory: Up to 1GB RAM\n    Wireless &amp; Connectivity: Wi-Fi, Bluetooth 4.0 Low Energy, Fast Ethernet\n    Storage: Onboard MicroSD card slot, 8-bit SDIO interface\n    Sensors: Integrated 9-axis motion sensors\n    Display &amp; Video: Micro HDMI, LVDS + touch (I2C), analog camera input (NTSC/PAL), 8-bit parallel camera interface\n    Audio: HDMI audio transmitter, S/PDIF &amp; I2S\n    Arduino Compatibility: Standard Arduino pin layout compatible with Arduino shields\n    I/O &amp; Expansion:\n        32 extended GPIOs (Cortex-A9 dedicated)\n        22 Arduino GPIOs (Cortex-M4 dedicated)\n        6 analog inputs\n        8x PWM, 3x I2C, 1x SPI\n    Supported OS: Ubuntu, Android\n    Power Input: 5V via Micro-USB or 6–15V DC power jack, RTC battery connector\n    Dimensions: 89 mm x 59 mm (3.50″ x 2.32″)\n\nWhat project would you build with a dual Cortex-A9 / Cortex-M4 board like this? Let me know down in the comments!\n\nDon't forget to like and subscribe for more single-board computer reviews, teardowns, and DIY electronics tutorials.\n\nWhat will #udoo with such board?\n\n#UDOONeo #SingleBoardComputer #Arduino #DIYElectronics #maker",
+    "videoId": "ts45_I9aEFI",
+    "channelId": "UCBHWZ3DA4f7c1eKFUC4f1cA",
+    "channelTitle": "Robby roboter",
+    "channelUrl": "https://www.youtube.com/channel/UCBHWZ3DA4f7c1eKFUC4f1cA",
+    "published": "11/25/2026",
+    "views": "122 views",
+    "thumbnails": {
+      "default": {
+        "url": "https://i.ytimg.com/vi/ts45_I9aEFI/default.jpg",
+        "width": 120,
+        "height": 90
+      },
+      "medium": {
+        "url": "https://i.ytimg.com/vi/ts45_I9aEFI/mqdefault.jpg",
+        "width": 320,
+        "height": 180
+      },
+      "high": {
+        "url": "https://i1.ytimg.com/vi/ts45_I9aEFI/hqdefault.jpg",
+        "width": 480,
+        "height": 360
+      }
+    },
+    "tags": [
+      "Udoo",
+      "Neo",
+      "Singleboardcomputer",
+      "Arduino",
+      "UDOONeo",
+      "SingleBoardComputer",
+      "DIYElectronics",
+      "Maker",
+      "RTC",
+      "I2C",
+      "Dev Boards",
+      "Linux",
+      "DIY",
+      "Review"
+    ],
+    "categories": [
+      "arduino",
+      "electronics",
+      "embedded"
+    ],
+    "isShort": true
+  },
+  {
+    "title": "Run Arduino Firmware Without Hardware! My C# ATmega328 Emulator 🔥 #shorts #arduino #csharp",
+    "description": "I took an open-source ATmega328 / Arduino emulator and built a full desktop UI on top of it — meet **AVR Simulator v0.1**! 🔥⚡\n\nBuilt in **C# (.NET 10 + WPF)**, AVR Simulator lets you run compiled Arduino / AVR-GCC Intel `.hex` firmware directly on your PC without any physical hardware.\n\nWhat is inside AVR Simulator:\n• Full ATmega328 opcode decoder loop with live Program Counter (PC), Stack, and SRAM tracking\n• Intel `.hex` firmware loader (drop in `Blink.hex` or any compiled AVR firmware)\n• Live GPIO pin &amp; LED visualizer for `PORTB`, `PORTC`, and `PORTD` (watch `PB5` toggle in real time!)\n• Real-time ADC &amp; DAC simulation with manual voltage sliders and a sine-wave generator\n• Single-step disassembly debugging on a non-blocking background worker\n\nDownload AVR Simulator v0.1 and view the C# source code:\n👉 https://begemotik.ee/software/avrsimulator/\n\nSubscribe to see all 5 solo-built developer tools!\n\n#shorts #arduino #avr #atmega328 #emulator #csharp #dotnet #wpf #embedded #electronics #coding #opensource",
+    "videoId": "MJGfPnvomCU",
+    "channelId": "UCBHWZ3DA4f7c1eKFUC4f1cA",
+    "channelTitle": "Robby roboter",
+    "channelUrl": "https://www.youtube.com/channel/UCBHWZ3DA4f7c1eKFUC4f1cA",
+    "published": "11/25/2026",
+    "views": "244 views",
+    "thumbnails": {
+      "default": {
+        "url": "https://i.ytimg.com/vi/MJGfPnvomCU/default.jpg",
+        "width": 120,
+        "height": 90
+      },
+      "medium": {
+        "url": "https://i.ytimg.com/vi/MJGfPnvomCU/mqdefault.jpg",
+        "width": 320,
+        "height": 180
+      },
+      "high": {
+        "url": "https://i2.ytimg.com/vi/MJGfPnvomCU/hqdefault.jpg",
+        "width": 480,
+        "height": 360
+      }
+    },
+    "tags": [
+      "Shorts",
+      "Arduino",
+      "Csharp",
+      "Avr",
+      "Atmega328",
+      "Emulator",
+      "Dotnet",
+      "Wpf",
+      "Embedded",
+      "Electronics",
+      "Coding",
+      "Opensource",
+      "NeoPixel",
+      "DIY"
+    ],
+    "categories": [
+      "arduino",
+      "electronics"
+    ],
+    "isShort": true
+  },
+  {
+    "title": "We Powered Up an Old Essilor Optical Machine... Then Tore It Apart!",
+    "description": "What happens when friends drop off a massive industrial optical lens grinding machine (an Essilor Kappa edger used for cutting glass and plastic eyeglass lenses)? Unlike EEVblog rules, we plug it in and test it first — and once error codes A00 and A94 stop the fun, we tear the entire 20 kg beast down to the bare cast-aluminum frame!\n\nInside this industrial optical machine, we uncover a serious hardware salvage goldmine:\n• Diamond lens-grinding wheels inside a illuminated water-spray chamber\n• Massive high-torque spindle motor and heavy-duty linear power supply\n• Motorized rack-and-gear door opener mechanism (perfect for an escape-room prop!)\n• Stepper motors, precision linear actuators, water valves, and a glass thickness sensor\n• Shielded industrial mainboard with socketed EPROMs\n• The &quot;Final Boss&quot;: a custom LCD display module driven by a large Xilinx FPGA\n\nChapters:\n00:00 Powering It On First (Breaking EEVblog Rules!)\n00:34 First Boot, LCD Display &amp; Diamond Wheel Chamber\n01:22 Error A00 / A94 &amp; Testing the Front Panel Buttons\n03:37 Opening the Case: Motors, Valves &amp; Lens Lift Assembly\n05:06 Motorized Door Gear Mechanism\n05:54 Huge Power Supply, Shielded Mainboard &amp; EPROMs\n06:20 Pulling the Heavy Spindle Motor &amp; 20kg Cast-Aluminum Chassis\n06:54 Stepper Motors, Linear Actuators &amp; Glass Thickness Sensor\n07:49 Final Boss: Xilinx FPGA Display Controller Board\n\nWhat would you build with these linear actuators, stepper motors, or the FPGA display? Share your project ideas in the comments!\n\nMore DIY software &amp; hardware projects: https://begemotik.ee/software/\n\n#teardown #electronics #engineering #essilor #hardware #fpga #salvage #makers #diy #optics",
+    "videoId": "Lnx0BU6aLL0",
+    "channelId": "UCBHWZ3DA4f7c1eKFUC4f1cA",
+    "channelTitle": "Robby roboter",
+    "channelUrl": "https://www.youtube.com/channel/UCBHWZ3DA4f7c1eKFUC4f1cA",
+    "published": "11/25/2026",
+    "views": "1,165 views",
+    "thumbnails": {
+      "default": {
+        "url": "https://i.ytimg.com/vi/Lnx0BU6aLL0/default.jpg",
+        "width": 120,
+        "height": 90
+      },
+      "medium": {
+        "url": "https://i.ytimg.com/vi/Lnx0BU6aLL0/mqdefault.jpg",
+        "width": 320,
+        "height": 180
+      },
+      "high": {
+        "url": "https://i1.ytimg.com/vi/Lnx0BU6aLL0/hqdefault.jpg",
+        "width": 480,
+        "height": 360
+      }
+    },
+    "tags": [
+      "Teardown",
+      "Electronics",
+      "Engineering",
+      "Essilor",
+      "Hardware",
+      "Fpga",
+      "Salvage",
+      "Makers",
+      "DIY",
+      "Optics",
+      "LCD"
+    ],
+    "categories": [
+      "electronics"
+    ],
+    "isShort": false
+  },
+  {
+    "title": "I Revived an Abandoned CodePlex Open Source App with AI Agents! 🔥 #shorts #opensource #ai",
+    "description": "I revived an old Open Source Windows utility from the CodePlex era using AI agents — meet **Pulse v0.0.1**! 🔥\n\nPulse is a lightweight, zero-install automated desktop wallpaper changer for Windows that fetches fresh, high-resolution backgrounds tailored to your exact screen resolution (4K, Ultrawide, QHD) on a schedule.\n\nWhat is inside Pulse:\n• Modular plugin providers: Wallhaven, NASA APOD, Media RSS, and local folders\n• Resolution-aware filtering so you never get blurry or stretched images\n• One-click &quot;Ban Picture&quot; in the system tray — records the hash and immediately fetches a fresh replacement\n• Multi-threaded background pre-fetching and caching for instant transitions\n• Tiny 376 KB portable build (.NET Framework 4.8 / C# WinForms, GPL-2.0)\n\nMany of the original plugins had rotted over the years, so I pointed Google Antigravity AI agents at the codebase to audit the plugins, remove dead sources, update the README, and publish a clean release on GitHub.\n\nDownload Pulse and view the source code:\n👉 https://begemotik.ee/software/pulse/\n\nSubscribe for the rest of the 5 solo-rebuilt software projects!\n\n#shorts #pulse #opensource #csharp #dotnet #windows #wallpaper #coding #ai #github #software #programming",
+    "videoId": "D2YtXuHeVh0",
+    "channelId": "UCBHWZ3DA4f7c1eKFUC4f1cA",
+    "channelTitle": "Robby roboter",
+    "channelUrl": "https://www.youtube.com/channel/UCBHWZ3DA4f7c1eKFUC4f1cA",
+    "published": "11/24/2026",
+    "views": "66 views",
+    "thumbnails": {
+      "default": {
+        "url": "https://i.ytimg.com/vi/D2YtXuHeVh0/default.jpg",
+        "width": 120,
+        "height": 90
+      },
+      "medium": {
+        "url": "https://i.ytimg.com/vi/D2YtXuHeVh0/mqdefault.jpg",
+        "width": 320,
+        "height": 180
+      },
+      "high": {
+        "url": "https://i1.ytimg.com/vi/D2YtXuHeVh0/hqdefault.jpg",
+        "width": 480,
+        "height": 360
+      }
+    },
+    "tags": [
+      "Shorts",
+      "Opensource",
+      "Ai",
+      "Pulse",
+      "Csharp",
+      "Dotnet",
+      "Windows",
+      "Wallpaper",
+      "Coding",
+      "Github",
+      "Software",
+      "Programming"
+    ],
+    "categories": [
+      "electronics"
+    ],
+    "isShort": true
+  },
+  {
+    "title": "Why AI Clones of Pro Software Only Copy 10% of the Iceberg! 🧊🔥 #shorts #ai #coding",
+    "description": "A real revolution is happening in software development right now — and the dot-com boom looks tiny compared to it. 🔥\n\nOne solo developer with AI can now clone an entire suite of pro creative apps and release them for free. Back in the day, &quot;Photoshop killers&quot; took small teams years of pure enthusiasm. Today, a single developer with AI can replicate the look of software that took millions of man-hours.\n\nSo why aren't AI clones a 100% replacement yet?\nBecause the user interface is only **10% of the iceberg**. The other **90% is hidden underwater**:\n• The core engine and data structures\n• File formats and backwards compatibility\n• Years of edge cases, performance tuning, and fixed bugs\n\nYou can't copy all of that in a single evening — even with AI. Still, the speed at which these tools are catching up is mind-blowing.\n\nSubscribe to see all 5 open-source projects I rebuilt and shipped solo with AI!\n👉 https://begemotik.ee/software/",
+    "videoId": "NUAYzDoBxMs",
+    "channelId": "UCBHWZ3DA4f7c1eKFUC4f1cA",
+    "channelTitle": "Robby roboter",
+    "channelUrl": "https://www.youtube.com/channel/UCBHWZ3DA4f7c1eKFUC4f1cA",
+    "published": "11/24/2026",
+    "views": "73 views",
+    "thumbnails": {
+      "default": {
+        "url": "https://i.ytimg.com/vi/NUAYzDoBxMs/default.jpg",
+        "width": 120,
+        "height": 90
+      },
+      "medium": {
+        "url": "https://i.ytimg.com/vi/NUAYzDoBxMs/mqdefault.jpg",
+        "width": 320,
+        "height": 180
+      },
+      "high": {
+        "url": "https://i3.ytimg.com/vi/NUAYzDoBxMs/hqdefault.jpg",
+        "width": 480,
+        "height": 360
+      }
+    },
+    "tags": [
+      "Shorts",
+      "Ai",
+      "Coding"
+    ],
+    "categories": [
+      "electronics"
+    ],
+    "isShort": true
+  },
+  {
+    "title": "Almost made it, it booted only once",
+    "description": "",
+    "videoId": "-Xkgddwc4-4",
+    "channelId": "UCBHWZ3DA4f7c1eKFUC4f1cA",
+    "channelTitle": "Robby roboter",
+    "channelUrl": "https://www.youtube.com/channel/UCBHWZ3DA4f7c1eKFUC4f1cA",
+    "published": "22.12.2025",
+    "views": "1578 views",
+    "thumbnails": {
+      "default": {
+        "url": "https://i.ytimg.com/vi/-Xkgddwc4-4/default.jpg",
+        "width": 120,
+        "height": 90
+      },
+      "medium": {
+        "url": "https://i.ytimg.com/vi/-Xkgddwc4-4/mqdefault.jpg",
+        "width": 320,
+        "height": 180
+      },
+      "high": {
+        "url": "https://i2.ytimg.com/vi/-Xkgddwc4-4/hqdefault.jpg",
+        "width": 480,
+        "height": 360
+      }
+    },
+    "tags": [
+      "Electronics"
+    ],
+    "categories": [
+      "electronics"
+    ],
+    "isShort": true
+  },
+  {
+    "title": "&quot;Thanks to #Claude and other AI tools,  programming is easier than ever!  #AI #Tech #Embedded",
+    "description": "&quot;Thanks to #Claude and other AI tools, embedded programming is easier than ever! Instead of just creating a single character, I built a full #CharacterGenerator. Check it out on my website and feel free to use it! #AI #Tech #EmbeddedProgramming",
+    "videoId": "uo-AuYLquYo",
+    "channelId": "UCBHWZ3DA4f7c1eKFUC4f1cA",
+    "channelTitle": "Robby roboter",
+    "channelUrl": "https://www.youtube.com/channel/UCBHWZ3DA4f7c1eKFUC4f1cA",
+    "published": "20.11.2025",
+    "views": "1684 views",
+    "thumbnails": {
+      "default": {
+        "url": "https://i.ytimg.com/vi/uo-AuYLquYo/default.jpg",
+        "width": 120,
+        "height": 90
+      },
+      "medium": {
+        "url": "https://i.ytimg.com/vi/uo-AuYLquYo/mqdefault.jpg",
+        "width": 320,
+        "height": 180
+      },
+      "high": {
+        "url": "https://i2.ytimg.com/vi/uo-AuYLquYo/hqdefault.jpg",
+        "width": 480,
+        "height": 360
+      }
+    },
+    "tags": [
+      "Claude",
+      "AI",
+      "Tech",
+      "Embedded",
+      "CharacterGenerator",
+      "EmbeddedProgramming"
+    ],
+    "categories": [
+      "electronics"
+    ],
+    "isShort": true
+  },
+  {
+    "title": "OpenSCAD song",
+    "description": "",
+    "videoId": "nTThphGncLc",
+    "channelId": "UCBHWZ3DA4f7c1eKFUC4f1cA",
+    "channelTitle": "Robby roboter",
+    "channelUrl": "https://www.youtube.com/channel/UCBHWZ3DA4f7c1eKFUC4f1cA",
+    "published": "20.10.2025",
+    "views": "183 views",
+    "thumbnails": {
+      "default": {
+        "url": "https://i.ytimg.com/vi/nTThphGncLc/default.jpg",
+        "width": 120,
+        "height": 90
+      },
+      "medium": {
+        "url": "https://i.ytimg.com/vi/nTThphGncLc/mqdefault.jpg",
+        "width": 320,
+        "height": 180
+      },
+      "high": {
+        "url": "https://i3.ytimg.com/vi/nTThphGncLc/hqdefault.jpg",
+        "width": 480,
+        "height": 360
+      }
+    },
+    "tags": [
+      "CAD",
+      "OpenSCAD"
+    ],
+    "categories": [
+      "electronics"
+    ],
+    "isShort": true
+  },
+  {
     "title": "Coding 3D Models Is Easier Than You Think! #OpenSCAD",
     "description": "Welcome to my quick introduction to OpenSCAD — a powerful 3D modeling program that combines coding and 3D design! In this video, I show you the basics of creating 3D and 2D objects, using transformations like translate, rotate, and scale, and working with Boolean operations like union, difference, and intersection.\n\nYou’ll also see how to highlight objects, use parametric models, and customize designs from Thingiverse. Whether you’re a beginner or just curious about OpenSCAD, this video will help you get started with coding your own 3D models.\n\nIf you enjoy this video, don’t forget to like, subscribe, and hit the bell for more 3D modeling tutorials!\n\nDownload Links / Resources:\n • OpenSCAD: https://www.openscad.org\n • Thingiverse: https://www.thingiverse.com",
-    "tags": ["OpenSCAD", "3D Printing", "CAD", "DIY", "HX711"],
+    "tags": [
+      "OpenSCAD",
+      "3D Printing",
+      "CAD",
+      "DIY",
+      "HX711"
+    ],
     "channelId": "UCBHWZ3DA4f7c1eKFUC4f1cA",
     "channelTitle": "Robby roboter",
     "channelUrl": "https://www.youtube.com/channel/UCBHWZ3DA4f7c1eKFUC4f1cA",
@@ -27,12 +754,66 @@
         "height": 360
       }
     },
-    "categories": ["electronics"]
+    "categories": [
+      "electronics"
+    ],
+    "isShort": false
+  },
+  {
+    "title": "Joystick Shield  For your new cool Arduino Projects #arduino #arduinoproject #electronics",
+    "description": "Arduino SHIELD to unleash your creativity, #JOYSTICK #display #wireless #games #nrf24",
+    "videoId": "slxiyEVNqGY",
+    "channelId": "UCBHWZ3DA4f7c1eKFUC4f1cA",
+    "channelTitle": "Robby roboter",
+    "channelUrl": "https://www.youtube.com/channel/UCBHWZ3DA4f7c1eKFUC4f1cA",
+    "published": "18.10.2025",
+    "views": "1310 views",
+    "thumbnails": {
+      "default": {
+        "url": "https://i.ytimg.com/vi/slxiyEVNqGY/default.jpg",
+        "width": 120,
+        "height": 90
+      },
+      "medium": {
+        "url": "https://i.ytimg.com/vi/slxiyEVNqGY/mqdefault.jpg",
+        "width": 320,
+        "height": 180
+      },
+      "high": {
+        "url": "https://i4.ytimg.com/vi/slxiyEVNqGY/hqdefault.jpg",
+        "width": 480,
+        "height": 360
+      }
+    },
+    "tags": [
+      "Arduino",
+      "Arduinoproject",
+      "Electronics",
+      "Joystick",
+      "Display",
+      "Wireless",
+      "Games",
+      "Nrf24",
+      "nRF",
+      "Shield"
+    ],
+    "categories": [
+      "arduino",
+      "embedded"
+    ],
+    "isShort": true
   },
   {
     "title": "Another arduino review: joystick shield v1.0",
     "description": "🚀 Explore the Arduino Joystick Shield!\nThis versatile shield features a 2-axis joystick with a built-in push button, multiple tactile buttons (A–F), and headers for I2C, serial, and analog connections. It even includes a dedicated interface for a Nokia 5110 (PCD8544) LCD display and support for the nRF24L01 wireless module, making it perfect for creating remote controls, game controllers, and interactive projects.\n\n👉 Whether you’re building a robot, wireless gamepad, or display interface, this shield is packed with possibilities.\n🎮 Watch the video for a full walkthrough and demo!\n💾 http://begemotik.ee/blog/20250525-arduino-joystik-shield/",
-    "tags": ["Arduino", "Shield", "Review", "Joystick", "LCD", "I2C"],
+    "tags": [
+      "Arduino",
+      "Shield",
+      "Review",
+      "Joystick",
+      "LCD",
+      "I2C"
+    ],
     "channelId": "UCBHWZ3DA4f7c1eKFUC4f1cA",
     "channelTitle": "Robby roboter",
     "channelUrl": "https://www.youtube.com/channel/UCBHWZ3DA4f7c1eKFUC4f1cA",
@@ -57,7 +838,11 @@
         "height": 360
       }
     },
-    "categories": ["arduino", "electronics"]
+    "categories": [
+      "arduino",
+      "electronics"
+    ],
+    "isShort": false
   },
   {
     "title": "🚀 Exploring My Collection of Development Boards – STM, Arduino, nRF, and More!",
@@ -102,794 +887,14 @@
         "height": 360
       }
     },
-    "categories": ["arduino", "stm32", "geehy", "electronics", "embedded"]
-  },
-  {
-    "title": "Stealing code? Linux keep Russian dev contribution but remove credit!",
-    "description": "Did Linux just betray its own developers? In a shocking move, the Linux Foundation erased several Russian maintainers from the list, keeping their code but stripping away their recognition. This act of political censorship goes against everything open source stands for. Is Linux now pirating code by using these contributions without credit? Where’s the justice in a license meant to empower everyone, regardless of nationality? Let’s expose the hypocrisy and demand that Linux stay true to its core principles—without political interference.",
-    "tags": ["Linux", "Open Source", "Opinion"],
-    "channelId": "UCBHWZ3DA4f7c1eKFUC4f1cA",
-    "channelTitle": "Robby roboter",
-    "channelUrl": "https://www.youtube.com/channel/UCBHWZ3DA4f7c1eKFUC4f1cA",
-    "videoId": "uciZjWyW3qM",
-    "views": "831 views",
-    "published": "11.11.2024",
-    "duration": "1:51",
-    "thumbnails": {
-      "default": {
-        "url": "https://i.ytimg.com/vi/uciZjWyW3qM/default.jpg",
-        "width": 120,
-        "height": 90
-      },
-      "medium": {
-        "url": "https://i.ytimg.com/vi/uciZjWyW3qM/mqdefault.jpg",
-        "width": 320,
-        "height": 180
-      },
-      "high": {
-        "url": "https://i2.ytimg.com/vi/uciZjWyW3qM/hqdefault.jpg",
-        "width": 480,
-        "height": 360
-      }
-    },
-    "categories": ["embedded"]
-  },
-  {
-    "title": "FREE PCBs for Your STM32 or CH32 Projects with PCBX!",
-    "description": "FREE PCBs for Your STM32 or CH32 Projects with PCBX!",
-    "tags": ["PCB", "STM32", "CH32", "PCBX", "Embedded", "WCH"],
-    "channelId": "UCBHWZ3DA4f7c1eKFUC4f1cA",
-    "channelTitle": "Robby roboter",
-    "channelUrl": "https://www.youtube.com/@robby.roboter",
-    "videoId": "Bx1xEhnN-Bg",
-    "views": "995 views",
-    "published": "1 year ago",
-    "duration": "1:27",
-    "thumbnails": {
-      "default": {
-        "url": "https://i.ytimg.com/vi/Bx1xEhnN-Bg/default.jpg",
-        "width": 120,
-        "height": 90
-      },
-      "medium": {
-        "url": "https://i.ytimg.com/vi/Bx1xEhnN-Bg/mqdefault.jpg",
-        "width": 320,
-        "height": 180
-      },
-      "high": {
-        "url": "https://i.ytimg.com/vi/Bx1xEhnN-Bg/hqdefault.jpg",
-        "width": 480,
-        "height": 360
-      }
-    },
-    "categories": ["stm32", "wch", "pcb"]
-  },
-  {
-    "title": "Quick Arduino Project: DHT11 Arduino Weather Station | Electronics DIY channel",
-    "description": "Quick Arduino Project: DHT11 Arduino Weather Station | Electronics DIY channel",
-    "tags": ["Arduino", "DHT11", "Sensor", "Weather", "DIY"],
-    "channelId": "UCBHWZ3DA4f7c1eKFUC4f1cA",
-    "channelTitle": "Robby roboter",
-    "channelUrl": "https://www.youtube.com/@robby.roboter",
-    "videoId": "Fvgn_GjVZmk",
-    "views": "950 views",
-    "published": "1 year ago",
-    "duration": "3:21",
-    "thumbnails": {
-      "default": {
-        "url": "https://i.ytimg.com/vi/Fvgn_GjVZmk/default.jpg",
-        "width": 120,
-        "height": 90
-      },
-      "medium": {
-        "url": "https://i.ytimg.com/vi/Fvgn_GjVZmk/mqdefault.jpg",
-        "width": 320,
-        "height": 180
-      },
-      "high": {
-        "url": "https://i.ytimg.com/vi/Fvgn_GjVZmk/hqdefault.jpg",
-        "width": 480,
-        "height": 360
-      }
-    },
-    "categories": ["arduino", "electronics"]
-  },
-  {
-    "title": "Mastering Liquid-crystal Displays and I2C Expansion",
-    "description": "Mastering Liquid-crystal Displays and I2C Expansion",
-    "tags": ["LCD", "I2C", "Arduino", "Display", "Tutorial"],
-    "channelId": "UCBHWZ3DA4f7c1eKFUC4f1cA",
-    "channelTitle": "Robby roboter",
-    "channelUrl": "https://www.youtube.com/@robby.roboter",
-    "videoId": "LbEu6JlpDgs",
-    "views": "192 views",
-    "published": "2 years ago",
-    "duration": "11:30",
-    "thumbnails": {
-      "default": {
-        "url": "https://i.ytimg.com/vi/LbEu6JlpDgs/default.jpg",
-        "width": 120,
-        "height": 90
-      },
-      "medium": {
-        "url": "https://i.ytimg.com/vi/LbEu6JlpDgs/mqdefault.jpg",
-        "width": 320,
-        "height": 180
-      },
-      "high": {
-        "url": "https://i.ytimg.com/vi/LbEu6JlpDgs/hqdefault.jpg",
-        "width": 480,
-        "height": 360
-      }
-    },
-    "categories": ["electronics"]
-  },
-  {
-    "title": "What should I do with all that stuff? Arduinos and more!",
-    "description": "What should I do with all that stuff? Arduinos and more!",
-    "tags": ["Arduino", "Dev Boards", "DIY"],
-    "channelId": "UCBHWZ3DA4f7c1eKFUC4f1cA",
-    "channelTitle": "Robby roboter",
-    "channelUrl": "https://www.youtube.com/@robby.roboter",
-    "videoId": "dii9vnZBbYg",
-    "views": "150 views",
-    "published": "2 years ago",
-    "duration": "7:41",
-    "thumbnails": {
-      "default": {
-        "url": "https://i.ytimg.com/vi/dii9vnZBbYg/default.jpg",
-        "width": 120,
-        "height": 90
-      },
-      "medium": {
-        "url": "https://i.ytimg.com/vi/dii9vnZBbYg/mqdefault.jpg",
-        "width": 320,
-        "height": 180
-      },
-      "high": {
-        "url": "https://i.ytimg.com/vi/dii9vnZBbYg/hqdefault.jpg",
-        "width": 480,
-        "height": 360
-      }
-    },
-    "categories": ["electronics"]
-  },
-  {
-    "title": "HAYEAR 51MP Digital Video Microscope Camera Review",
-    "description": "HAYEAR 51MP Digital Video Microscope Camera Review",
-    "tags": ["Microscope", "Review", "Tools", "Soldering"],
-    "channelId": "UCBHWZ3DA4f7c1eKFUC4f1cA",
-    "channelTitle": "Robby roboter",
-    "channelUrl": "https://www.youtube.com/@robby.roboter",
-    "videoId": "7YoFTNO0su0",
-    "views": "717 views",
-    "published": "2 years ago",
-    "duration": "7:07",
-    "thumbnails": {
-      "default": {
-        "url": "https://i.ytimg.com/vi/7YoFTNO0su0/default.jpg",
-        "width": 120,
-        "height": 90
-      },
-      "medium": {
-        "url": "https://i.ytimg.com/vi/7YoFTNO0su0/mqdefault.jpg",
-        "width": 320,
-        "height": 180
-      },
-      "high": {
-        "url": "https://i.ytimg.com/vi/7YoFTNO0su0/hqdefault.jpg",
-        "width": 480,
-        "height": 360
-      }
-    },
-    "categories": ["electronics"]
-  },
-  {
-    "title": "Custom Characters Just Got a WHOLE LOT BETTER!",
-    "description": "Custom Characters Just Got a WHOLE LOT BETTER!",
-    "tags": ["LCD", "Arduino", "Display", "Tutorial"],
-    "channelId": "UCBHWZ3DA4f7c1eKFUC4f1cA",
-    "channelTitle": "Robby roboter",
-    "channelUrl": "https://www.youtube.com/@robby.roboter",
-    "videoId": "T9Hh5K2cmZA",
-    "views": "111 views",
-    "published": "2 years ago",
-    "duration": "4:49",
-    "thumbnails": {
-      "default": {
-        "url": "https://i.ytimg.com/vi/T9Hh5K2cmZA/default.jpg",
-        "width": 120,
-        "height": 90
-      },
-      "medium": {
-        "url": "https://i.ytimg.com/vi/T9Hh5K2cmZA/mqdefault.jpg",
-        "width": 320,
-        "height": 180
-      },
-      "high": {
-        "url": "https://i.ytimg.com/vi/T9Hh5K2cmZA/hqdefault.jpg",
-        "width": 480,
-        "height": 360
-      }
-    },
-    "categories": ["electronics"]
-  },
-  {
-    "title": "SimulIDE: The Easiest Way to Prototype Your LCD Projects",
-    "description": "SimulIDE: The Easiest Way to Prototype Your LCD Projects",
-    "tags": ["SimulIDE", "LCD", "Simulation", "Arduino", "Tutorial"],
-    "channelId": "UCBHWZ3DA4f7c1eKFUC4f1cA",
-    "channelTitle": "Robby roboter",
-    "channelUrl": "https://www.youtube.com/@robby.roboter",
-    "videoId": "hfW3rGCxj0Q",
-    "views": "1 thousand views",
-    "published": "2 years ago",
-    "duration": "6:33",
-    "thumbnails": {
-      "default": {
-        "url": "https://i.ytimg.com/vi/hfW3rGCxj0Q/default.jpg",
-        "width": 120,
-        "height": 90
-      },
-      "medium": {
-        "url": "https://i.ytimg.com/vi/hfW3rGCxj0Q/mqdefault.jpg",
-        "width": 320,
-        "height": 180
-      },
-      "high": {
-        "url": "https://i.ytimg.com/vi/hfW3rGCxj0Q/hqdefault.jpg",
-        "width": 480,
-        "height": 360
-      }
-    },
-    "categories": ["electronics"]
-  },
-  {
-    "title": "Mixing Bluetooth and Digital Multimeter: Is It Worth It?",
-    "description": "Mixing Bluetooth and Digital Multimeter: Is It Worth It?",
-    "tags": ["Bluetooth", "Multimeter", "Tools", "Review"],
-    "channelId": "UCBHWZ3DA4f7c1eKFUC4f1cA",
-    "channelTitle": "Robby roboter",
-    "channelUrl": "https://www.youtube.com/@robby.roboter",
-    "videoId": "jEHxb082lDI",
-    "views": "36 views",
-    "published": "2 years ago",
-    "duration": "3:59",
-    "thumbnails": {
-      "default": {
-        "url": "https://i.ytimg.com/vi/jEHxb082lDI/default.jpg",
-        "width": 120,
-        "height": 90
-      },
-      "medium": {
-        "url": "https://i.ytimg.com/vi/jEHxb082lDI/mqdefault.jpg",
-        "width": 320,
-        "height": 180
-      },
-      "high": {
-        "url": "https://i.ytimg.com/vi/jEHxb082lDI/hqdefault.jpg",
-        "width": 480,
-        "height": 360
-      }
-    },
-    "categories": ["electronics"]
-  },
-  {
-    "title": "Milk v Duo 9$ computer",
-    "description": "Milk v Duo 9$ computer",
-    "tags": ["Milk-V", "RISC-V", "SBC", "Linux", "Embedded"],
-    "channelId": "UCBHWZ3DA4f7c1eKFUC4f1cA",
-    "channelTitle": "Robby roboter",
-    "channelUrl": "https://www.youtube.com/@robby.roboter",
-    "videoId": "rcffWcwhL-c",
-    "views": "4.4 thousand views",
-    "published": "2 years ago",
-    "duration": "16:37",
-    "thumbnails": {
-      "default": {
-        "url": "https://i.ytimg.com/vi/rcffWcwhL-c/default.jpg",
-        "width": 120,
-        "height": 90
-      },
-      "medium": {
-        "url": "https://i.ytimg.com/vi/rcffWcwhL-c/mqdefault.jpg",
-        "width": 320,
-        "height": 180
-      },
-      "high": {
-        "url": "https://i.ytimg.com/vi/rcffWcwhL-c/hqdefault.jpg",
-        "width": 480,
-        "height": 360
-      }
-    },
-    "categories": ["electronics"]
-  },
-  {
-    "title": "Learn arduino fast with this shield: Rich Shield TWO",
-    "description": "Learn arduino fast with this shield: Rich Shield TWO",
-    "tags": ["Arduino", "Shield", "Tutorial", "Beginner"],
-    "channelId": "UCBHWZ3DA4f7c1eKFUC4f1cA",
-    "channelTitle": "Robby roboter",
-    "channelUrl": "https://www.youtube.com/@robby.roboter",
-    "videoId": "T7r7coMm-Wk",
-    "views": "434 views",
-    "published": "2 years ago",
-    "duration": "7:32",
-    "thumbnails": {
-      "default": {
-        "url": "https://i.ytimg.com/vi/T7r7coMm-Wk/default.jpg",
-        "width": 120,
-        "height": 90
-      },
-      "medium": {
-        "url": "https://i.ytimg.com/vi/T7r7coMm-Wk/mqdefault.jpg",
-        "width": 320,
-        "height": 180
-      },
-      "high": {
-        "url": "https://i.ytimg.com/vi/T7r7coMm-Wk/hqdefault.jpg",
-        "width": 480,
-        "height": 360
-      }
-    },
-    "categories": ["arduino"]
-  },
-  {
-    "title": "Pico: Finally Getting Embeetle IDE Support",
-    "description": "Pico: Finally Getting Embeetle IDE Support",
-    "tags": ["Raspberry Pi Pico", "Embeetle", "IDE", "RP2040", "Embedded"],
-    "channelId": "UCBHWZ3DA4f7c1eKFUC4f1cA",
-    "channelTitle": "Robby roboter",
-    "channelUrl": "https://www.youtube.com/@robby.roboter",
-    "videoId": "uQn5PcgrL20",
-    "views": "457 views",
-    "published": "3 years ago",
-    "duration": "6:56",
-    "thumbnails": {
-      "default": {
-        "url": "https://i.ytimg.com/vi/uQn5PcgrL20/default.jpg",
-        "width": 120,
-        "height": 90
-      },
-      "medium": {
-        "url": "https://i.ytimg.com/vi/uQn5PcgrL20/mqdefault.jpg",
-        "width": 320,
-        "height": 180
-      },
-      "high": {
-        "url": "https://i.ytimg.com/vi/uQn5PcgrL20/hqdefault.jpg",
-        "width": 480,
-        "height": 360
-      }
-    },
-    "categories": ["embedded"]
-  },
-  {
-    "title": "Get Ready for the Most Advanced 8-Port Function Tester Ever!",
-    "description": "Get Ready for the Most Advanced 8-Port Function Tester Ever!",
-    "tags": ["Test Equipment", "Tools", "Review", "Electronics"],
-    "channelId": "UCBHWZ3DA4f7c1eKFUC4f1cA",
-    "channelTitle": "Robby roboter",
-    "channelUrl": "https://www.youtube.com/@robby.roboter",
-    "videoId": "njwtLtJ7tJ4",
-    "views": "126 views",
-    "published": "3 years ago",
-    "duration": "11:55",
-    "thumbnails": {
-      "default": {
-        "url": "https://i.ytimg.com/vi/njwtLtJ7tJ4/default.jpg",
-        "width": 120,
-        "height": 90
-      },
-      "medium": {
-        "url": "https://i.ytimg.com/vi/njwtLtJ7tJ4/mqdefault.jpg",
-        "width": 320,
-        "height": 180
-      },
-      "high": {
-        "url": "https://i.ytimg.com/vi/njwtLtJ7tJ4/hqdefault.jpg",
-        "width": 480,
-        "height": 360
-      }
-    },
-    "categories": ["electronics"]
-  },
-  {
-    "title": "Arduino vs STM: Which is the Better DIY Electronics?",
-    "description": "Arduino vs STM: Which is the Better DIY Electronics?",
-    "tags": ["Arduino", "STM32", "Comparison", "DIY", "Embedded"],
-    "channelId": "UCBHWZ3DA4f7c1eKFUC4f1cA",
-    "channelTitle": "Robby roboter",
-    "channelUrl": "https://www.youtube.com/@robby.roboter",
-    "videoId": "Yqu_3O_iy8M",
-    "views": "76 views",
-    "published": "3 years ago",
-    "duration": "8:56",
-    "thumbnails": {
-      "default": {
-        "url": "https://i.ytimg.com/vi/Yqu_3O_iy8M/default.jpg",
-        "width": 120,
-        "height": 90
-      },
-      "medium": {
-        "url": "https://i.ytimg.com/vi/Yqu_3O_iy8M/mqdefault.jpg",
-        "width": 320,
-        "height": 180
-      },
-      "high": {
-        "url": "https://i.ytimg.com/vi/Yqu_3O_iy8M/hqdefault.jpg",
-        "width": 480,
-        "height": 360
-      }
-    },
-    "categories": ["arduino", "electronics"]
-  },
-  {
-    "title": "Inside Embedded World 2023: Firsthand Insights from Nürnberg",
-    "description": "Inside Embedded World 2023: Firsthand Insights from Nürnberg",
-    "tags": ["Embedded World", "Conference", "Embedded", "Electronics"],
-    "channelId": "UCBHWZ3DA4f7c1eKFUC4f1cA",
-    "channelTitle": "Robby roboter",
-    "channelUrl": "https://www.youtube.com/@robby.roboter",
-    "videoId": "0osgKQllUwg",
-    "views": "70 views",
-    "published": "3 years ago",
-    "duration": "37:34",
-    "thumbnails": {
-      "default": {
-        "url": "https://i.ytimg.com/vi/0osgKQllUwg/default.jpg",
-        "width": 120,
-        "height": 90
-      },
-      "medium": {
-        "url": "https://i.ytimg.com/vi/0osgKQllUwg/mqdefault.jpg",
-        "width": 320,
-        "height": 180
-      },
-      "high": {
-        "url": "https://i.ytimg.com/vi/0osgKQllUwg/hqdefault.jpg",
-        "width": 480,
-        "height": 360
-      }
-    },
-    "categories": ["electronics"]
-  },
-  {
-    "title": "Get Ready to Revolutionize Your Projects with 5 Simple MP3 Arduino Shield Hacks",
-    "description": "Get Ready to Revolutionize Your Projects with 5 Simple MP3 Arduino Shield Hacks",
-    "tags": ["Arduino", "MP3", "Shield", "Audio", "DIY"],
-    "channelId": "UCBHWZ3DA4f7c1eKFUC4f1cA",
-    "channelTitle": "Robby roboter",
-    "channelUrl": "https://www.youtube.com/@robby.roboter",
-    "videoId": "29uiQsmofSg",
-    "views": "3.4 thousand views",
-    "published": "3 years ago",
-    "duration": "7:21",
-    "thumbnails": {
-      "default": {
-        "url": "https://i.ytimg.com/vi/29uiQsmofSg/default.jpg",
-        "width": 120,
-        "height": 90
-      },
-      "medium": {
-        "url": "https://i.ytimg.com/vi/29uiQsmofSg/mqdefault.jpg",
-        "width": 320,
-        "height": 180
-      },
-      "high": {
-        "url": "https://i.ytimg.com/vi/29uiQsmofSg/hqdefault.jpg",
-        "width": 480,
-        "height": 360
-      }
-    },
-    "categories": ["arduino"]
-  },
-  {
-    "title": "GigaDevice GD32E232K-start with embeetle IDE",
-    "description": "GigaDevice GD32E232K-start with embeetle IDE",
-    "tags": ["GigaDevice", "GD32", "Embeetle", "IDE", "Embedded"],
-    "channelId": "UCBHWZ3DA4f7c1eKFUC4f1cA",
-    "channelTitle": "Robby roboter",
-    "channelUrl": "https://www.youtube.com/@robby.roboter",
-    "videoId": "s6HjRECwhps",
-    "views": "1.2 thousand views",
-    "published": "3 years ago",
-    "duration": "18:14",
-    "thumbnails": {
-      "default": {
-        "url": "https://i.ytimg.com/vi/s6HjRECwhps/default.jpg",
-        "width": 120,
-        "height": 90
-      },
-      "medium": {
-        "url": "https://i.ytimg.com/vi/s6HjRECwhps/mqdefault.jpg",
-        "width": 320,
-        "height": 180
-      },
-      "high": {
-        "url": "https://i.ytimg.com/vi/s6HjRECwhps/hqdefault.jpg",
-        "width": 480,
-        "height": 360
-      }
-    },
-    "categories": ["gigadevice"]
-  },
-  {
-    "title": "Mastering Arduino Shield for Ultimate IOT Training",
-    "description": "Mastering Arduino Shield for Ultimate IOT Training",
-    "tags": ["Arduino", "IoT", "Shield", "Tutorial"],
-    "channelId": "UCBHWZ3DA4f7c1eKFUC4f1cA",
-    "channelTitle": "Robby roboter",
-    "channelUrl": "https://www.youtube.com/@robby.roboter",
-    "videoId": "xvhdm8M2sTE",
-    "views": "3 thousand views",
-    "published": "3 years ago",
-    "duration": "5:20",
-    "thumbnails": {
-      "default": {
-        "url": "https://i.ytimg.com/vi/xvhdm8M2sTE/default.jpg",
-        "width": 120,
-        "height": 90
-      },
-      "medium": {
-        "url": "https://i.ytimg.com/vi/xvhdm8M2sTE/mqdefault.jpg",
-        "width": 320,
-        "height": 180
-      },
-      "high": {
-        "url": "https://i.ytimg.com/vi/xvhdm8M2sTE/hqdefault.jpg",
-        "width": 480,
-        "height": 360
-      }
-    },
-    "categories": ["arduino"]
-  },
-  {
-    "title": "Thanks embeetle: More boards to play with",
-    "description": "Thanks embeetle: More boards to play with",
-    "tags": ["Embeetle", "Dev Boards", "Embedded", "IDE"],
-    "channelId": "UCBHWZ3DA4f7c1eKFUC4f1cA",
-    "channelTitle": "Robby roboter",
-    "channelUrl": "https://www.youtube.com/@robby.roboter",
-    "videoId": "gcXD1ylRWX4",
-    "views": "172 views",
-    "published": "3 years ago",
-    "duration": "3:59",
-    "thumbnails": {
-      "default": {
-        "url": "https://i.ytimg.com/vi/gcXD1ylRWX4/default.jpg",
-        "width": 120,
-        "height": 90
-      },
-      "medium": {
-        "url": "https://i.ytimg.com/vi/gcXD1ylRWX4/mqdefault.jpg",
-        "width": 320,
-        "height": 180
-      },
-      "high": {
-        "url": "https://i.ytimg.com/vi/gcXD1ylRWX4/hqdefault.jpg",
-        "width": 480,
-        "height": 360
-      }
-    },
-    "categories": ["electronics"]
-  },
-  {
-    "title": "Learn Arduino and Embedded Development with ChatGPT: Your AI-Powered Coding Assistant!",
-    "description": "Learn Arduino and Embedded Development with ChatGPT: Your AI-Powered Coding Assistant!",
-    "tags": ["Arduino", "ChatGPT", "AI", "Embedded", "Tutorial"],
-    "channelId": "UCBHWZ3DA4f7c1eKFUC4f1cA",
-    "channelTitle": "Robby roboter",
-    "channelUrl": "https://www.youtube.com/@robby.roboter",
-    "videoId": "n8VBDxiOct0",
-    "views": "617 views",
-    "published": "3 years ago",
-    "duration": "19:02",
-    "thumbnails": {
-      "default": {
-        "url": "https://i.ytimg.com/vi/n8VBDxiOct0/default.jpg",
-        "width": 120,
-        "height": 90
-      },
-      "medium": {
-        "url": "https://i.ytimg.com/vi/n8VBDxiOct0/mqdefault.jpg",
-        "width": 320,
-        "height": 180
-      },
-      "high": {
-        "url": "https://i.ytimg.com/vi/n8VBDxiOct0/hqdefault.jpg",
-        "width": 480,
-        "height": 360
-      }
-    },
-    "categories": ["arduino"]
-  },
-  {
-    "title": "RISC-V: GD32VF103 Development Board First Look",
-    "description": "RISC-V: GD32VF103 Development Board First Look",
-    "tags": ["RISC-V", "GD32VF103", "GigaDevice", "Dev Boards", "Embedded"],
-    "channelId": "UCBHWZ3DA4f7c1eKFUC4f1cA",
-    "channelTitle": "Robby roboter",
-    "channelUrl": "https://www.youtube.com/@robby.roboter",
-    "videoId": "ZxnsTlVpj80",
-    "views": "1.2 thousand views",
-    "published": "4 years ago",
-    "duration": "11:58",
-    "thumbnails": {
-      "default": {
-        "url": "https://i.ytimg.com/vi/ZxnsTlVpj80/default.jpg",
-        "width": 120,
-        "height": 90
-      },
-      "medium": {
-        "url": "https://i.ytimg.com/vi/ZxnsTlVpj80/mqdefault.jpg",
-        "width": 320,
-        "height": 180
-      },
-      "high": {
-        "url": "https://i.ytimg.com/vi/ZxnsTlVpj80/hqdefault.jpg",
-        "width": 480,
-        "height": 360
-      }
-    },
-    "categories": ["gigadevice", "embedded"]
-  },
-  {
-    "title": "The Future of Arduino: Beyond BLINK Shields",
-    "description": "The Future of Arduino: Beyond BLINK Shields",
-    "tags": ["Arduino", "Shield", "DIY", "Opinion"],
-    "channelId": "UCBHWZ3DA4f7c1eKFUC4f1cA",
-    "channelTitle": "Robby roboter",
-    "channelUrl": "https://www.youtube.com/@robby.roboter",
-    "videoId": "lbBf6CoG6ho",
-    "views": "443 views",
-    "published": "4 years ago",
-    "duration": "3:23",
-    "thumbnails": {
-      "default": {
-        "url": "https://i.ytimg.com/vi/lbBf6CoG6ho/default.jpg",
-        "width": 120,
-        "height": 90
-      },
-      "medium": {
-        "url": "https://i.ytimg.com/vi/lbBf6CoG6ho/mqdefault.jpg",
-        "width": 320,
-        "height": 180
-      },
-      "high": {
-        "url": "https://i.ytimg.com/vi/lbBf6CoG6ho/hqdefault.jpg",
-        "width": 480,
-        "height": 360
-      }
-    },
-    "categories": ["arduino"]
-  },
-  {
-    "title": "Almost made it, it booted only once",
-    "description": "",
-    "videoId": "-Xkgddwc4-4",
-    "channelId": "UCBHWZ3DA4f7c1eKFUC4f1cA",
-    "channelTitle": "Robby roboter",
-    "channelUrl": "https://www.youtube.com/channel/UCBHWZ3DA4f7c1eKFUC4f1cA",
-    "published": "22.12.2025",
-    "views": "1578 views",
-    "thumbnails": {
-      "default": {
-        "url": "https://i.ytimg.com/vi/-Xkgddwc4-4/default.jpg",
-        "width": 120,
-        "height": 90
-      },
-      "medium": {
-        "url": "https://i.ytimg.com/vi/-Xkgddwc4-4/mqdefault.jpg",
-        "width": 320,
-        "height": 180
-      },
-      "high": {
-        "url": "https://i2.ytimg.com/vi/-Xkgddwc4-4/hqdefault.jpg",
-        "width": 480,
-        "height": 360
-      }
-    },
-    "tags": ["Electronics"],
-    "categories": ["electronics"]
-  },
-  {
-    "title": "&quot;Thanks to #Claude and other AI tools,  programming is easier than ever!  #AI #Tech #Embedded",
-    "description": "&quot;Thanks to #Claude and other AI tools, embedded programming is easier than ever! Instead of just creating a single character, I built a full #CharacterGenerator. Check it out on my website and feel free to use it! #AI #Tech #EmbeddedProgramming",
-    "videoId": "uo-AuYLquYo",
-    "channelId": "UCBHWZ3DA4f7c1eKFUC4f1cA",
-    "channelTitle": "Robby roboter",
-    "channelUrl": "https://www.youtube.com/channel/UCBHWZ3DA4f7c1eKFUC4f1cA",
-    "published": "20.11.2025",
-    "views": "1684 views",
-    "thumbnails": {
-      "default": {
-        "url": "https://i.ytimg.com/vi/uo-AuYLquYo/default.jpg",
-        "width": 120,
-        "height": 90
-      },
-      "medium": {
-        "url": "https://i.ytimg.com/vi/uo-AuYLquYo/mqdefault.jpg",
-        "width": 320,
-        "height": 180
-      },
-      "high": {
-        "url": "https://i2.ytimg.com/vi/uo-AuYLquYo/hqdefault.jpg",
-        "width": 480,
-        "height": 360
-      }
-    },
-    "tags": ["Claude", "AI", "Tech", "Embedded", "CharacterGenerator", "EmbeddedProgramming"],
-    "categories": ["electronics"]
-  },
-  {
-    "title": "OpenSCAD song",
-    "description": "",
-    "videoId": "nTThphGncLc",
-    "channelId": "UCBHWZ3DA4f7c1eKFUC4f1cA",
-    "channelTitle": "Robby roboter",
-    "channelUrl": "https://www.youtube.com/channel/UCBHWZ3DA4f7c1eKFUC4f1cA",
-    "published": "20.10.2025",
-    "views": "183 views",
-    "thumbnails": {
-      "default": {
-        "url": "https://i.ytimg.com/vi/nTThphGncLc/default.jpg",
-        "width": 120,
-        "height": 90
-      },
-      "medium": {
-        "url": "https://i.ytimg.com/vi/nTThphGncLc/mqdefault.jpg",
-        "width": 320,
-        "height": 180
-      },
-      "high": {
-        "url": "https://i3.ytimg.com/vi/nTThphGncLc/hqdefault.jpg",
-        "width": 480,
-        "height": 360
-      }
-    },
-    "tags": ["CAD", "OpenSCAD"],
-    "categories": ["electronics"]
-  },
-  {
-    "title": "Joystick Shield  For your new cool Arduino Projects #arduino #arduinoproject #electronics",
-    "description": "Arduino SHIELD to unleash your creativity, #JOYSTICK #display #wireless #games #nrf24",
-    "videoId": "slxiyEVNqGY",
-    "channelId": "UCBHWZ3DA4f7c1eKFUC4f1cA",
-    "channelTitle": "Robby roboter",
-    "channelUrl": "https://www.youtube.com/channel/UCBHWZ3DA4f7c1eKFUC4f1cA",
-    "published": "18.10.2025",
-    "views": "1310 views",
-    "thumbnails": {
-      "default": {
-        "url": "https://i.ytimg.com/vi/slxiyEVNqGY/default.jpg",
-        "width": 120,
-        "height": 90
-      },
-      "medium": {
-        "url": "https://i.ytimg.com/vi/slxiyEVNqGY/mqdefault.jpg",
-        "width": 320,
-        "height": 180
-      },
-      "high": {
-        "url": "https://i4.ytimg.com/vi/slxiyEVNqGY/hqdefault.jpg",
-        "width": 480,
-        "height": 360
-      }
-    },
-    "tags": [
-      "Arduino",
-      "Arduinoproject",
-      "Electronics",
-      "Joystick",
-      "Display",
-      "Wireless",
-      "Games",
-      "Nrf24",
-      "nRF",
-      "Shield"
+    "categories": [
+      "arduino",
+      "stm32",
+      "geehy",
+      "electronics",
+      "embedded"
     ],
-    "categories": ["arduino", "embedded"]
+    "isShort": false
   },
   {
     "title": "Hearing The Click Of A 5 Volt Relay Switch REK-11 РЕК11",
@@ -917,8 +922,13 @@
         "height": 360
       }
     },
-    "tags": ["Electronics"],
-    "categories": ["electronics"]
+    "tags": [
+      "Electronics"
+    ],
+    "categories": [
+      "electronics"
+    ],
+    "isShort": true
   },
   {
     "title": "Copy pasting machine demonstration",
@@ -946,8 +956,13 @@
         "height": 360
       }
     },
-    "tags": ["Electronics"],
-    "categories": ["electronics"]
+    "tags": [
+      "Electronics"
+    ],
+    "categories": [
+      "electronics"
+    ],
+    "isShort": true
   },
   {
     "title": "STOP Buying from #lolin Until You See This",
@@ -975,8 +990,57 @@
         "height": 360
       }
     },
-    "tags": ["Lolin", "Arduino", "ESP32", "PCB", "Dev Boards"],
-    "categories": ["arduino", "esp32", "pcb", "embedded"]
+    "tags": [
+      "Lolin",
+      "Arduino",
+      "ESP32",
+      "PCB",
+      "Dev Boards"
+    ],
+    "categories": [
+      "arduino",
+      "esp32",
+      "pcb",
+      "embedded"
+    ],
+    "isShort": true
+  },
+  {
+    "title": "Stealing code? Linux keep Russian dev contribution but remove credit!",
+    "description": "Did Linux just betray its own developers? In a shocking move, the Linux Foundation erased several Russian maintainers from the list, keeping their code but stripping away their recognition. This act of political censorship goes against everything open source stands for. Is Linux now pirating code by using these contributions without credit? Where’s the justice in a license meant to empower everyone, regardless of nationality? Let’s expose the hypocrisy and demand that Linux stay true to its core principles—without political interference.",
+    "tags": [
+      "Linux",
+      "Open Source",
+      "Opinion"
+    ],
+    "channelId": "UCBHWZ3DA4f7c1eKFUC4f1cA",
+    "channelTitle": "Robby roboter",
+    "channelUrl": "https://www.youtube.com/channel/UCBHWZ3DA4f7c1eKFUC4f1cA",
+    "videoId": "uciZjWyW3qM",
+    "views": "831 views",
+    "published": "11.11.2024",
+    "duration": "1:51",
+    "thumbnails": {
+      "default": {
+        "url": "https://i.ytimg.com/vi/uciZjWyW3qM/default.jpg",
+        "width": 120,
+        "height": 90
+      },
+      "medium": {
+        "url": "https://i.ytimg.com/vi/uciZjWyW3qM/mqdefault.jpg",
+        "width": 320,
+        "height": 180
+      },
+      "high": {
+        "url": "https://i2.ytimg.com/vi/uciZjWyW3qM/hqdefault.jpg",
+        "width": 480,
+        "height": 360
+      }
+    },
+    "categories": [
+      "embedded"
+    ],
+    "isShort": false
   },
   {
     "title": "Display your youtube follower count with #arduino #tm1637",
@@ -1004,8 +1068,16 @@
         "height": 360
       }
     },
-    "tags": ["Arduino", "Tm1637", "Dev Boards"],
-    "categories": ["arduino", "embedded"]
+    "tags": [
+      "Arduino",
+      "Tm1637",
+      "Dev Boards"
+    ],
+    "categories": [
+      "arduino",
+      "embedded"
+    ],
+    "isShort": true
   },
   {
     "title": "Can #arduino emulate mouse?",
@@ -1033,8 +1105,15 @@
         "height": 360
       }
     },
-    "tags": ["Arduino", "DIY"],
-    "categories": ["arduino", "electronics"]
+    "tags": [
+      "Arduino",
+      "DIY"
+    ],
+    "categories": [
+      "arduino",
+      "electronics"
+    ],
+    "isShort": true
   },
   {
     "title": "What's the SECRET to Soldering WCH Chips to Custom PCBs?",
@@ -1062,8 +1141,19 @@
         "height": 360
       }
     },
-    "tags": ["WCH", "PCB", "NeoPixel", "DIY", "Tutorial"],
-    "categories": ["wch", "pcb", "electronics"]
+    "tags": [
+      "WCH",
+      "PCB",
+      "NeoPixel",
+      "DIY",
+      "Tutorial"
+    ],
+    "categories": [
+      "wch",
+      "pcb",
+      "electronics"
+    ],
+    "isShort": true
   },
   {
     "title": "Want Accurate Measurements? Try This Little Module Now HX711",
@@ -1091,7 +1181,830 @@
         "height": 360
       }
     },
-    "tags": ["Arduino", "LCD", "I2C", "HX711"],
-    "categories": ["arduino", "electronics"]
+    "tags": [
+      "Arduino",
+      "LCD",
+      "I2C",
+      "HX711"
+    ],
+    "categories": [
+      "arduino",
+      "electronics"
+    ],
+    "isShort": true
+  },
+  {
+    "title": "FREE PCBs for Your STM32 or CH32 Projects with PCBX!",
+    "description": "FREE PCBs for Your STM32 or CH32 Projects with PCBX!",
+    "tags": [
+      "PCB",
+      "STM32",
+      "CH32",
+      "PCBX",
+      "Embedded",
+      "WCH"
+    ],
+    "channelId": "UCBHWZ3DA4f7c1eKFUC4f1cA",
+    "channelTitle": "Robby roboter",
+    "channelUrl": "https://www.youtube.com/@robby.roboter",
+    "videoId": "Bx1xEhnN-Bg",
+    "views": "995 views",
+    "published": "1 year ago",
+    "duration": "1:27",
+    "thumbnails": {
+      "default": {
+        "url": "https://i.ytimg.com/vi/Bx1xEhnN-Bg/default.jpg",
+        "width": 120,
+        "height": 90
+      },
+      "medium": {
+        "url": "https://i.ytimg.com/vi/Bx1xEhnN-Bg/mqdefault.jpg",
+        "width": 320,
+        "height": 180
+      },
+      "high": {
+        "url": "https://i.ytimg.com/vi/Bx1xEhnN-Bg/hqdefault.jpg",
+        "width": 480,
+        "height": 360
+      }
+    },
+    "categories": [
+      "stm32",
+      "wch",
+      "pcb"
+    ],
+    "isShort": false
+  },
+  {
+    "title": "Quick Arduino Project: DHT11 Arduino Weather Station | Electronics DIY channel",
+    "description": "Quick Arduino Project: DHT11 Arduino Weather Station | Electronics DIY channel",
+    "tags": [
+      "Arduino",
+      "DHT11",
+      "Sensor",
+      "Weather",
+      "DIY"
+    ],
+    "channelId": "UCBHWZ3DA4f7c1eKFUC4f1cA",
+    "channelTitle": "Robby roboter",
+    "channelUrl": "https://www.youtube.com/@robby.roboter",
+    "videoId": "Fvgn_GjVZmk",
+    "views": "950 views",
+    "published": "1 year ago",
+    "duration": "3:21",
+    "thumbnails": {
+      "default": {
+        "url": "https://i.ytimg.com/vi/Fvgn_GjVZmk/default.jpg",
+        "width": 120,
+        "height": 90
+      },
+      "medium": {
+        "url": "https://i.ytimg.com/vi/Fvgn_GjVZmk/mqdefault.jpg",
+        "width": 320,
+        "height": 180
+      },
+      "high": {
+        "url": "https://i.ytimg.com/vi/Fvgn_GjVZmk/hqdefault.jpg",
+        "width": 480,
+        "height": 360
+      }
+    },
+    "categories": [
+      "arduino",
+      "electronics"
+    ],
+    "isShort": false
+  },
+  {
+    "title": "Mastering Liquid-crystal Displays and I2C Expansion",
+    "description": "Mastering Liquid-crystal Displays and I2C Expansion",
+    "tags": [
+      "LCD",
+      "I2C",
+      "Arduino",
+      "Display",
+      "Tutorial"
+    ],
+    "channelId": "UCBHWZ3DA4f7c1eKFUC4f1cA",
+    "channelTitle": "Robby roboter",
+    "channelUrl": "https://www.youtube.com/@robby.roboter",
+    "videoId": "LbEu6JlpDgs",
+    "views": "192 views",
+    "published": "2 years ago",
+    "duration": "11:30",
+    "thumbnails": {
+      "default": {
+        "url": "https://i.ytimg.com/vi/LbEu6JlpDgs/default.jpg",
+        "width": 120,
+        "height": 90
+      },
+      "medium": {
+        "url": "https://i.ytimg.com/vi/LbEu6JlpDgs/mqdefault.jpg",
+        "width": 320,
+        "height": 180
+      },
+      "high": {
+        "url": "https://i.ytimg.com/vi/LbEu6JlpDgs/hqdefault.jpg",
+        "width": 480,
+        "height": 360
+      }
+    },
+    "categories": [
+      "electronics"
+    ],
+    "isShort": false
+  },
+  {
+    "title": "What should I do with all that stuff? Arduinos and more!",
+    "description": "What should I do with all that stuff? Arduinos and more!",
+    "tags": [
+      "Arduino",
+      "Dev Boards",
+      "DIY"
+    ],
+    "channelId": "UCBHWZ3DA4f7c1eKFUC4f1cA",
+    "channelTitle": "Robby roboter",
+    "channelUrl": "https://www.youtube.com/@robby.roboter",
+    "videoId": "dii9vnZBbYg",
+    "views": "150 views",
+    "published": "2 years ago",
+    "duration": "7:41",
+    "thumbnails": {
+      "default": {
+        "url": "https://i.ytimg.com/vi/dii9vnZBbYg/default.jpg",
+        "width": 120,
+        "height": 90
+      },
+      "medium": {
+        "url": "https://i.ytimg.com/vi/dii9vnZBbYg/mqdefault.jpg",
+        "width": 320,
+        "height": 180
+      },
+      "high": {
+        "url": "https://i.ytimg.com/vi/dii9vnZBbYg/hqdefault.jpg",
+        "width": 480,
+        "height": 360
+      }
+    },
+    "categories": [
+      "electronics"
+    ],
+    "isShort": false
+  },
+  {
+    "title": "HAYEAR 51MP Digital Video Microscope Camera Review",
+    "description": "HAYEAR 51MP Digital Video Microscope Camera Review",
+    "tags": [
+      "Microscope",
+      "Review",
+      "Tools",
+      "Soldering"
+    ],
+    "channelId": "UCBHWZ3DA4f7c1eKFUC4f1cA",
+    "channelTitle": "Robby roboter",
+    "channelUrl": "https://www.youtube.com/@robby.roboter",
+    "videoId": "7YoFTNO0su0",
+    "views": "717 views",
+    "published": "2 years ago",
+    "duration": "7:07",
+    "thumbnails": {
+      "default": {
+        "url": "https://i.ytimg.com/vi/7YoFTNO0su0/default.jpg",
+        "width": 120,
+        "height": 90
+      },
+      "medium": {
+        "url": "https://i.ytimg.com/vi/7YoFTNO0su0/mqdefault.jpg",
+        "width": 320,
+        "height": 180
+      },
+      "high": {
+        "url": "https://i.ytimg.com/vi/7YoFTNO0su0/hqdefault.jpg",
+        "width": 480,
+        "height": 360
+      }
+    },
+    "categories": [
+      "electronics"
+    ],
+    "isShort": false
+  },
+  {
+    "title": "Custom Characters Just Got a WHOLE LOT BETTER!",
+    "description": "Custom Characters Just Got a WHOLE LOT BETTER!",
+    "tags": [
+      "LCD",
+      "Arduino",
+      "Display",
+      "Tutorial"
+    ],
+    "channelId": "UCBHWZ3DA4f7c1eKFUC4f1cA",
+    "channelTitle": "Robby roboter",
+    "channelUrl": "https://www.youtube.com/@robby.roboter",
+    "videoId": "T9Hh5K2cmZA",
+    "views": "111 views",
+    "published": "2 years ago",
+    "duration": "4:49",
+    "thumbnails": {
+      "default": {
+        "url": "https://i.ytimg.com/vi/T9Hh5K2cmZA/default.jpg",
+        "width": 120,
+        "height": 90
+      },
+      "medium": {
+        "url": "https://i.ytimg.com/vi/T9Hh5K2cmZA/mqdefault.jpg",
+        "width": 320,
+        "height": 180
+      },
+      "high": {
+        "url": "https://i.ytimg.com/vi/T9Hh5K2cmZA/hqdefault.jpg",
+        "width": 480,
+        "height": 360
+      }
+    },
+    "categories": [
+      "electronics"
+    ],
+    "isShort": false
+  },
+  {
+    "title": "SimulIDE: The Easiest Way to Prototype Your LCD Projects",
+    "description": "SimulIDE: The Easiest Way to Prototype Your LCD Projects",
+    "tags": [
+      "SimulIDE",
+      "LCD",
+      "Simulation",
+      "Arduino",
+      "Tutorial"
+    ],
+    "channelId": "UCBHWZ3DA4f7c1eKFUC4f1cA",
+    "channelTitle": "Robby roboter",
+    "channelUrl": "https://www.youtube.com/@robby.roboter",
+    "videoId": "hfW3rGCxj0Q",
+    "views": "1 thousand views",
+    "published": "2 years ago",
+    "duration": "6:33",
+    "thumbnails": {
+      "default": {
+        "url": "https://i.ytimg.com/vi/hfW3rGCxj0Q/default.jpg",
+        "width": 120,
+        "height": 90
+      },
+      "medium": {
+        "url": "https://i.ytimg.com/vi/hfW3rGCxj0Q/mqdefault.jpg",
+        "width": 320,
+        "height": 180
+      },
+      "high": {
+        "url": "https://i.ytimg.com/vi/hfW3rGCxj0Q/hqdefault.jpg",
+        "width": 480,
+        "height": 360
+      }
+    },
+    "categories": [
+      "electronics"
+    ],
+    "isShort": false
+  },
+  {
+    "title": "Mixing Bluetooth and Digital Multimeter: Is It Worth It?",
+    "description": "Mixing Bluetooth and Digital Multimeter: Is It Worth It?",
+    "tags": [
+      "Bluetooth",
+      "Multimeter",
+      "Tools",
+      "Review"
+    ],
+    "channelId": "UCBHWZ3DA4f7c1eKFUC4f1cA",
+    "channelTitle": "Robby roboter",
+    "channelUrl": "https://www.youtube.com/@robby.roboter",
+    "videoId": "jEHxb082lDI",
+    "views": "36 views",
+    "published": "2 years ago",
+    "duration": "3:59",
+    "thumbnails": {
+      "default": {
+        "url": "https://i.ytimg.com/vi/jEHxb082lDI/default.jpg",
+        "width": 120,
+        "height": 90
+      },
+      "medium": {
+        "url": "https://i.ytimg.com/vi/jEHxb082lDI/mqdefault.jpg",
+        "width": 320,
+        "height": 180
+      },
+      "high": {
+        "url": "https://i.ytimg.com/vi/jEHxb082lDI/hqdefault.jpg",
+        "width": 480,
+        "height": 360
+      }
+    },
+    "categories": [
+      "electronics"
+    ],
+    "isShort": false
+  },
+  {
+    "title": "Milk v Duo 9$ computer",
+    "description": "Milk v Duo 9$ computer",
+    "tags": [
+      "Milk-V",
+      "RISC-V",
+      "SBC",
+      "Linux",
+      "Embedded"
+    ],
+    "channelId": "UCBHWZ3DA4f7c1eKFUC4f1cA",
+    "channelTitle": "Robby roboter",
+    "channelUrl": "https://www.youtube.com/@robby.roboter",
+    "videoId": "rcffWcwhL-c",
+    "views": "4.4 thousand views",
+    "published": "2 years ago",
+    "duration": "16:37",
+    "thumbnails": {
+      "default": {
+        "url": "https://i.ytimg.com/vi/rcffWcwhL-c/default.jpg",
+        "width": 120,
+        "height": 90
+      },
+      "medium": {
+        "url": "https://i.ytimg.com/vi/rcffWcwhL-c/mqdefault.jpg",
+        "width": 320,
+        "height": 180
+      },
+      "high": {
+        "url": "https://i.ytimg.com/vi/rcffWcwhL-c/hqdefault.jpg",
+        "width": 480,
+        "height": 360
+      }
+    },
+    "categories": [
+      "electronics"
+    ],
+    "isShort": false
+  },
+  {
+    "title": "Learn arduino fast with this shield: Rich Shield TWO",
+    "description": "Learn arduino fast with this shield: Rich Shield TWO",
+    "tags": [
+      "Arduino",
+      "Shield",
+      "Tutorial",
+      "Beginner"
+    ],
+    "channelId": "UCBHWZ3DA4f7c1eKFUC4f1cA",
+    "channelTitle": "Robby roboter",
+    "channelUrl": "https://www.youtube.com/@robby.roboter",
+    "videoId": "T7r7coMm-Wk",
+    "views": "434 views",
+    "published": "2 years ago",
+    "duration": "7:32",
+    "thumbnails": {
+      "default": {
+        "url": "https://i.ytimg.com/vi/T7r7coMm-Wk/default.jpg",
+        "width": 120,
+        "height": 90
+      },
+      "medium": {
+        "url": "https://i.ytimg.com/vi/T7r7coMm-Wk/mqdefault.jpg",
+        "width": 320,
+        "height": 180
+      },
+      "high": {
+        "url": "https://i.ytimg.com/vi/T7r7coMm-Wk/hqdefault.jpg",
+        "width": 480,
+        "height": 360
+      }
+    },
+    "categories": [
+      "arduino"
+    ],
+    "isShort": false
+  },
+  {
+    "title": "Pico: Finally Getting Embeetle IDE Support",
+    "description": "Pico: Finally Getting Embeetle IDE Support",
+    "tags": [
+      "Raspberry Pi Pico",
+      "Embeetle",
+      "IDE",
+      "RP2040",
+      "Embedded"
+    ],
+    "channelId": "UCBHWZ3DA4f7c1eKFUC4f1cA",
+    "channelTitle": "Robby roboter",
+    "channelUrl": "https://www.youtube.com/@robby.roboter",
+    "videoId": "uQn5PcgrL20",
+    "views": "457 views",
+    "published": "3 years ago",
+    "duration": "6:56",
+    "thumbnails": {
+      "default": {
+        "url": "https://i.ytimg.com/vi/uQn5PcgrL20/default.jpg",
+        "width": 120,
+        "height": 90
+      },
+      "medium": {
+        "url": "https://i.ytimg.com/vi/uQn5PcgrL20/mqdefault.jpg",
+        "width": 320,
+        "height": 180
+      },
+      "high": {
+        "url": "https://i.ytimg.com/vi/uQn5PcgrL20/hqdefault.jpg",
+        "width": 480,
+        "height": 360
+      }
+    },
+    "categories": [
+      "embedded"
+    ],
+    "isShort": false
+  },
+  {
+    "title": "Get Ready for the Most Advanced 8-Port Function Tester Ever!",
+    "description": "Get Ready for the Most Advanced 8-Port Function Tester Ever!",
+    "tags": [
+      "Test Equipment",
+      "Tools",
+      "Review",
+      "Electronics"
+    ],
+    "channelId": "UCBHWZ3DA4f7c1eKFUC4f1cA",
+    "channelTitle": "Robby roboter",
+    "channelUrl": "https://www.youtube.com/@robby.roboter",
+    "videoId": "njwtLtJ7tJ4",
+    "views": "126 views",
+    "published": "3 years ago",
+    "duration": "11:55",
+    "thumbnails": {
+      "default": {
+        "url": "https://i.ytimg.com/vi/njwtLtJ7tJ4/default.jpg",
+        "width": 120,
+        "height": 90
+      },
+      "medium": {
+        "url": "https://i.ytimg.com/vi/njwtLtJ7tJ4/mqdefault.jpg",
+        "width": 320,
+        "height": 180
+      },
+      "high": {
+        "url": "https://i.ytimg.com/vi/njwtLtJ7tJ4/hqdefault.jpg",
+        "width": 480,
+        "height": 360
+      }
+    },
+    "categories": [
+      "electronics"
+    ],
+    "isShort": false
+  },
+  {
+    "title": "Arduino vs STM: Which is the Better DIY Electronics?",
+    "description": "Arduino vs STM: Which is the Better DIY Electronics?",
+    "tags": [
+      "Arduino",
+      "STM32",
+      "Comparison",
+      "DIY",
+      "Embedded"
+    ],
+    "channelId": "UCBHWZ3DA4f7c1eKFUC4f1cA",
+    "channelTitle": "Robby roboter",
+    "channelUrl": "https://www.youtube.com/@robby.roboter",
+    "videoId": "Yqu_3O_iy8M",
+    "views": "76 views",
+    "published": "3 years ago",
+    "duration": "8:56",
+    "thumbnails": {
+      "default": {
+        "url": "https://i.ytimg.com/vi/Yqu_3O_iy8M/default.jpg",
+        "width": 120,
+        "height": 90
+      },
+      "medium": {
+        "url": "https://i.ytimg.com/vi/Yqu_3O_iy8M/mqdefault.jpg",
+        "width": 320,
+        "height": 180
+      },
+      "high": {
+        "url": "https://i.ytimg.com/vi/Yqu_3O_iy8M/hqdefault.jpg",
+        "width": 480,
+        "height": 360
+      }
+    },
+    "categories": [
+      "arduino",
+      "electronics"
+    ],
+    "isShort": false
+  },
+  {
+    "title": "Inside Embedded World 2023: Firsthand Insights from Nürnberg",
+    "description": "Inside Embedded World 2023: Firsthand Insights from Nürnberg",
+    "tags": [
+      "Embedded World",
+      "Conference",
+      "Embedded",
+      "Electronics"
+    ],
+    "channelId": "UCBHWZ3DA4f7c1eKFUC4f1cA",
+    "channelTitle": "Robby roboter",
+    "channelUrl": "https://www.youtube.com/@robby.roboter",
+    "videoId": "0osgKQllUwg",
+    "views": "70 views",
+    "published": "3 years ago",
+    "duration": "37:34",
+    "thumbnails": {
+      "default": {
+        "url": "https://i.ytimg.com/vi/0osgKQllUwg/default.jpg",
+        "width": 120,
+        "height": 90
+      },
+      "medium": {
+        "url": "https://i.ytimg.com/vi/0osgKQllUwg/mqdefault.jpg",
+        "width": 320,
+        "height": 180
+      },
+      "high": {
+        "url": "https://i.ytimg.com/vi/0osgKQllUwg/hqdefault.jpg",
+        "width": 480,
+        "height": 360
+      }
+    },
+    "categories": [
+      "electronics"
+    ],
+    "isShort": false
+  },
+  {
+    "title": "Get Ready to Revolutionize Your Projects with 5 Simple MP3 Arduino Shield Hacks",
+    "description": "Get Ready to Revolutionize Your Projects with 5 Simple MP3 Arduino Shield Hacks",
+    "tags": [
+      "Arduino",
+      "MP3",
+      "Shield",
+      "Audio",
+      "DIY"
+    ],
+    "channelId": "UCBHWZ3DA4f7c1eKFUC4f1cA",
+    "channelTitle": "Robby roboter",
+    "channelUrl": "https://www.youtube.com/@robby.roboter",
+    "videoId": "29uiQsmofSg",
+    "views": "3.4 thousand views",
+    "published": "3 years ago",
+    "duration": "7:21",
+    "thumbnails": {
+      "default": {
+        "url": "https://i.ytimg.com/vi/29uiQsmofSg/default.jpg",
+        "width": 120,
+        "height": 90
+      },
+      "medium": {
+        "url": "https://i.ytimg.com/vi/29uiQsmofSg/mqdefault.jpg",
+        "width": 320,
+        "height": 180
+      },
+      "high": {
+        "url": "https://i.ytimg.com/vi/29uiQsmofSg/hqdefault.jpg",
+        "width": 480,
+        "height": 360
+      }
+    },
+    "categories": [
+      "arduino"
+    ],
+    "isShort": false
+  },
+  {
+    "title": "GigaDevice GD32E232K-start with embeetle IDE",
+    "description": "GigaDevice GD32E232K-start with embeetle IDE",
+    "tags": [
+      "GigaDevice",
+      "GD32",
+      "Embeetle",
+      "IDE",
+      "Embedded"
+    ],
+    "channelId": "UCBHWZ3DA4f7c1eKFUC4f1cA",
+    "channelTitle": "Robby roboter",
+    "channelUrl": "https://www.youtube.com/@robby.roboter",
+    "videoId": "s6HjRECwhps",
+    "views": "1.2 thousand views",
+    "published": "3 years ago",
+    "duration": "18:14",
+    "thumbnails": {
+      "default": {
+        "url": "https://i.ytimg.com/vi/s6HjRECwhps/default.jpg",
+        "width": 120,
+        "height": 90
+      },
+      "medium": {
+        "url": "https://i.ytimg.com/vi/s6HjRECwhps/mqdefault.jpg",
+        "width": 320,
+        "height": 180
+      },
+      "high": {
+        "url": "https://i.ytimg.com/vi/s6HjRECwhps/hqdefault.jpg",
+        "width": 480,
+        "height": 360
+      }
+    },
+    "categories": [
+      "gigadevice"
+    ],
+    "isShort": false
+  },
+  {
+    "title": "Mastering Arduino Shield for Ultimate IOT Training",
+    "description": "Mastering Arduino Shield for Ultimate IOT Training",
+    "tags": [
+      "Arduino",
+      "IoT",
+      "Shield",
+      "Tutorial"
+    ],
+    "channelId": "UCBHWZ3DA4f7c1eKFUC4f1cA",
+    "channelTitle": "Robby roboter",
+    "channelUrl": "https://www.youtube.com/@robby.roboter",
+    "videoId": "xvhdm8M2sTE",
+    "views": "3 thousand views",
+    "published": "3 years ago",
+    "duration": "5:20",
+    "thumbnails": {
+      "default": {
+        "url": "https://i.ytimg.com/vi/xvhdm8M2sTE/default.jpg",
+        "width": 120,
+        "height": 90
+      },
+      "medium": {
+        "url": "https://i.ytimg.com/vi/xvhdm8M2sTE/mqdefault.jpg",
+        "width": 320,
+        "height": 180
+      },
+      "high": {
+        "url": "https://i.ytimg.com/vi/xvhdm8M2sTE/hqdefault.jpg",
+        "width": 480,
+        "height": 360
+      }
+    },
+    "categories": [
+      "arduino"
+    ],
+    "isShort": false
+  },
+  {
+    "title": "Thanks embeetle: More boards to play with",
+    "description": "Thanks embeetle: More boards to play with",
+    "tags": [
+      "Embeetle",
+      "Dev Boards",
+      "Embedded",
+      "IDE"
+    ],
+    "channelId": "UCBHWZ3DA4f7c1eKFUC4f1cA",
+    "channelTitle": "Robby roboter",
+    "channelUrl": "https://www.youtube.com/@robby.roboter",
+    "videoId": "gcXD1ylRWX4",
+    "views": "172 views",
+    "published": "3 years ago",
+    "duration": "3:59",
+    "thumbnails": {
+      "default": {
+        "url": "https://i.ytimg.com/vi/gcXD1ylRWX4/default.jpg",
+        "width": 120,
+        "height": 90
+      },
+      "medium": {
+        "url": "https://i.ytimg.com/vi/gcXD1ylRWX4/mqdefault.jpg",
+        "width": 320,
+        "height": 180
+      },
+      "high": {
+        "url": "https://i.ytimg.com/vi/gcXD1ylRWX4/hqdefault.jpg",
+        "width": 480,
+        "height": 360
+      }
+    },
+    "categories": [
+      "electronics"
+    ],
+    "isShort": false
+  },
+  {
+    "title": "Learn Arduino and Embedded Development with ChatGPT: Your AI-Powered Coding Assistant!",
+    "description": "Learn Arduino and Embedded Development with ChatGPT: Your AI-Powered Coding Assistant!",
+    "tags": [
+      "Arduino",
+      "ChatGPT",
+      "AI",
+      "Embedded",
+      "Tutorial"
+    ],
+    "channelId": "UCBHWZ3DA4f7c1eKFUC4f1cA",
+    "channelTitle": "Robby roboter",
+    "channelUrl": "https://www.youtube.com/@robby.roboter",
+    "videoId": "n8VBDxiOct0",
+    "views": "617 views",
+    "published": "3 years ago",
+    "duration": "19:02",
+    "thumbnails": {
+      "default": {
+        "url": "https://i.ytimg.com/vi/n8VBDxiOct0/default.jpg",
+        "width": 120,
+        "height": 90
+      },
+      "medium": {
+        "url": "https://i.ytimg.com/vi/n8VBDxiOct0/mqdefault.jpg",
+        "width": 320,
+        "height": 180
+      },
+      "high": {
+        "url": "https://i.ytimg.com/vi/n8VBDxiOct0/hqdefault.jpg",
+        "width": 480,
+        "height": 360
+      }
+    },
+    "categories": [
+      "arduino"
+    ],
+    "isShort": false
+  },
+  {
+    "title": "RISC-V: GD32VF103 Development Board First Look",
+    "description": "RISC-V: GD32VF103 Development Board First Look",
+    "tags": [
+      "RISC-V",
+      "GD32VF103",
+      "GigaDevice",
+      "Dev Boards",
+      "Embedded"
+    ],
+    "channelId": "UCBHWZ3DA4f7c1eKFUC4f1cA",
+    "channelTitle": "Robby roboter",
+    "channelUrl": "https://www.youtube.com/@robby.roboter",
+    "videoId": "ZxnsTlVpj80",
+    "views": "1.2 thousand views",
+    "published": "4 years ago",
+    "duration": "11:58",
+    "thumbnails": {
+      "default": {
+        "url": "https://i.ytimg.com/vi/ZxnsTlVpj80/default.jpg",
+        "width": 120,
+        "height": 90
+      },
+      "medium": {
+        "url": "https://i.ytimg.com/vi/ZxnsTlVpj80/mqdefault.jpg",
+        "width": 320,
+        "height": 180
+      },
+      "high": {
+        "url": "https://i.ytimg.com/vi/ZxnsTlVpj80/hqdefault.jpg",
+        "width": 480,
+        "height": 360
+      }
+    },
+    "categories": [
+      "gigadevice",
+      "embedded"
+    ],
+    "isShort": false
+  },
+  {
+    "title": "The Future of Arduino: Beyond BLINK Shields",
+    "description": "The Future of Arduino: Beyond BLINK Shields",
+    "tags": [
+      "Arduino",
+      "Shield",
+      "DIY",
+      "Opinion"
+    ],
+    "channelId": "UCBHWZ3DA4f7c1eKFUC4f1cA",
+    "channelTitle": "Robby roboter",
+    "channelUrl": "https://www.youtube.com/@robby.roboter",
+    "videoId": "lbBf6CoG6ho",
+    "views": "443 views",
+    "published": "4 years ago",
+    "duration": "3:23",
+    "thumbnails": {
+      "default": {
+        "url": "https://i.ytimg.com/vi/lbBf6CoG6ho/default.jpg",
+        "width": 120,
+        "height": 90
+      },
+      "medium": {
+        "url": "https://i.ytimg.com/vi/lbBf6CoG6ho/mqdefault.jpg",
+        "width": 320,
+        "height": 180
+      },
+      "high": {
+        "url": "https://i.ytimg.com/vi/lbBf6CoG6ho/hqdefault.jpg",
+        "width": 480,
+        "height": 360
+      }
+    },
+    "categories": [
+      "arduino"
+    ],
+    "isShort": false
   }
 ]

@@ -157,6 +157,41 @@ function enrichVideoTagsAndCategories(video) {
   };
 }
 
+function parsePublishedTimestamp(pub, index = 0) {
+  if (!pub) return { ts: 0, index };
+  const s = String(pub).trim();
+  let m = s.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/);
+  if (m) {
+    return { ts: Date.UTC(+m[3], +m[1] - 1, +m[2]), index };
+  }
+  m = s.match(/^(\d{1,2})\.(\d{1,2})\.(\d{4})$/);
+  if (m) {
+    return { ts: Date.UTC(+m[3], +m[2] - 1, +m[1]), index };
+  }
+  m = s.match(/^(\d+)\s+(year|month|week|day)s?\s+ago$/i);
+  if (m) {
+    const n = +m[1];
+    const unit = m[2].toLowerCase();
+    const days = unit === 'year' ? n * 365 : unit === 'month' ? n * 30 : unit === 'week' ? n * 7 : n;
+    return { ts: Date.UTC(2024, 10, 1) - days * 86400000, index };
+  }
+  const parsed = Date.parse(s);
+  return { ts: Number.isNaN(parsed) ? 0 : parsed, index };
+}
+
+async function detectIsShort(videoId) {
+  try {
+    const res = await fetch(`https://www.youtube.com/shorts/${videoId}`, {
+      method: 'HEAD',
+      redirect: 'manual',
+      headers: { Cookie: 'SOCS=CAI', 'User-Agent': 'Mozilla/5.0' },
+    });
+    return res.status === 200;
+  } catch {
+    return false;
+  }
+}
+
 // Fetch channel videos via public YouTube RSS feed (no API key needed)
 async function fetchVideosFromRss(channelId) {
   const url = `https://www.youtube.com/feeds/videos.xml?channel_id=${channelId}`;
@@ -326,25 +361,32 @@ async function main() {
   let newVideosCount = 0;
   for (const fresh of fetchedVideos) {
     if (!videoMap.has(fresh.videoId)) {
-      videoMap.set(fresh.videoId, fresh);
+      const isShort = await detectIsShort(fresh.videoId);
+      videoMap.set(fresh.videoId, { ...fresh, isShort });
       newVideosCount++;
     } else {
       // Merge newer details like view counts while preserving custom fields
       const existing = videoMap.get(fresh.videoId);
+      const isShort = typeof existing.isShort === 'boolean' ? existing.isShort : await detectIsShort(fresh.videoId);
       videoMap.set(fresh.videoId, {
         ...existing,
         ...fresh,
+        isShort,
         duration: existing.duration || fresh.duration,
         tags: [...new Set([...(existing.tags || []), ...(fresh.tags || [])])],
       });
     }
   }
 
-  // 3. Process, enrich tags, and map categories for all videos
-  const allUpdatedVideos = Array.from(videoMap.values()).map(enrichVideoTagsAndCategories);
+  // 3. Process, enrich tags, map categories, and sort newest-first
+  const allUpdatedVideos = Array.from(videoMap.values())
+    .map(enrichVideoTagsAndCategories)
+    .map((v, idx) => ({ v, sort: parsePublishedTimestamp(v.published, idx) }))
+    .sort((a, b) => b.sort.ts - a.sort.ts || a.sort.index - b.sort.index)
+    .map(({ v }) => v);
 
   // 4. Save to src/config/youtube.json
-  fs.writeFileSync(OUTPUT_FILE, JSON.stringify(allUpdatedVideos, null, 2), 'utf-8');
+  fs.writeFileSync(OUTPUT_FILE, JSON.stringify(allUpdatedVideos, null, 2) + '\n', 'utf-8');
 
   // 5. Output summary
   const totalTags = new Set(allUpdatedVideos.flatMap((v) => v.tags || []));
