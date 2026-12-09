@@ -90,6 +90,7 @@ const SPECIAL_NAMES: Record<string, string> = {
   diy: 'DIY',
   'diy-electronics': 'DIY Electronics',
   'rabbit-2000': 'Rabbit 2000',
+  udooneo: 'UDOONeo',
   '8-bit': '8-Bit',
   z80: 'Z80',
 };

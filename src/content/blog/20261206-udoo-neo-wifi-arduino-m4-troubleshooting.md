@@ -4,7 +4,7 @@ description: 'Practical fixes for four common UDOO Neo Linux issues: connecting 
 pubDate: '2026-12-06T21:58:00'
 heroImage: '/images/20261206-udoo-neo-problems/hero.jpg'
 categories: ['ARM', 'arduino', 'electronics']
-tags: ['UDOO Neo', 'NXP', 'i.MX 6SoloX', 'Cortex-M4', 'Arduino', 'Wi-Fi', 'nmcli', 'Ubuntu', 'Troubleshooting', 'Embedded']
+tags: ['UDOONeo', 'NXP', 'i.MX 6SoloX', 'Cortex-M4', 'Arduino', 'Wi-Fi', 'nmcli', 'Ubuntu', 'Troubleshooting', 'Embedded']
 authors: ['robby.roboter']
 ---
 
