@@ -73,6 +73,24 @@ Open `http://localhost:4321` in your browser to view the blog locally.
 
 ---
 
+## 📦 Node & NPM Commands
+
+All scripts defined in [`package.json`](package.json):
+
+| Command | Underlying Script | Description |
+| :--- | :--- | :--- |
+| `npm run dev` / `npm start` | `astro dev` | Start the local Astro development server at `http://localhost:4321` |
+| `npm run build` | `astro build` | Build the static production site into `dist/` |
+| `npm run preview` | `astro preview` | Preview the built `dist/` site locally |
+| `npm run astro` | `astro` | Run the Astro CLI directly (e.g. `npm run astro -- check`) |
+| `npm run thumbs` | `node scripts/generate-thumbs.mjs` | Optimize oversized images (>180 KB) and generate `480×270` WebP thumbnails in `public/images/thumbs/` |
+| `npm run update` / `npm run youtube` / `npm run update:youtube` | `node scripts/update-youtube.cjs` | Sync YouTube videos & Shorts from RSS/API into `src/config/youtube.json`, enrich tags/categories, and sort newest-first |
+| `npm run newpost` | `astro-md-generator` | Generate a new Markdown blog post template |
+| `npm run format` / `npm run prettier` | `prettier -w .` | Format all project files in place with Prettier |
+| `npm run lint` | `prettier -c .` | Check code formatting across the repository without modifying files |
+
+---
+
 ## 🏗️ Build & Deployment
 
 To create a static production build:

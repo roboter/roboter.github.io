@@ -1,5 +1,56 @@
 [
   {
+    "title": "I Built a Custom Linux OS with AI for This Forgotten 2012 SBC (ODROID-X2)",
+    "description": "Following up on my UDOO Neo review, I dusted off an obscure 2012 Hardkernel ODROID-X2 (Samsung Exynos 4412 Quad-Core 1.7 GHz, 2 GB RAM, 6x USB 2.0, Ethernet) and built a custom Debian 12 Bookworm + Linux 6.12 + Sway (Wayland) distro for it using AI tools (Antigravity IDE / Claude / Gemini).\n\nInstead of stopping at a basic Linux desktop, we connect over VNC + Avahi (`odroidx2.local`), launch Firefox on 2 GB RAM, run Embeetle IDE natively on armhf, compile missing CH340 USB-to-Serial kernel modules in Docker, and flash/update a live Arduino Nano over `/dev/ttyUSB0`.\n\nSource code &amp; custom image builder (`build-odroidx2-sway.sh`):\nhttps://github.com/roboter/odroidx2\n\nTimecodes:\n00:00 Intro: ODROID-X2 vs UDOO Neo\n00:20 Hardware Overview &amp; Ports (Heatsink, 6x USB, Micro-HDMI, UART)\n01:30 Official Specs, 2 GB RAM &amp; Discontinued Status\n02:26 CPU Module Connectors, Pinouts &amp; Armbian Linux Support\n03:12 Building a Custom Debian Bookworm + Sway Distro with AI\n03:46 Live Remote Neofetch &amp; Screenshot Demo via Antigravity IDE\n04:44 Connecting with TigerVNC (`wayvnc` + `odroidx2.local`)\n05:36 Sway Tiling Window Manager, Terminal &amp; Firefox on 2 GB RAM\n06:44 Running Embeetle IDE on ODROID-X2\n08:15 Fixing CH340 USB-Serial Drivers &amp; Flashing Arduino Nano (`/dev/ttyUSB0`)\n09:04 Updating Blink Delay &amp; Live Re-Flash\n\nIn text form https://begemotik.ee/blog/20261216-odroid-x2-armbian-sway-embeetle/\n\n#ODROID #ODROIDX2 #SingleBoardComputer #SBC #EmbeddedLinux #SwayWM #Wayland #Embeetle #Arduino #Exynos4412 #Debian #Armbian #Linux612",
+    "videoId": "AGNPEUVx4tc",
+    "channelId": "UCBHWZ3DA4f7c1eKFUC4f1cA",
+    "channelTitle": "Robby roboter",
+    "channelUrl": "https://www.youtube.com/channel/UCBHWZ3DA4f7c1eKFUC4f1cA",
+    "published": "12/16/2026",
+    "views": "0 views",
+    "thumbnails": {
+      "default": {
+        "url": "https://i.ytimg.com/vi/AGNPEUVx4tc/default.jpg",
+        "width": 120,
+        "height": 90
+      },
+      "medium": {
+        "url": "https://i.ytimg.com/vi/AGNPEUVx4tc/mqdefault.jpg",
+        "width": 320,
+        "height": 180
+      },
+      "high": {
+        "url": "https://i2.ytimg.com/vi/AGNPEUVx4tc/hqdefault.jpg",
+        "width": 480,
+        "height": 360
+      }
+    },
+    "isShort": false,
+    "tags": [
+      "ODROID",
+      "ODROIDX2",
+      "SingleBoardComputer",
+      "SBC",
+      "EmbeddedLinux",
+      "SwayWM",
+      "Wayland",
+      "Embeetle",
+      "Arduino",
+      "Exynos4412",
+      "Debian",
+      "Armbian",
+      "Linux612",
+      "Linux",
+      "DIY",
+      "Review"
+    ],
+    "categories": [
+      "arduino",
+      "embedded",
+      "electronics"
+    ]
+  },
+  {
     "title": "UDOO NEO",
     "description": "",
     "videoId": "_SZTSxJ31VM",
@@ -7,7 +58,7 @@
     "channelTitle": "Robby roboter",
     "channelUrl": "https://www.youtube.com/channel/UCBHWZ3DA4f7c1eKFUC4f1cA",
     "published": "12/9/2026",
-    "views": "156 views",
+    "views": "157 views",
     "thumbnails": {
       "default": {
         "url": "https://i.ytimg.com/vi/_SZTSxJ31VM/default.jpg",
@@ -41,7 +92,7 @@
     "channelTitle": "Robby roboter",
     "channelUrl": "https://www.youtube.com/channel/UCBHWZ3DA4f7c1eKFUC4f1cA",
     "published": "12/8/2026",
-    "views": "21 views",
+    "views": "147 views",
     "thumbnails": {
       "default": {
         "url": "https://i.ytimg.com/vi/UVaZg-Dcz8U/default.jpg",
@@ -151,7 +202,7 @@
     "channelTitle": "Robby roboter",
     "channelUrl": "https://www.youtube.com/channel/UCBHWZ3DA4f7c1eKFUC4f1cA",
     "published": "12/4/2026",
-    "views": "1,112 views",
+    "views": "1,126 views",
     "thumbnails": {
       "default": {
         "url": "https://i.ytimg.com/vi/osLfM-fRn_k/default.jpg",
@@ -236,7 +287,7 @@
     "channelTitle": "Robby roboter",
     "channelUrl": "https://www.youtube.com/channel/UCBHWZ3DA4f7c1eKFUC4f1cA",
     "published": "11/28/2026",
-    "views": "151 views",
+    "views": "154 views",
     "thumbnails": {
       "default": {
         "url": "https://i.ytimg.com/vi/wZ3F1GzALU4/default.jpg",
@@ -352,7 +403,7 @@
     "channelTitle": "Robby roboter",
     "channelUrl": "https://www.youtube.com/channel/UCBHWZ3DA4f7c1eKFUC4f1cA",
     "published": "11/26/2026",
-    "views": "78 views",
+    "views": "89 views",
     "thumbnails": {
       "default": {
         "url": "https://i.ytimg.com/vi/wyL3CtrcJ2I/default.jpg",
@@ -399,7 +450,7 @@
     "channelTitle": "Robby roboter",
     "channelUrl": "https://www.youtube.com/channel/UCBHWZ3DA4f7c1eKFUC4f1cA",
     "published": "11/25/2026",
-    "views": "122 views",
+    "views": "140 views",
     "thumbnails": {
       "default": {
         "url": "https://i.ytimg.com/vi/ts45_I9aEFI/default.jpg",
@@ -448,7 +499,7 @@
     "channelTitle": "Robby roboter",
     "channelUrl": "https://www.youtube.com/channel/UCBHWZ3DA4f7c1eKFUC4f1cA",
     "published": "11/25/2026",
-    "views": "244 views",
+    "views": "250 views",
     "thumbnails": {
       "default": {
         "url": "https://i.ytimg.com/vi/MJGfPnvomCU/default.jpg",
@@ -496,7 +547,7 @@
     "channelTitle": "Robby roboter",
     "channelUrl": "https://www.youtube.com/channel/UCBHWZ3DA4f7c1eKFUC4f1cA",
     "published": "11/25/2026",
-    "views": "1,165 views",
+    "views": "1,169 views",
     "thumbnails": {
       "default": {
         "url": "https://i.ytimg.com/vi/Lnx0BU6aLL0/default.jpg",
