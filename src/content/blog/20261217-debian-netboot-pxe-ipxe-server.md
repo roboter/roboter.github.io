@@ -1,6 +1,6 @@
 ---
 title: 'Debian Network Boot Server (PXE / iPXE / HTTP / NFS / Hiren’s BootCD PE)'
-description: 'Build a Debian 12 PXE/iPXE netboot server on ODROID-X2 using proxyDHCP, nginx, unfs3, and wimboot to boot Linux Live ISOs and Hiren’s BootCD PE.'
+description: 'Build a Debian 12 PXE/iPXE netboot server on ODROID-X2 using PXE-filtered dnsmasq, nginx, unfs3, and wimboot to boot Linux Live ISOs and Hiren’s BootCD PE.'
 pubDate: '2026-12-17T16:25:00'
 heroImage: '/images/20261217-debian-netboot-pxe-ipxe-server/hero.jpg'
 categories: ['embedded', 'electronics', 'ARM']
@@ -10,7 +10,7 @@ authors: ['robby.roboter']
 
 > **Source & Build Scripts:** [github.com/roboter/odroidx2](https://github.com/roboter/odroidx2) (pre-integrated into the [ODROID-X2 Debian Bookworm + Sway + Embeetle IDE](/blog/20261216-odroid-x2-armbian-sway-embeetle/) image)
 
-Set up a Debian 12 (Bookworm) network boot server using `dnsmasq` (`proxyDHCP` + TFTP), `nginx` (HTTP), `unfs3` (NFSv3), `vsftpd` (optional anonymous FTP), and `wimboot` to boot **Linux Live ISOs** and **Hiren’s BootCD PE x64**.
+Set up a Debian 12 (Bookworm) network boot server using `dnsmasq` (PXE-filtered DHCP + TFTP), `nginx` (HTTP), `unfs3` (NFSv3), `vsftpd` (optional anonymous FTP), and `wimboot` (with a `newc` CPIO bundle for legacy BIOS `pxelinux.0`) to boot **Linux Live ISOs** and **Hiren’s BootCD PE x64**.
 
 > **Security notice:** This configuration provides unauthenticated access on your local network (anonymous read-only FTP, `nginx` directory listing with `autoindex on`, and NFS `no_root_squash`). Run it only on a trusted LAN.
 
@@ -18,14 +18,14 @@ Set up a Debian 12 (Bookworm) network boot server using `dnsmasq` (`proxyDHCP` +
 
 ## Architecture Overview
 
-| Service               | Role                                                                | Port(s)                                                     |
-| :-------------------- | :------------------------------------------------------------------ | :---------------------------------------------------------- |
-| **`dnsmasq`**         | `proxyDHCP` boot responder (`port=0`, DNS disabled) + TFTP          | `67/udp`, `4011/udp`, `69/udp` (+ ephemeral UDP data ports) |
-| **`nginx`**           | Fast HTTP server for iPXE scripts, kernels, initrds, and `boot.wim` | `80/tcp`                                                    |
-| **`rpcbind`**         | ONC RPC portmapper required by `unfs3`                              | `111/tcp+udp`                                               |
-| **`unfs3` (`unfsd`)** | User-space NFSv3 server for Linux live root filesystems             | `2049/tcp+udp`                                              |
-| **`vsftpd`**          | Optional read-only anonymous FTP access to `/srv/netboot`           | `21/tcp`, `40000–40100/tcp`                                 |
-| **`wimboot`**         | iPXE loader for Windows PE (`bootmgr` / `BCD` / `boot.wim`)         | — (served via HTTP)                                         |
+| Service               | Role                                                                | Port(s)                                         |
+| :-------------------- | :------------------------------------------------------------------ | :---------------------------------------------- |
+| **`dnsmasq`**         | PXE/iPXE DHCP responder (`port=0`, DNS disabled) + TFTP             | `67/udp`, `69/udp` (+ ephemeral UDP data ports) |
+| **`nginx`**           | Fast HTTP server for iPXE scripts, kernels, initrds, and `boot.wim` | `80/tcp`                                        |
+| **`rpcbind`**         | ONC RPC portmapper required by `unfs3`                              | `111/tcp+udp`                                   |
+| **`unfs3` (`unfsd`)** | User-space NFSv3 server for Linux live root filesystems             | `2049/tcp+udp`                                  |
+| **`vsftpd`**          | Optional read-only anonymous FTP access to `/srv/netboot`           | `21/tcp`, `40000–40100/tcp`                     |
+| **`wimboot`**         | iPXE loader for Windows PE (`bootmgr` / `BCD` / `boot.wim`)         | — (served via HTTP)                             |
 
 Storage layout under `/srv/netboot`:
 
@@ -41,7 +41,6 @@ Storage layout under `/srv/netboot`:
     ├── ipxe.efi               # UEFI x86_64 iPXE binary
     ├── pxelinux.0             # Legacy BIOS PXELINUX binary
     ├── ldlinux.c32 libcom32.c32 libutil.c32 menu.c32 vesamenu.c32
-    ├── ipxe.lkrn              # iPXE kernel for BIOS PXELINUX chainloading
     ├── pxelinux.cfg/default   # Auto-generated BIOS PXELINUX boot menu
     └── images/                # Kernels & initrds for TFTP/HTTP
 ```
@@ -131,11 +130,11 @@ sudo systemctl enable --now rpcbind.service unfs3.service
 
 ---
 
-## 3. Configure `dnsmasq` (`proxyDHCP` + TFTP)
+## 3. Configure `dnsmasq` (PXE-Filtered DHCP + TFTP)
 
-Using **`proxyDHCP`** (`dhcp-range=<subnet>,proxy`) allows your existing router to remain the sole DHCP IP allocator while `dnsmasq` supplies only the PXE/iPXE boot server and filename—avoiding DHCP offer races and IP pool collisions.
-
-_(If you instead run `dnsmasq` as a full DHCP server with an IP range, it will only work reliably if your router’s DHCP server is disabled and the range does not overlap.)_
+> **Why not `proxyDHCP` here?** While `proxyDHCP` (`dhcp-range=192.168.8.0,proxy`) avoids issuing IP leases, older BIOS PXE ROMs (`UNDI:002001`) often fail with `PXE-E78: Could not locate boot server`, and `pxe-service` cannot pass `http://` URLs to iPXE. The working configuration below filters DHCP with `dhcp-ignore=tag:!nb` so `dnsmasq` replies only to `PXEClient`, `Linux ipconfig`, and `iPXE`, and uses `pxelinux.0` (which reuses its initial lease without sending a second competing `DHCPDISCOVER`).
+>
+> **Important coexistence note:** Your router’s DHCP server will still race with `dnsmasq` for `PXEClient` requests unless the router’s DHCP is disabled or loses the race. Keep the `dhcp-range` pool (`192.168.8.100–192.168.8.145`) outside your router’s active DHCP pool.
 
 Create `/etc/dnsmasq.d/netboot.conf`:
 
@@ -143,15 +142,22 @@ Create `/etc/dnsmasq.d/netboot.conf`:
 port=0
 interface=eth0
 bind-interfaces
-dhcp-range=192.168.8.0,proxy
+dhcp-range=192.168.8.100,192.168.8.145,255.255.255.0,12h
+dhcp-option=3,192.168.8.1
+dhcp-option=6,192.168.8.1
+dhcp-vendorclass=set:nb,PXEClient
+dhcp-vendorclass=set:nb,Linux ipconfig
+dhcp-userclass=set:nb,iPXE
+dhcp-ignore=tag:!nb
 enable-tftp
 tftp-root=/srv/netboot/tftp
 log-dhcp
-dhcp-match=set:ipxe,175
-pxe-service=tag:ipxe,x86PC,"iPXE",http://192.168.8.146/tftp/boot.ipxe
-pxe-service=tag:ipxe,X86-64_EFI,"iPXE",http://192.168.8.146/tftp/boot.ipxe
-pxe-service=tag:!ipxe,x86PC,"PXELINUX",pxelinux
-pxe-service=tag:!ipxe,X86-64_EFI,"iPXE UEFI",ipxe.efi
+dhcp-match=set:efi-x86_64,option:client-arch,7
+dhcp-match=set:efi-x86_64,option:client-arch,9
+dhcp-userclass=set:ipxe,iPXE
+dhcp-boot=tag:!ipxe,tag:!efi-x86_64,pxelinux.0
+dhcp-boot=tag:!ipxe,tag:efi-x86_64,ipxe.efi
+dhcp-boot=tag:ipxe,http://192.168.8.146/tftp/boot.ipxe
 ```
 
 Add `/etc/systemd/system/dnsmasq.service.d/wait-net.conf` so `dnsmasq` waits for `eth0` and `/srv/netboot/tftp`:
@@ -230,7 +236,6 @@ sudo cp -L \
   /usr/lib/syslinux/modules/bios/menu.c32 \
   /usr/lib/syslinux/modules/bios/vesamenu.c32 \
   /usr/lib/ipxe/ipxe.efi \
-  /boot/ipxe.lkrn \
   /srv/netboot/tftp/
 ```
 
@@ -264,6 +269,19 @@ Because `nginx` on `ext4` is **case-sensitive**, verify the extracted paths matc
 ```bash
 ls -R /srv/netboot/images/hbcd-pe-x64
 ls -lh /srv/netboot/images/hbcd-pe-x64/sources/boot.wim
+```
+
+For legacy BIOS `pxelinux.0` (which cannot pass multiple named files to `wimboot` or use `http://` URLs, and cannot chain `ipxe.lkrn` without hitting `PXE-EC8`), pack `bootmgr`, `bcd`, `boot.sdi`, and `boot.wim` into a `newc` CPIO archive and symlink it into the TFTP tree:
+
+```bash
+mkdir -p /tmp/cpio_stage /srv/netboot/tftp/images/hbcd-pe-x64
+cp -f /srv/netboot/images/hbcd-pe-x64/bootmgr /tmp/cpio_stage/bootmgr
+cp -f /srv/netboot/images/hbcd-pe-x64/boot/bcd /tmp/cpio_stage/bcd
+cp -f /srv/netboot/images/hbcd-pe-x64/boot/boot.sdi /tmp/cpio_stage/boot.sdi
+ln -sf /srv/netboot/images/hbcd-pe-x64/sources/boot.wim /tmp/cpio_stage/boot.wim
+(cd /tmp/cpio_stage && ls -1 bootmgr bcd boot.sdi boot.wim | sudo cpio -L -H newc -o > /srv/netboot/images/hbcd-pe-x64/hbcd.cpio)
+rm -rf /tmp/cpio_stage
+sudo ln -sf /srv/netboot/images/hbcd-pe-x64/hbcd.cpio /srv/netboot/tftp/images/hbcd-pe-x64/hbcd.cpio
 ```
 
 Create `/srv/netboot/images/hbcd-pe-x64/meta.env`:
@@ -346,9 +364,9 @@ for meta in "$IMG_DIR"/*/meta.env; do
     cat >> "$TFTP_DIR/pxelinux.cfg/default" << EOM
 
 LABEL $SLUG
-  MENU LABEL ^${i}. $TITLE (via iPXE)
-  KERNEL ipxe.lkrn
-  APPEND dhcp && chain http://${SERVER_IP}/tftp/boot.ipxe
+  MENU LABEL ^${i}. $TITLE
+  LINUX wimboot
+  INITRD images/${SLUG}/hbcd.cpio
 EOM
   else
     cat >> "$TFTP_DIR/pxelinux.cfg/default" << EOM
