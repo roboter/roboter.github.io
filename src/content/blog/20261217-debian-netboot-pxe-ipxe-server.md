@@ -292,6 +292,8 @@ TITLE="Hirens BootCD PE x64"
 TYPE="wimboot"
 ```
 
+![Hiren’s BootCD PE x64 booted over network](/images/20261217-debian-netboot-pxe-ipxe-server/hirens-bootcd-pe.png)
+
 ### Option B: Linux Live ISO over NFSv3 (Example: Linux Mint 22.3)
 
 1. Extract the ISO’s live tree (`casper` and `.disk` for Ubuntu/Mint ISOs) into `/srv/netboot/images/mint-22.3-x64/`:
@@ -413,7 +415,7 @@ iseq \${platform} efi && initrd -n bootmgfw.efi http://${SERVER_IP}/images/${SLU
 iseq \${platform} efi && initrd -n bcd http://${SERVER_IP}/images/${SLUG}/efi/microsoft/boot/bcd || initrd -n bcd http://${SERVER_IP}/images/${SLUG}/boot/bcd
 initrd -n boot.sdi http://${SERVER_IP}/images/${SLUG}/boot/boot.sdi
 initrd -n boot.wim http://${SERVER_IP}/images/${SLUG}/sources/boot.wim
-boot || goto start
+boot || prompt Press any key to continue... && goto start
 EOM
   else
     cat >> "$TFTP_DIR/boot.ipxe" << EOM
@@ -421,7 +423,7 @@ EOM
 :${SLUG}
 kernel http://${SERVER_IP}/tftp/images/${SLUG}/${KERNEL} ${APPEND_ARGS:-}
 initrd http://${SERVER_IP}/tftp/images/${SLUG}/${INITRD}
-boot || goto start
+boot || prompt Press any key to continue... && goto start
 EOM
   fi
 done
