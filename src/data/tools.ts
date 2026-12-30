@@ -109,4 +109,27 @@ export const tools: ToolItem[] = [
     accentColor: 'from-cyan-500 to-blue-600',
     buttonBg: 'bg-cyan-600 hover:bg-cyan-500',
   },
+  {
+    id: 'pcb-drill-gcode',
+    title: 'PCB Drill to GRBL G-code',
+    tagline: 'Convert Excellon (.drl, .nc) Drill Files into CNC GRBL G-code',
+    shortDescription:
+      'Browser-based converter that turns KiCad, Eagle, or EasyEDA Excellon drill files into ready-to-run GRBL G-code (.nc) with only drill depth required.',
+    category: 'CNC & PCB Fabrication',
+    statusBadge: 'Interactive Web Tool',
+    statusColor: 'emerald',
+    platforms: ['Browser / SVG', 'GRBL 0.9 / 1.1'],
+    techStack: ['React', 'Excellon Parser', 'GRBL G-code', 'SVG Preview'],
+    tags: ['PCB', 'CNC', 'GRBL', 'G-code', 'Tools'],
+    features: [
+      'Parses metric & inch Excellon drill files (.drl, .xln, .txt) with TZ/LZ zero suppression',
+      'Single required input: Drill Depth (mm) with safe GRBL defaults (G21, G90, Z0, S1000, F80)',
+      'Live color-coded SVG hole map preview with per-tool hole counts',
+      'One-click Copy or Download .nc G-code file',
+    ],
+    toolUrl: '/tools/pcb-drill-gcode',
+    previewImage: '/images/tools/pcb-drill-gcode.jpg',
+    accentColor: 'from-emerald-500 to-green-600',
+    buttonBg: 'bg-emerald-600 hover:bg-emerald-500',
+  },
 ];
