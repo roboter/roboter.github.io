@@ -14,7 +14,14 @@ The **UDOO Neo** is built around an unusual SoC: the **NXP i.MX 6SoloX** (`MCIMX
 
 In a typical DIY CNC setup, you need two separate boards—a Raspberry Pi running **CNCjs** and an Arduino/STM32 running **Grbl** connected over USB-Serial. On the UDOO Neo, both halves live inside one chip and can talk directly through a **shared physical DDR memory window**—no USB-UART cable, no baud-rate bottleneck, and hard real-time step pulses isolated on the Cortex-M4.
 
-This tutorial documents the exact software versions, installs, pitfalls, and code changes made across **two projects** (`grblHAL` and `cncjs`) to make the whole stack boot automatically and run natively on the UDOO Neo.
+This tutorial documents the exact software versions, installs, pitfalls, and code changes made across **two projects** ([`grblHAL` (`roboter/core`, branch `udoo-neo-m4`)](https://github.com/roboter/core/tree/udoo-neo-m4) and [`cncjs`](https://github.com/cncjs/cncjs), branch `udoo-neo-m4`) to make the whole stack boot automatically and run natively on the UDOO Neo.
+
+### Project Repositories
+
+- **grblHAL M4 Driver & Bridge:** [`roboter/core` (`udoo-neo-m4`)](https://github.com/roboter/core/tree/udoo-neo-m4/drivers/udoo_neo) (forked from [`grblHAL/core`](https://github.com/grblHAL/core))
+- **CNCjs Host Integration:** [`cncjs/cncjs`](https://github.com/cncjs/cncjs) (local `udoo-neo-m4` branch with `UdooNeoBridge.js`)
+- **M4 Firmware Loader:** [`UDOOboard/udooneo-m4uploader`](https://github.com/UDOOboard/udooneo-m4uploader)
+- **T8 CNC Reference Firmware:** [`roboter/T8-CNC-Firmware`](https://github.com/roboter/T8-CNC-Firmware) (used for `$4=0` and `T8×4` `800` steps/mm verification)
 
 ---
 
@@ -68,8 +75,8 @@ Tested directly on **UDOO Neo Extended**:
 | **Host C Compiler** | `gcc` `7.4.0` (`Ubuntu/Linaro 7.4.0-1ubuntu1~18.04.1`) | Compiles `grbl_bridge` & `node-gyp` addons |
 | **M4 Uploader** | `udooneo-m4uploader` `v2.2.0` | Loads firmware to `0x84000000` |
 | **Node.js / npm** | **`v16.20.2`** (`linux-armv7l`) / `npm 8.19.4` | **Important:** Node 18+ requires `glibc >= 2.28` |
-| **grblHAL** | `1.1f` (branch `udoo-neo-m4`) | Custom `drivers/udoo_neo/` HAL driver |
-| **CNCjs** | `1.13.0` (branch `udoo-neo-m4`) | Custom `UdooNeoBridge` (`/dev/udoo-neo-m4`) |
+| **grblHAL** | `1.1f` ([`roboter/core`](https://github.com/roboter/core/tree/udoo-neo-m4), branch `udoo-neo-m4`) | Custom `drivers/udoo_neo/` HAL driver + `grbl_bridge` |
+| **CNCjs** | `1.13.0` ([`cncjs/cncjs`](https://github.com/cncjs/cncjs), branch `udoo-neo-m4`) | Custom `UdooNeoBridge` (`/dev/udoo-neo-m4`) |
 
 ### Step 1: Install Build Tools & Node.js `v16.20.2` on UDOO Neo
 
@@ -93,28 +100,39 @@ npm -v    # 8.19.4
 
 ## 3. Part 1 — `grblHAL` Driver & Shared-Memory Bridge (`udoo-neo-m4`)
 
-All M4 firmware and bridge code lives in `projects/grblHAL/drivers/udoo_neo/` on branch `udoo-neo-m4`:
+All M4 firmware and bridge code lives in [`drivers/udoo_neo/`](https://github.com/roboter/core/tree/udoo-neo-m4/drivers/udoo_neo) on branch `udoo-neo-m4`:
 
 ### Key Changes Implemented
 
 1. **Linker & Startup (`linker.ld`, `startup.c`)**:
-   - Places `.vectors` and `.text` at `0x84000000`, time-critical stepper ISRs (`.tcm_code`) in zero-wait-state **TCML (`0x1FFF8000`)**, and `.data`/`.bss` in **TCMU (`0x20000000`)**.
+   - Places `.vectors` and `.text` at `0x84000000`, time-critical code (`.tcm_code` plus `stepper.o`, `driver.o`, `motion_control.o`, and `planner.o`) in zero-wait-state **TCML (`0x1FFF8000`)**, and `.data`/`.bss` in **TCMU (`0x20000000`)**.
    - Writes `0x000001FF` to `0xBFF0FFF4` in `Reset_Handler` so `udooneo-m4uploader` detects M4 boot immediately.
    - Sets **`SCB->VTOR = (uint32_t)vector_table;`** (critical: without this, `SysTick` jumps to `0x00000000` instead of `0x84000000`).
    - Enables the Cortex-M4 FPU (`SCB->CPACR |= (0xFu << 20)`).
 
 2. **Hardware Driver (`driver.h`, `driver.c`, `my_machine.h`)**:
-   - Maps a **Protoneer Arduino CNC Shield v3** directly to UDOO Neo M4 `GPIO4` / `GPIO5` pins (`X/Y/Z STEP`, `X/Y/Z DIR`, `EN`, `X/Y/Z LIMIT`, `SPINDLE_EN`, and Pin 13 `GPIO4_IO06` LED).
+   - Maps a **Protoneer Arduino CNC Shield v3** (modified with `VDD` cut from `5V` and jumpered to `3.3V` for UDOO Neo GPIO safety) directly to UDOO Neo M4 `GPIO4` / `GPIO5` pins (`X/Y/Z STEP`, `X/Y/Z DIR`, `EN`, `X/Y/Z LIMIT`, `SPINDLE_EN` on `D12`, and `SPINDLE_DIR` / LED on `D13` `GPIO4_IO06`).
+
+![Protoneer CNC Shield v3 3.3V Logic Modification](/images/20261127-udoo-neo-cnc/cnc-shield-3v3-mod.svg)
    - **Avoids `GPT` completely**: On i.MX 6SoloX, Linux uses `GPT` as its system timer during boot. Touching `GPT->CR` from M4 hangs Linux right after the Tux splash! Instead, our driver uses:
-     - **`SysTick`** (`227000` cycles = `1 ms`) for `get_elapsed_ticks()`, `get_micros()`, and `M4_STOP_FLAG` (`0xBFF0FFFF`) so `udooneo-m4uploader` can stop/reflash M4 live.
-     - **`EPIT1`** (`24 MHz` OSC) for step rate timing.
-     - **`EPIT2`** (`EPIT2_IRQn = 57`, `24 MHz` OSC) for step pulse off-time.
-   - **Realtime Command Handling**: Since `hal.stream` is assigned directly (not via `stream_connect()`), `driver_init()` sets `enqueue_realtime_command = protocol_enqueue_realtime_command;` and `shm_read()` passes each incoming byte through it so `?`, `!`, `~`, and `0x18` work.
+     - **`SysTick`** (`227000` cycles = `1 ms`, priority `3`) for `get_elapsed_ticks()`, `get_micros()`, `M4_STOP_FLAG` (`0xBFF0FFFF`), and a `16 ms` scan of `shm->rx_buf` for `0x18` (`Ctrl-X`) so mid-move soft resets halt `EPIT1`/`EPIT2` and release `STEP_EN` immediately.
+     - **`EPIT1`** (`CLKSRC(1)` = `66 MHz ipg_clk`, priority `0`) for step rate timing (`EPIT_CR_EN_MASK` set before writing `LR` and clearing `EPIT_CR_IOVW_MASK`).
+     - **`EPIT2`** (`EPIT2_IRQn = 57`, `CLKSRC(1)` = `66 MHz ipg_clk`, priority `1`) for dynamic step pulse off-time (`>= 20 µs` default).
+     *(Note: On i.MX 6SoloX, `EPIT` `CLKSRC(3)` is the `32.768 kHz` oscillator—not `24 MHz`—so `CLKSRC(1)` at `66 MHz` is required for microsecond-accurate step timing.)*
+   - **Spindle Relay Support (`M3` / `M4` / `M5`)**: Registers `SpindleType_Basic` (`"Relay"`) via `spindle_register()` driving `D12` (`SPINDLE_EN_PORT`, `GPIO4_IO04`) and `D13` (`SPINDLE_DIR_PORT`, `GPIO4_IO06`), initialized OFF on boot.
+   - **CNC Shield v3 + T8 Defaults (`my_machine.h`)**: Sets `DEFAULT_STEP_PULSE_MICROSECONDS 20`, `DEFAULT_ENABLE_SIGNALS_INVERT_MASK 0` (`$4=0` for active-low A4988 `EN`), `MAX_AMASS_LEVEL 1`, and `DEFAULT_X/Y/Z_STEPS_PER_MM 800.0f` (`$100`/`$101`/`$102=800` for `1.8°` motors at `1/16` microstepping on `T8×4` `4 mm`-lead screws).
+   - **Realtime Command Handling**: Since `hal.stream` is assigned directly (not via `stream_connect()`), `driver_init()` sets `enqueue_realtime_command = protocol_enqueue_realtime_command;` and `shm_read()` passes each incoming byte through it so `?`, `!`, `~`, and `0x18` work. `shm_init()` also flushes/disables `LMEM->PSCCR` if enabled.
    - **HAL Self-Test Capability**: Sets `hal.driver_cap.step_pulse_delay = On;` so `grblHAL` boots cleanly into `Idle` instead of `ALARM:16`.
    - **Custom `$LED` Command**: Registers `$LED=1|ON`, `$LED=0|OFF`, and `$LED` (toggle) via `system_register_commands()` to drive the built-in orange LED (`GPIO4_IO06`).
 
-3. **Non-Sudo Userspace Bridge (`grbl_bridge.c`)**:
-   - Maps `/dev/mem` at `0x84700000` with `O_RDWR | O_SYNC` and bridges `stdin`/`stdout` (or `--listen <port>`) to the shared ring buffers.
+3. **How the Shared-Memory Bridge Works (`grbl_bridge.c`)**:
+   - Opens `/dev/mem` (`O_RDWR | O_SYNC`) and `mmap`s `8192` bytes at physical address `0x84700000`, waiting until `shm->magic == 0x4752424C` (`"GRBL"`).
+   - Runs a single-threaded `select()` loop (`tv_usec = 20000`, `20 ms` timeout) bridging two directions without locks:
+     - **M4 → A9 (`tx_buf`):** Drains bytes while `m4_to_a9_rd != m4_to_a9_wr` directly to `stdout` (or the active TCP client socket).
+     - **A9 → M4 (`rx_buf`):** Reads up to `128` bytes from `stdin` (or the TCP socket), applies backpressure (`usleep(500)`) if `rx_buf` is full, writes each byte, issues `__sync_synchronize()`, and increments `a9_to_m4_wr`.
+   - Supports two transport modes:
+     - **Pipe mode (default):** Bridges `stdin`/`stdout` directly when spawned by `cncjs` (`UdooNeoBridge.js`).
+     - **TCP mode (`--listen <port>`):** Listens on a TCP port for remote `cncjs` testing via `UDOO_NEO_HOST`.
    - Installed as **setuid-root** (`root:dialout`, mode `4750`) at `/usr/local/bin/grbl_bridge` so user `udooer` (in group `dialout`) can run `cncjs` without `sudo`.
 
 ### Build, Flash & Test M4
@@ -164,14 +182,38 @@ node /usr/local/lib/node_modules/npm/node_modules/node-gyp/bin/node-gyp.js rebui
 
 ## 5. Auto-Start at Boot & LED Macros
 
-1. **Auto-load M4 firmware on boot:**
+1. **Auto-load M4 firmware on boot (after `ssh.service` & without SHM conflict):**
 
 ```bash
 sudo cp ~/projects/grblHAL/drivers/udoo_neo/out/grblhal.bin /var/opt/m4/m4last.fw
-# Ensure /boot/uEnv.txt has: m4_enabled=true
+sudo systemctl disable --now udooneo-m4-serial.service   # avoids 0x84700000 SHM conflict
+# Ensure udooneo-m4-autostart.service uses After=ssh.service (starting at local-fs.target freezes M4 ~1.1 s into boot)
 ```
 
-2. **Install & enable `cncjs.service` on port `8080`:**
+2. **Prevent A9 `cpuidle` `WAIT` from gating `ipg_clk` (`66 MHz` → `6.68 MHz`):**
+
+When Linux on the Cortex-A9 enters `cpuidle` `WAIT` (`state1`) or `LOW-POWER-IDLE` (`state2`), `ipg_clk` drops ~10×, making steppers run slow and jagged whenever serial traffic pauses. Create `/etc/systemd/system/disable-cpuidle-wait.service` to disable `state1` and `state2` at boot while keeping `state0` (`WFI`) enabled:
+
+```ini
+[Unit]
+Description=Disable cpuidle WAIT and LOW-POWER-IDLE to keep M4 IPG clock at 66 MHz
+After=multi-user.target
+
+[Service]
+Type=oneshot
+ExecStart=/bin/sh -c 'echo 1 > /sys/devices/system/cpu/cpu0/cpuidle/state1/disable && echo 1 > /sys/devices/system/cpu/cpu0/cpuidle/state2/disable'
+RemainAfterExit=yes
+
+[Install]
+WantedBy=multi-user.target
+```
+
+```bash
+sudo systemctl daemon-reload
+sudo systemctl enable --now disable-cpuidle-wait.service
+```
+
+3. **Install & enable `cncjs.service` on port `8080`:**
 
 ```bash
 sudo cp ~/projects/grblHAL/drivers/udoo_neo/cncjs.service /etc/systemd/system/cncjs.service
@@ -179,7 +221,7 @@ sudo systemctl daemon-reload
 sudo systemctl enable --now cncjs.service
 ```
 
-3. **Add `LED On` / `LED Off` Macros in `~/.cncrc` (or via the CNCjs Macro widget):**
+4. **Add `LED On` / `LED Off` Macros in `~/.cncrc` (or via the CNCjs Macro widget):**
    - **LED On** → `$LED=1`
    - **LED Off** → `$LED=0`
 
