@@ -1,105 +1,148 @@
 ---
 import Base from '@layouts/Base.astro';
+import { ShieldCheck } from 'lucide-react';
 
 const pageTitle = 'Privacy Policy — Robby roboter';
 const pageDescription =
-  'Privacy policy for begemotik.ee covering Google AdSense cookies, embedded YouTube videos, GitHub Giscus comments, and local browser storage.';
-const lastUpdated = '2027-01-02';
+  'Privacy Policy for begemotik.ee (Robby roboter Blog), detailing cookies, Google AdSense advertising, Google Analytics, comments, and visitor rights.';
 ---
 
-<Base
-  title={pageTitle}
-  meta_title={pageTitle}
-  description={pageDescription}
-  hideHero={true}
-  hideVideos={true}
->
-  <article class="py-6 max-w-3xl mx-auto prose prose-zinc dark:prose-invert">
-    <div class="not-prose mb-8">
-      <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border border-emerald-500/20 mb-3">
-        Legal &amp; Privacy
-      </span>
-      <h1 class="text-3xl sm:text-4xl font-bold tracking-tight text-zinc-900 dark:text-white">
+<Base title={pageTitle} meta_title={pageTitle} description={pageDescription} hideHero={true} hideVideos={true}>
+  <div class="py-6 max-w-4xl mx-auto">
+    <div class="rounded-3xl border border-zinc-200/80 dark:border-zinc-800/80 bg-white/70 dark:bg-zinc-900/70 backdrop-blur-xl p-6 sm:p-10 mb-8 shadow-sm">
+      <div class="inline-flex items-center gap-2 px-3 py-1 mb-4 text-xs font-mono font-medium rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">
+        <ShieldCheck className="w-3.5 h-3.5" />
+        <span>Privacy &amp; Cookie Disclosure</span>
+      </div>
+
+      <h1 class="text-3xl sm:text-4xl font-black tracking-tight text-zinc-900 dark:text-zinc-50 mb-3">
         Privacy Policy
       </h1>
-      <p class="mt-2 text-sm text-zinc-500 dark:text-zinc-400">
-        Last updated: {lastUpdated} · Applies to <code>https://begemotik.ee</code>
+
+      <p class="text-sm font-mono text-zinc-500 dark:text-zinc-400">
+        Last updated: January 2, 2027 · Applies to begemotik.ee
       </p>
     </div>
 
-    <h2>1. Overview</h2>
-    <p>
-      <strong>Robby roboter Blog</strong> (<code>begemotik.ee</code>) is a static technical website publishing
-      electronics tutorials, microcontroller guides, open-source engineering software, and browser-based hardware tools.
-      We do not require user accounts, sell personal data, or run our own tracking database.
-    </p>
+    <div class="space-y-8 text-zinc-700 dark:text-zinc-300 text-base leading-relaxed">
+      <section class="rounded-3xl border border-zinc-200/70 dark:border-zinc-800 bg-white dark:bg-zinc-900/60 p-6 sm:p-8">
+        <h2 class="text-xl font-bold text-zinc-900 dark:text-white mb-3">1. Overview</h2>
+        <p>
+          This Privacy Policy explains how <strong>begemotik.ee</strong> (Robby roboter Blog) handles information when
+          you browse articles, watch embedded videos, or use the interactive hardware and software tools on this site.
+        </p>
+      </section>
 
-    <h2>2. Advertising &amp; Google AdSense</h2>
-    <p>
-      We use <strong>Google AdSense</strong> to display advertisements on this website. Third-party vendors,
-      including Google, use cookies or similar identifiers to serve ads based on a visitor&apos;s prior visits to
-      this site or other websites.
-    </p>
-    <ul>
-      <li>
-        Google&apos;s use of advertising cookies enables it and its partners to serve ads based on your visit to
-        <code>begemotik.ee</code> and/or other sites on the Internet.
-      </li>
-      <li>
-        You may opt out of personalized advertising at any time by visiting{' '}
-        <a href="https://adssettings.google.com/" target="_blank" rel="noopener noreferrer">
-          Google Ads Settings
-        </a>{' '}
-        or{' '}
-        <a href="https://www.aboutads.info/choices/" target="_blank" rel="noopener noreferrer">
-          aboutads.info
-        </a>.
-      </li>
-      <li>
-        For more information on how Google handles data in partner sites, see{' '}
-        <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener noreferrer">
-          How Google uses information from sites or apps that use our services
-        </a>.
-      </li>
-    </ul>
+      <section class="rounded-3xl border border-zinc-200/70 dark:border-zinc-800 bg-white dark:bg-zinc-900/60 p-6 sm:p-8">
+        <h2 class="text-xl font-bold text-zinc-900 dark:text-white mb-3">2. Google AdSense &amp; Advertising Cookies</h2>
+        <p class="mb-3">
+          This site uses <strong>Google AdSense</strong> to display advertisements. Third-party vendors, including
+          Google, use cookies to serve ads based on a user&apos;s prior visits to this website or other websites.
+        </p>
+        <ul class="list-disc pl-6 space-y-2 text-sm sm:text-base">
+          <li>
+            Google&apos;s use of advertising cookies enables it and its partners to serve ads based on your visit to
+            this site and/or other sites on the Internet.
+          </li>
+          <li>
+            You may opt out of personalized advertising by visiting{' '}
+            <a
+              href="https://adssettings.google.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="text-emerald-600 dark:text-emerald-400 underline"
+            >
+              Google Ads Settings
+            </a>{' '}
+            or{' '}
+            <a
+              href="https://www.aboutads.info/choices/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="text-emerald-600 dark:text-emerald-400 underline"
+            >
+              aboutads.info
+            </a>
+            .
+          </li>
+          <li>
+            Visitors from the European Economic Area (EEA), the UK, and Switzerland are presented with a consent
+            dialog where they can manage or withdraw consent for personalized ads and cookies.
+          </li>
+        </ul>
+      </section>
 
-    <h2>3. Embedded Content &amp; Third-Party Services</h2>
-    <ul>
-      <li>
-        <strong>YouTube Videos:</strong> Some articles and video pages embed videos from YouTube. Interacting with an
-        embedded player may allow YouTube/Google to set cookies and collect playback telemetry in accordance with
-        Google&apos;s Privacy Policy.
-      </li>
-      <li>
-        <strong>Giscus Comments (GitHub Discussions):</strong> Article comments are powered by{' '}
-        <a href="https://giscus.app/" target="_blank" rel="noopener noreferrer">
-          Giscus
-        </a>
-        , which uses GitHub Discussions. Posting a comment requires signing in with your GitHub account and is
-        governed by GitHub&apos;s Privacy Statement.
-      </li>
-      <li>
-        <strong>Google Fonts &amp; Hosting:</strong> Static assets are hosted on GitHub Pages, and typography may be
-        loaded from Google Fonts. Standard HTTP request metadata (such as IP address and user agent) may be processed
-        by the hosting provider for delivery and security.
-      </li>
-    </ul>
+      <section class="rounded-3xl border border-zinc-200/70 dark:border-zinc-800 bg-white dark:bg-zinc-900/60 p-6 sm:p-8">
+        <h2 class="text-xl font-bold text-zinc-900 dark:text-white mb-3">3. Analytics</h2>
+        <p>
+          We use <strong>Google Analytics (GA4)</strong> to understand aggregate traffic patterns (such as popular
+          tutorials and general device/region statistics). This helps prioritize new guides and engineering tools.
+        </p>
+      </section>
 
-    <h2>4. Local Storage &amp; Offline Cache</h2>
-    <p>
-      Interactive tools on this site (such as the OLED Simulator, LCD Character Generator, Label Generator, and
-      Si5351A Workbench) run entirely in your browser. Theme preference (light/dark mode) and offline Progressive Web
-      App (PWA) assets are stored locally on your device and are not transmitted to our servers.
-    </p>
-    <p>
-      For desktop and mobile applications distributed on this site, see also app-specific notices such as the{' '}
-      <a href="/software/circuitflow/privacy/">CircuitFlow Privacy Policy</a>.
-    </p>
+      <section class="rounded-3xl border border-zinc-200/70 dark:border-zinc-800 bg-white dark:bg-zinc-900/60 p-6 sm:p-8">
+        <h2 class="text-xl font-bold text-zinc-900 dark:text-white mb-3">4. Interactive Tools, Storage &amp; Comments</h2>
+        <ul class="list-disc pl-6 space-y-2 text-sm sm:text-base">
+          <li>
+            <strong>Browser Tools:</strong> Interactive utilities (such as the LCD Character Generator, SSD1306 OLED
+            Simulator, Label Generator, and Si5351A Workbench) run client-side in your browser.
+          </li>
+          <li>
+            <strong>Local Storage:</strong> The site stores your light/dark theme preference in your browser&apos;s{' '}
+            <code>localStorage</code>.
+          </li>
+          <li>
+            <strong>Comments:</strong> Blog comments are powered by{' '}
+            <a
+              href="https://giscus.app/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="text-emerald-600 dark:text-emerald-400 underline"
+            >
+              Giscus
+            </a>{' '}
+            (backed by GitHub Discussions). Posting a comment requires signing in with GitHub and is subject to
+            GitHub&apos;s privacy policy.
+          </li>
+          <li>
+            <strong>Embedded Media:</strong> Pages may include YouTube video thumbnails/embeds or links to external
+            repositories such as GitHub.
+          </li>
+        </ul>
+      </section>
 
-    <h2>5. Contact</h2>
-    <p>
-      If you have questions about this privacy policy or would like to get in touch regarding site content, please
-      reach out via the <a href="/contact/">Contact page</a>.
-    </p>
-  </article>
+      <section class="rounded-3xl border border-zinc-200/70 dark:border-zinc-800 bg-white dark:bg-zinc-900/60 p-6 sm:p-8">
+        <h2 class="text-xl font-bold text-zinc-900 dark:text-white mb-3">5. Contact</h2>
+        <p>
+          If you have questions about this Privacy Policy, you can reach out via the{' '}
+          <a href="/contact/" class="text-emerald-600 dark:text-emerald-400 underline">
+            Contact page
+          </a>
+          ,{' '}
+          <a
+            href="https://t.me/robby_roboter"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="text-emerald-600 dark:text-emerald-400 underline"
+          >
+            Telegram (@robby_roboter)
+          </a>
+          , or{' '}
+          <a
+            href="https://github.com/roboter"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="text-emerald-600 dark:text-emerald-400 underline"
+          >
+            GitHub
+          </a>
+          . For CircuitFlow desktop/mobile app privacy details, see the{' '}
+          <a href="/software/circuitflow/privacy/" class="text-emerald-600 dark:text-emerald-400 underline">
+            CircuitFlow Privacy Policy
+          </a>
+          .
+        </p>
+      </section>
+    </div>
+  </div>
 </Base>

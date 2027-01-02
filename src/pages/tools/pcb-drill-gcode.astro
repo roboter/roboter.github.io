@@ -1,0 +1,32 @@
+---
+import Base from '@layouts/Base.astro';
+import Page from '@layouts/Page.astro';
+import PcbDrillGcode from '@components/tools/PcbDrillGcode.jsx';
+
+const title = 'PCB Drill File to GRBL G-code Converter';
+const description =
+  'Convert Excellon PCB drill files (.drl, .nc, .xln) into ready-to-run GRBL CNC G-code (.nc) in your browser—just drop your drill file and set the drill depth.';
+---
+
+<Base meta_title={title} description={description} image="/images/tools/pcb-drill-gcode.jpg" hideHero={true}>
+  <script
+    type="application/ld+json"
+    set:html={JSON.stringify({
+      '@context': 'https://schema.org',
+      '@type': 'WebApplication',
+      name: 'PCB Drill to GRBL G-code Converter',
+      description,
+      url: 'https://begemotik.ee/tools/pcb-drill-gcode/',
+      applicationCategory: 'UtilitiesApplication',
+      operatingSystem: 'Any (Web Browser)',
+      offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+    })}
+  ></script>
+  <Page title="PCB Drill to GRBL G-code">
+    <p>
+      Drop an Excellon PCB drill file (from KiCad, Eagle, EasyEDA, or FlatCAM), specify your{' '}
+      <strong>drill depth</strong> in millimeters, and download ready-to-run GRBL G-code.
+    </p>
+    <PcbDrillGcode client:load />
+  </Page>
+</Base>

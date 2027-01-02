@@ -1,0 +1,175 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 520" width="100%" height="auto" role="img" aria-labelledby="title desc">
+  <title id="title">Isometric 3D View — Protoneer CNC Shield v3 3.3V Modification for UDOO Neo</title>
+  <desc id="desc">Exploded isometric 3D vector diagram showing the Protoneer CNC Shield v3 stacked above the UDOO Neo, with the 5V male header pin physically cut underneath and a green jumper wire soldered from 3.3V to 5V on top.</desc>
+  <defs>
+    <style>
+      .bg { fill: #0f172a; }
+      .title { fill: #f8fafc; font-family: ui-sans-serif, system-ui, -apple-system, sans-serif; font-size: 18px; font-weight: 700; }
+      .subtitle { fill: #94a3b8; font-family: ui-sans-serif, system-ui, -apple-system, sans-serif; font-size: 12px; }
+      .mono { fill: #e2e8f0; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; font-weight: 700; }
+      .small { fill: #cbd5e1; font-family: ui-sans-serif, system-ui, -apple-system, sans-serif; font-size: 11px; }
+      .ok-text { fill: #86efac; font-family: ui-sans-serif, system-ui, -apple-system, sans-serif; font-size: 12px; font-weight: 700; }
+      .cut-text { fill: #fca5a5; font-family: ui-sans-serif, system-ui, -apple-system, sans-serif; font-size: 12px; font-weight: 700; }
+      .wire-green { fill: none; stroke: #16a34a; stroke-width: 7; stroke-linecap: round; }
+      .wire-green-mid { fill: none; stroke: #22c55e; stroke-width: 4.5; stroke-linecap: round; }
+      .wire-green-hi { fill: none; stroke: #bbf7d0; stroke-width: 1.5; stroke-linecap: round; }
+      .align-line { fill: none; stroke: #475569; stroke-width: 1.2; stroke-dasharray: 3 3; }
+      .trace { fill: none; stroke: #38bdf8; stroke-width: 2.5; stroke-dasharray: 5 4; }
+    </style>
+    <marker id="arrow-cyan" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8"/>
+    </marker>
+  </defs>
+
+  <rect class="bg" width="920" height="520" rx="14"/>
+
+  <!-- Title -->
+  <text x="28" y="34" class="title">Protoneer CNC Shield v3 — Isometric 3D Modification Guide</text>
+  <text x="28" y="54" class="subtitle">Exploded stack view: snip the 5V male pin under the CNC Shield, then solder a jumper wire from 3.3V to 5V on top</text>
+
+  <!-- ================= BOTTOM BOARD: UDOO NEO (z = 0) ================= -->
+  <!-- Isometric basis: origin(460, 290), u(+x,+y)=(0.866, 0.5), v(-x,+y)=(-0.866, 0.5) -->
+  <!-- UDOO Neo PCB: u in [-170, 170], v in [-110, 110], thickness 12px -->
+  <!-- Top face corners:
+       TL(u=-170,v=-110): (408, 220) -> actually let's use exact:
+       u=-170,v=-110: x=460 + (-170+110)*0.866 = 408, y=350 + (-280)*0.5 = 210
+       TR(u=+170,v=-110): x=460 + (280)*0.866 = 702, y=350 + (60)*0.5 = 380
+       BR(u=+170,v=+110): x=460 + (60)*0.866 = 512, y=350 + (280)*0.5 = 490
+       BL(u=-170,v=+110): x=460 + (-280)*0.866 = 218, y=350 + (-60)*0.5 = 320 -->
+  <g id="udoo-neo">
+    <!-- Left front edge (BL -> BR) -->
+    <polygon points="218,320 512,490 512,502 218,332" fill="#1e293b" stroke="#475569" stroke-width="1.5"/>
+    <!-- Right front edge (BR -> TR) -->
+    <polygon points="512,490 702,380 702,392 512,502" fill="#0f172a" stroke="#475569" stroke-width="1.5"/>
+    <!-- Top face -->
+    <polygon points="408,210 702,380 512,490 218,320" fill="#273549" stroke="#64748b" stroke-width="2"/>
+    <text x="530" y="452" class="mono" transform="rotate(-30 530 452)" style="fill:#94a3b8;">UDOO Neo (Bottom Board)</text>
+
+    <!-- Female POWER Header on UDOO Neo along front-left edge (BL->BR) -->
+    <!-- Header block: 6 pins spaced along u from -120 to +30 at v=+82 -->
+    <polygon points="256,330 400,413 422,400 278,317" fill="#0f172a" stroke="#64748b" stroke-width="1.5"/>
+    <polygon points="256,330 400,413 400,427 256,344" fill="#020617" stroke="#475569" stroke-width="1.2"/>
+    <polygon points="400,413 422,400 422,414 400,427" fill="#1e293b" stroke="#475569" stroke-width="1.2"/>
+
+    <!-- 6 Female Socket Holes: RST, 3.3V, 5V, GND, GND, VIN -->
+    <!-- Centers along line from (278,330) to (398,399), step dx=24, dy=13.8 -->
+    <polygon points="274,330 282,325 289,329 281,334" fill="#020617" stroke="#64748b"/>
+    <polygon points="298,344 306,339 313,343 305,348" fill="#064e3b" stroke="#22c55e" stroke-width="1.5"/>
+    <polygon points="322,358 330,353 337,357 329,362" fill="#450a0a" stroke="#ef4444" stroke-width="1.5"/>
+    <polygon points="346,372 354,367 361,371 353,376" fill="#020617" stroke="#64748b"/>
+    <polygon points="370,386 378,381 385,385 377,390" fill="#020617" stroke="#64748b"/>
+    <polygon points="394,400 402,395 409,399 401,404" fill="#020617" stroke="#64748b"/>
+
+    <!-- Pin Labels below UDOO Neo edge -->
+    <text x="256" y="366" class="mono" style="font-size:10px;">RST</text>
+    <text x="275" y="382" class="mono" style="fill:#86efac; font-size:10px;">3.3V</text>
+    <text x="300" y="398" class="mono" style="fill:#fca5a5; font-size:10px;">5V (open)</text>
+    <text x="348" y="420" class="mono" style="font-size:10px;">GND</text>
+    <text x="374" y="434" class="mono" style="font-size:10px;">GND</text>
+    <text x="400" y="448" class="mono" style="font-size:10px;">VIN</text>
+  </g>
+
+  <!-- ================= ALIGNMENT & PINS BETWEEN BOARDS ================= -->
+  <!-- Top board is shifted UP by dz = 135px (y - 135) -->
+  <!-- Pin positions on top board bottom: y_top = y_bot - 135 -->
+  <g id="header-pins">
+    <!-- Alignment guides -->
+    <line class="align-line" x1="281" y1="226" x2="281" y2="330"/>
+    <line class="align-line" x1="305" y1="240" x2="305" y2="344"/>
+    <line class="align-line" x1="329" y1="254" x2="329" y2="358"/>
+    <line class="align-line" x1="353" y1="268" x2="353" y2="372"/>
+    <line class="align-line" x1="377" y1="282" x2="377" y2="386"/>
+    <line class="align-line" x1="401" y1="296" x2="401" y2="400"/>
+
+    <!-- Intact Gold Pins (length 44px down from shield bottom) -->
+    <!-- RST -->
+    <rect x="279" y="210" width="5" height="46" rx="1" fill="#facc15" stroke="#a16207"/>
+    <!-- 3.3V (INTACT) -->
+    <rect x="303" y="224" width="5" height="46" rx="1" fill="#facc15" stroke="#a16207"/>
+    <!-- 5V (SNIPPED SHORT! only 11px stub + red X) -->
+    <rect x="327" y="238" width="5" height="12" rx="1" fill="#ef4444" stroke="#991b1b"/>
+    <line x1="321" y1="258" x2="338" y2="275" stroke="#ef4444" stroke-width="3.5" stroke-linecap="round"/>
+    <line x1="338" y1="258" x2="321" y2="275" stroke="#ef4444" stroke-width="3.5" stroke-linecap="round"/>
+
+    <!-- GND, GND, VIN -->
+    <rect x="351" y="252" width="5" height="46" rx="1" fill="#facc15" stroke="#a16207"/>
+    <rect x="375" y="266" width="5" height="46" rx="1" fill="#facc15" stroke="#a16207"/>
+    <rect x="399" y="280" width="5" height="46" rx="1" fill="#facc15" stroke="#a16207"/>
+  </g>
+
+  <!-- ================= TOP BOARD: CNC SHIELD v3 (z = +135) ================= -->
+  <g id="cnc-shield">
+    <!-- Left front edge (y - 135) -->
+    <polygon points="218,185 512,355 512,367 218,197" fill="#1e40af" stroke="#60a5fa" stroke-width="1.5"/>
+    <!-- Right front edge -->
+    <polygon points="512,355 702,245 702,257 512,367" fill="#172554" stroke="#60a5fa" stroke-width="1.5"/>
+    <!-- Top PCB Face -->
+    <polygon points="408,75 702,245 512,355 218,185" fill="#1d4ed8" stroke="#93c5fd" stroke-width="2"/>
+
+    <text x="532" y="314" class="mono" transform="rotate(-30 532 314)" style="fill:#dbeafe;">Protoneer CNC Shield v3 (Top)</text>
+
+    <!-- 3D Isometric 12V Screw Terminal (back-left) -->
+    <g id="screw-terminal">
+      <polygon points="274,162 324,191 354,174 304,145" fill="#2563eb" stroke="#93c5fd" stroke-width="1.5"/>
+      <polygon points="274,162 324,191 324,212 274,183" fill="#1e40af" stroke="#60a5fa" stroke-width="1.5"/>
+      <polygon points="324,191 354,174 354,195 324,212" fill="#1e3a8a" stroke="#60a5fa" stroke-width="1.5"/>
+      <circle cx="304" cy="164" r="5" fill="#cbd5e1"/>
+      <circle cx="324" cy="175" r="5" fill="#cbd5e1"/>
+      <text x="235" y="148" class="mono" style="fill:#fcd34d;">12V–24V VMOT</text>
+    </g>
+
+    <!-- 3D Isometric A4988 Driver Sockets (X, Y, Z) -->
+    <g id="a4988-sockets">
+      <!-- X socket -->
+      <polygon points="384,126 446,162 416,179 354,143" fill="#0f172a" stroke="#ef4444" stroke-width="1.5"/>
+      <text x="394" y="158" class="mono" style="fill:#fca5a5;">X</text>
+      <!-- Y socket -->
+      <polygon points="458,169 520,205 490,222 428,186" fill="#0f172a" stroke="#22c55e" stroke-width="1.5"/>
+      <text x="468" y="201" class="mono" style="fill:#86efac;">Y</text>
+      <!-- Z socket -->
+      <polygon points="532,212 594,248 564,265 502,229" fill="#0f172a" stroke="#3b82f6" stroke-width="1.5"/>
+      <text x="542" y="244" class="mono" style="fill:#93c5fd;">Z</text>
+    </g>
+
+    <!-- Internal VDD Trace from 5V pad to A4988 VDD -->
+    <path class="trace" d="M 329 223 L 385 190 L 385 164" marker-end="url(#arrow-cyan)"/>
+
+    <!-- Solder Pads on Top of CNC Shield (POWER header) -->
+    <circle cx="281" cy="195" r="4.5" fill="#fbbf24" stroke="#78350f"/>
+    <circle cx="305" cy="209" r="5.5" fill="#fbbf24" stroke="#22c55e" stroke-width="2"/>
+    <circle cx="329" cy="223" r="5.5" fill="#fbbf24" stroke="#ef4444" stroke-width="2"/>
+    <circle cx="353" cy="237" r="4.5" fill="#fbbf24" stroke="#78350f"/>
+    <circle cx="377" cy="251" r="4.5" fill="#fbbf24" stroke="#78350f"/>
+    <circle cx="401" cy="265" r="4.5" fill="#fbbf24" stroke="#78350f"/>
+
+    <!-- 3D Arcing Green Jumper Wire from 3.3V pad (305,209) to 5V pad (329,223) -->
+    <path class="wire-green" d="M 305 209 C 296 168, 338 182, 329 223"/>
+    <path class="wire-green-mid" d="M 305 209 C 296 168, 338 182, 329 223"/>
+    <path class="wire-green-hi" d="M 305 209 C 296 168, 338 182, 329 223"/>
+    <!-- Solder joints -->
+    <circle cx="305" cy="209" r="4" fill="#e2e8f0" stroke="#475569"/>
+    <circle cx="329" cy="223" r="4" fill="#e2e8f0" stroke="#475569"/>
+  </g>
+
+  <!-- ================= CALLOUT ANNOTATIONS ================= -->
+  <!-- Callout 1: Added Wire -->
+  <rect x="30" y="78" width="218" height="66" rx="8" fill="#052e16" stroke="#22c55e" stroke-width="1.5"/>
+  <text x="44" y="100" class="ok-text">1. Solder Jumper Wire (Top)</text>
+  <text x="44" y="117" class="small">Bridge 3.3V pad → 5V pad on</text>
+  <text x="44" y="132" class="small">top of CNC Shield (feeds VDD)</text>
+  <path d="M 248 112 L 312 182" stroke="#22c55e" stroke-width="2" stroke-dasharray="4 3"/>
+
+  <!-- Callout 2: Physical Pin Cut -->
+  <rect x="30" y="424" width="232" height="72" rx="8" fill="#450a0a" stroke="#ef4444" stroke-width="1.5"/>
+  <text x="44" y="446" class="cut-text">2. Cut 5V Male Pin (Bottom)</text>
+  <text x="44" y="463" class="small">Snip/desolder 5V pin under shield</text>
+  <text x="44" y="478" class="small">so UDOO Neo 5V never connects</text>
+  <path d="M 196 424 L 321 273" stroke="#ef4444" stroke-width="2" stroke-dasharray="4 3"/>
+
+  <!-- Callout 3: Result Box (Right) -->
+  <rect x="650" y="396" width="242" height="100" rx="10" fill="#1e293b" stroke="#38bdf8" stroke-width="1.5"/>
+  <text x="666" y="420" class="mono" style="fill:#7dd3fc;">Result on UDOO Neo:</text>
+  <text x="666" y="440" class="small">• A4988 VDD &amp; MS1–3 = 3.3 V</text>
+  <text x="666" y="458" class="small">• D2–D13 GPIO pins = 3.3 V safe</text>
+  <text x="666" y="476" class="small">• 12V–24V VMOT stays isolated</text>
+</svg>

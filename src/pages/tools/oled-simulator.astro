@@ -2,9 +2,26 @@
 import Base from '@layouts/Base.astro';
 import Page from '@layouts/Page.astro';
 import OLEDSimulator from '@components/tools/OLEDSimulator.jsx';
+
+const title = 'SSD1306 OLED Simulator (128x64 I2C/SPI) — Browser Emulator';
+const description =
+  'Interactive 128x64 monochrome SSD1306 OLED display simulator in your browser. Test Adafruit_GFX and U8g2 drawing commands, text, and bitmaps without hardware.';
 ---
 
-<Base meta_title="OLED Simulator">
+<Base meta_title={title} description={description} image="/images/tools/oled-simulator.jpg" hideHero={true}>
+  <script
+    type="application/ld+json"
+    set:html={JSON.stringify({
+      '@context': 'https://schema.org',
+      '@type': 'WebApplication',
+      name: 'SSD1306 OLED Simulator',
+      description,
+      url: 'https://begemotik.ee/tools/oled-simulator/',
+      applicationCategory: 'DeveloperApplication',
+      operatingSystem: 'Any (Web Browser)',
+      offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+    })}
+  ></script>
   <Page title="OLED Simulator">
     <h2>SSD1306 OLED Command Simulator</h2>
     <p>Preview OLED commands on a 128x64 display with live code execution.</p>

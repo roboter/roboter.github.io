@@ -11,9 +11,25 @@ const pageDescription =
   title={pageTitle}
   meta_title={pageTitle}
   description={pageDescription}
+  image="/circuitflow/images/mainwindow.png"
   hideHero={true}
   hideVideos={true}
   fullWidth={false}
 >
+  <script
+    type="application/ld+json"
+    set:html={JSON.stringify({
+      '@context': 'https://schema.org',
+      '@type': 'SoftwareApplication',
+      name: 'CircuitFlow.NET',
+      description: pageDescription,
+      url: 'https://begemotik.ee/software/circuitflow/',
+      image: 'https://begemotik.ee/circuitflow/images/mainwindow.png',
+      applicationCategory: 'DesignApplication',
+      operatingSystem: 'Windows, macOS, iPadOS, WebAssembly',
+      softwareVersion: '1.0.3',
+      offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+    })}
+  ></script>
   <CircuitFlowPage client:load />
 </Base>

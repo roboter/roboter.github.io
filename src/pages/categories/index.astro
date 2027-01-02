@@ -6,8 +6,8 @@ import FormattedDate from '@components/FormattedDate.astro';
 import { Image } from 'astro:assets';
 import { getCollection } from 'astro:content';
 import { slugify } from '@utils/slug';
-import youtubeData from '@config/youtube.json';
 import { getAllUnifiedTags, tagToSlug } from '@utils/taxonomy';
+import { allVideos, regularVideos, shortVideos, type YouTubeVideo } from '../../utils/videos';
 import { softwareProjects } from '../../data/software';
 import { tools } from '../../data/tools';
 import {
@@ -28,17 +28,7 @@ import {
 const allPosts = await getCollection('blog', ({ data }) => !data.draft);
 allPosts.sort((a, b) => new Date(b.data.pubDate).getTime() - new Date(a.data.pubDate).getTime());
 
-// 2. Load YouTube Videos
-interface YouTubeVideo {
-  videoId: string;
-  title: string;
-  description?: string;
-  duration?: string;
-  published?: string;
-  views?: string;
-  tags?: string[];
-}
-const allVideos: YouTubeVideo[] = Array.isArray(youtubeData) ? (youtubeData as YouTubeVideo[]) : [];
+// 2. YouTube Videos & Shorts are loaded (sorted newest-first) via ../../utils/videos
 
 // 3. Load Unified Tags
 const allTags = await getAllUnifiedTags();
@@ -80,7 +70,8 @@ interface CategoryGroup {
   name: string;
   slug: string;
   posts: typeof allPosts;
-  videos: typeof allVideos;
+  videos: YouTubeVideo[];
+  shorts: YouTubeVideo[];
 }
 
 const categoryMap = new Map<string, CategoryGroup>();
@@ -97,6 +88,7 @@ for (const post of allPosts) {
         slug,
         posts: [],
         videos: [],
+        shorts: [],
       });
     }
     const group = categoryMap.get(slug)!;
@@ -106,20 +98,23 @@ for (const post of allPosts) {
   }
 }
 
-// Populate matching videos into categories
+// Populate matching videos and shorts into categories
+const matchesAliases = (v: YouTubeVideo, aliases: string[]) => {
+  const vTags = (v.tags || []).map((t) => t.toLowerCase());
+  const vTitle = (v.title || '').toLowerCase();
+  return aliases.some((a) => vTags.some((t) => t.includes(a)) || vTitle.includes(a));
+};
+
 for (const [slug, group] of categoryMap.entries()) {
   const aliases = categoryVideoAliases[slug] || [slug];
-  group.videos = allVideos.filter((v) => {
-    const vTags = (v.tags || []).map((t) => t.toLowerCase());
-    const vTitle = (v.title || '').toLowerCase();
-    return aliases.some((a) => vTags.some((t) => t.includes(a)) || vTitle.includes(a));
-  });
+  group.videos = regularVideos.filter((v) => matchesAliases(v, aliases));
+  group.shorts = shortVideos.filter((v) => matchesAliases(v, aliases));
 }
 
-// Sort categories by total content count (posts + videos) descending
+// Sort categories by total content count (posts + videos + shorts) descending
 const categories = Array.from(categoryMap.values()).sort((a, b) => {
-  const countA = a.posts.length + a.videos.length;
-  const countB = b.posts.length + b.videos.length;
+  const countA = a.posts.length + a.videos.length + a.shorts.length;
+  const countB = b.posts.length + b.videos.length + b.shorts.length;
   if (countB !== countA) {
     return countB - countA;
   }
@@ -249,7 +244,7 @@ const pageDescription =
           >
             <span>{cat.name}</span>
             <span class="rounded-full bg-zinc-200/80 dark:bg-zinc-700 px-1.5 py-0.5 text-[11px] font-mono tabular-nums font-semibold text-zinc-700 dark:text-zinc-300 leading-none">
-              {cat.posts.length + cat.videos.length}
+              {cat.posts.length + cat.videos.length + cat.shorts.length}
             </span>
           </button>
         ))}
@@ -492,6 +487,11 @@ const pageDescription =
                   {cat.videos.length} {cat.videos.length === 1 ? 'video' : 'videos'}
                 </span>
               )}
+              {cat.shorts.length > 0 && (
+                <span class="rounded-full bg-rose-500/10 px-3 py-1 text-xs font-semibold font-mono tabular-nums text-rose-600 dark:text-rose-400 ring-1 ring-rose-500/20">
+                  {cat.shorts.length} {cat.shorts.length === 1 ? 'short' : 'shorts'}
+                </span>
+              )}
             </div>
           </div>
 
@@ -578,7 +578,7 @@ const pageDescription =
 
           <!-- Videos Grid (YouTube) -->
           {cat.videos.length > 0 && (
-            <div>
+            <div class={cat.shorts.length > 0 ? 'mb-8' : ''}>
               <div class="flex items-center gap-1.5 mb-4 text-xs font-mono font-semibold uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
                 <Play className="w-3.5 h-3.5 text-red-500" />
                 <span>YouTube Videos &amp; Tutorials</span>
@@ -656,6 +656,68 @@ const pageDescription =
               </div>
             </div>
           )}
+
+          <!-- Shorts Grid (YouTube Shorts) -->
+          {cat.shorts.length > 0 && (
+            <div>
+              <div class="flex items-center gap-1.5 mb-4 text-xs font-mono font-semibold uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
+                <Play className="w-3.5 h-3.5 text-rose-500" />
+                <span>YouTube Shorts</span>
+              </div>
+
+              <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-5">
+                {cat.shorts.map((video) => (
+                  <article class="group flex flex-col justify-between overflow-hidden rounded-2xl bg-white dark:bg-zinc-900/80 border border-zinc-200/80 dark:border-zinc-800/80 hover:border-red-500/40 dark:hover:border-red-500/40 shadow-sm hover:shadow-xl transition-all duration-300 hover:-translate-y-0.5">
+                    <div>
+                      <a
+                        href={`/videos/${video.videoId}/`}
+                        class="relative aspect-[9/16] w-full overflow-hidden bg-zinc-950 block cursor-pointer"
+                        aria-label={`Play Short: ${video.title}`}
+                      >
+                        <img
+                          src={`https://i.ytimg.com/vi/${video.videoId}/hqdefault.jpg`}
+                          alt={video.title}
+                          class="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+                          loading="lazy"
+                        />
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/15 to-transparent group-hover:from-black/80 transition-colors flex items-center justify-center">
+                          <div class="w-10 h-10 rounded-full bg-red-600/90 text-white flex items-center justify-center shadow-lg opacity-90 group-hover:opacity-100 group-hover:scale-110 transition-all duration-300">
+                            <Play className="w-4 h-4 fill-current ml-0.5" />
+                          </div>
+                        </div>
+                        <span class="absolute top-2.5 left-2.5 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-white bg-red-600/90 backdrop-blur-md rounded-md shadow-sm">
+                          Short
+                        </span>
+                      </a>
+
+                      <div class="p-3.5 pb-0">
+                        <h3 class="text-xs sm:text-sm font-semibold leading-snug tracking-tight text-zinc-900 dark:text-zinc-100 group-hover:text-red-600 dark:group-hover:text-red-400 transition-colors line-clamp-2">
+                          <a href={`/videos/${video.videoId}/`} class="hover:underline">
+                            {video.title}
+                          </a>
+                        </h3>
+                      </div>
+                    </div>
+
+                    <div class="p-3.5 pt-3">
+                      <div class="pt-2.5 border-t border-zinc-100 dark:border-zinc-800/80 flex items-center justify-between text-[11px] text-zinc-500 dark:text-zinc-400">
+                        <span class="font-mono tabular-nums">{video.views || 'Short'}</span>
+                        <a
+                          href={`/videos/${video.videoId}/`}
+                          class="text-red-600 dark:text-red-400 font-semibold hover:underline flex items-center gap-1"
+                        >
+                          <span>Watch</span>
+                          <span class="transition-transform duration-200 group-hover:translate-x-0.5" aria-hidden="true">
+                            →
+                          </span>
+                        </a>
+                      </div>
+                    </div>
+                  </article>
+                ))}
+              </div>
+            </div>
+          )}
         </section>
       ))}
     </div>
@@ -693,6 +755,12 @@ const pageDescription =
             class="rounded-full bg-red-500/10 px-3 py-1 text-xs font-semibold font-mono tabular-nums text-red-600 dark:text-red-400 ring-1 ring-red-500/20"
           >
             0 videos
+          </span>
+          <span
+            id="tag-short-count-badge"
+            class="rounded-full bg-rose-500/10 px-3 py-1 text-xs font-semibold font-mono tabular-nums text-rose-600 dark:text-rose-400 ring-1 ring-rose-500/20"
+          >
+            0 shorts
           </span>
           <span
             id="tag-software-count-badge"
@@ -799,7 +867,7 @@ const pageDescription =
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6" id="tag-videos-grid">
-          {allVideos.map((video) => {
+          {regularVideos.map((video) => {
             const tagSlugs = (video.tags || []).map(tagToSlug);
             return (
               <article
@@ -856,6 +924,86 @@ const pageDescription =
                 <div class="p-5 pt-4">
                   <div class="pt-3 border-t border-zinc-100 dark:border-zinc-800/80 flex items-center justify-between text-xs text-zinc-500 dark:text-zinc-400">
                     <span class="font-mono tabular-nums">{video.views || 'Video'}</span>
+                    <a
+                      href={`/videos/${video.videoId}/`}
+                      class="text-red-600 dark:text-red-400 font-semibold hover:underline flex items-center gap-1"
+                    >
+                      <span>Watch</span>
+                      <span class="transition-transform duration-200 group-hover:translate-x-0.5" aria-hidden="true">
+                        →
+                      </span>
+                    </a>
+                  </div>
+                </div>
+              </article>
+            );
+          })}
+        </div>
+      </div>
+
+      <!-- Tag Shorts Section -->
+      <div id="tag-shorts-section">
+        <div class="flex items-center gap-1.5 mb-4 text-xs font-mono font-semibold uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
+          <Play className="w-3.5 h-3.5 text-rose-500" />
+          <span>YouTube Shorts Tagged with this Topic</span>
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-5" id="tag-shorts-grid">
+          {shortVideos.map((video) => {
+            const tagSlugs = (video.tags || []).map(tagToSlug);
+            return (
+              <article
+                class="tag-short-card group flex flex-col justify-between overflow-hidden rounded-2xl bg-white dark:bg-zinc-900/80 border border-zinc-200/80 dark:border-zinc-800/80 hover:border-red-500/40 dark:hover:border-red-500/40 shadow-sm hover:shadow-xl transition-all duration-300 hover:-translate-y-0.5"
+                data-item-tags={tagSlugs.join(',')}
+              >
+                <div>
+                  <a
+                    href={`/videos/${video.videoId}/`}
+                    class="relative aspect-[9/16] w-full overflow-hidden bg-zinc-950 block cursor-pointer"
+                    aria-label={`Play Short: ${video.title}`}
+                  >
+                    <img
+                      src={`https://i.ytimg.com/vi/${video.videoId}/hqdefault.jpg`}
+                      alt={video.title}
+                      class="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+                      loading="lazy"
+                    />
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/15 to-transparent group-hover:from-black/80 transition-colors flex items-center justify-center">
+                      <div class="w-10 h-10 rounded-full bg-red-600/90 text-white flex items-center justify-center shadow-lg opacity-90 group-hover:opacity-100 group-hover:scale-110 transition-all duration-300">
+                        <Play className="w-4 h-4 fill-current ml-0.5" />
+                      </div>
+                    </div>
+                    <span class="absolute top-2.5 left-2.5 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-white bg-red-600/90 backdrop-blur-md rounded-md shadow-sm">
+                      Short
+                    </span>
+                  </a>
+
+                  <div class="p-3.5 pb-0">
+                    <h3 class="text-xs sm:text-sm font-semibold leading-snug tracking-tight text-zinc-900 dark:text-zinc-100 group-hover:text-red-600 dark:group-hover:text-red-400 transition-colors line-clamp-2">
+                      <a href={`/videos/${video.videoId}/`} class="hover:underline">
+                        {video.title}
+                      </a>
+                    </h3>
+
+                    {video.tags && video.tags.length > 0 && (
+                      <div class="mt-2 flex flex-wrap gap-1">
+                        {video.tags.slice(0, 3).map((rawTag: string) => (
+                          <button
+                            type="button"
+                            data-tag-trigger={tagToSlug(rawTag)}
+                            class="tag-trigger-btn rounded-lg px-2 py-0.5 text-[10px] font-medium bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400 hover:text-red-600 dark:hover:text-red-400 hover:bg-red-500/10 transition-colors cursor-pointer"
+                          >
+                            #{rawTag}
+                          </button>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+                </div>
+
+                <div class="p-3.5 pt-3">
+                  <div class="pt-2.5 border-t border-zinc-100 dark:border-zinc-800/80 flex items-center justify-between text-[11px] text-zinc-500 dark:text-zinc-400">
+                    <span class="font-mono tabular-nums">{video.views || 'Short'}</span>
                     <a
                       href={`/videos/${video.videoId}/`}
                       class="text-red-600 dark:text-red-400 font-semibold hover:underline flex items-center gap-1"
@@ -1117,15 +1265,18 @@ const pageDescription =
     const tagResultsTitle = document.getElementById('tag-results-title');
     const tagArticleCountBadge = document.getElementById('tag-article-count-badge');
     const tagVideoCountBadge = document.getElementById('tag-video-count-badge');
+    const tagShortCountBadge = document.getElementById('tag-short-count-badge');
     const tagSoftwareCountBadge = document.getElementById('tag-software-count-badge');
     const tagToolCountBadge = document.getElementById('tag-tool-count-badge');
     const tagArticlesSection = document.getElementById('tag-articles-section');
     const tagVideosSection = document.getElementById('tag-videos-section');
+    const tagShortsSection = document.getElementById('tag-shorts-section');
     const tagSoftwareSection = document.getElementById('tag-software-section');
     const tagToolsSection = document.getElementById('tag-tools-section');
     const tagNoItemsState = document.getElementById('tag-no-items-state');
     const tagPostCards = document.querySelectorAll<HTMLElement>('.tag-post-card');
     const tagVideoCards = document.querySelectorAll<HTMLElement>('.tag-video-card');
+    const tagShortCards = document.querySelectorAll<HTMLElement>('.tag-short-card');
     const tagSoftwareCards = document.querySelectorAll<HTMLElement>('.tag-software-card');
     const tagToolCards = document.querySelectorAll<HTMLElement>('.tag-tool-card');
 
@@ -1354,6 +1505,7 @@ const pageDescription =
 
       const articleCount = filterCards(tagPostCards);
       const videoCount = filterCards(tagVideoCards);
+      const shortCount = filterCards(tagShortCards);
       const softwareCount = filterCards(tagSoftwareCards);
       const toolCount = filterCards(tagToolCards);
 
@@ -1365,15 +1517,17 @@ const pageDescription =
 
       updateBadge(tagArticleCountBadge, articleCount, 'article', 'articles');
       updateBadge(tagVideoCountBadge, videoCount, 'video', 'videos');
+      updateBadge(tagShortCountBadge, shortCount, 'short', 'shorts');
       updateBadge(tagSoftwareCountBadge, softwareCount, 'software', 'software');
       updateBadge(tagToolCountBadge, toolCount, 'tool', 'tools');
 
       if (tagArticlesSection) tagArticlesSection.style.display = articleCount > 0 ? 'block' : 'none';
       if (tagVideosSection) tagVideosSection.style.display = videoCount > 0 ? 'block' : 'none';
+      if (tagShortsSection) tagShortsSection.style.display = shortCount > 0 ? 'block' : 'none';
       if (tagSoftwareSection) tagSoftwareSection.style.display = softwareCount > 0 ? 'block' : 'none';
       if (tagToolsSection) tagToolsSection.style.display = toolCount > 0 ? 'block' : 'none';
 
-      const totalItemsCount = articleCount + videoCount + softwareCount + toolCount;
+      const totalItemsCount = articleCount + videoCount + shortCount + softwareCount + toolCount;
       if (tagNoItemsState) {
         tagNoItemsState.classList.toggle('hidden', totalItemsCount > 0);
       }
@@ -1386,6 +1540,7 @@ const pageDescription =
           const countParts: string[] = [];
           if (articleCount > 0) countParts.push(`${articleCount} article${articleCount !== 1 ? 's' : ''}`);
           if (videoCount > 0) countParts.push(`${videoCount} video${videoCount !== 1 ? 's' : ''}`);
+          if (shortCount > 0) countParts.push(`${shortCount} short${shortCount !== 1 ? 's' : ''}`);
           if (softwareCount > 0) countParts.push(`${softwareCount} software`);
           if (toolCount > 0) countParts.push(`${toolCount} tool${toolCount !== 1 ? 's' : ''}`);
           activeFilterCounts.textContent = countParts.length > 0 ? `(${countParts.join(', ')})` : '';

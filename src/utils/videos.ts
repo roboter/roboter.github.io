@@ -8,6 +8,8 @@ export interface YouTubeVideo {
   published?: string;
   views?: string;
   tags?: string[];
+  categories?: string[];
+  isShort?: boolean;
   channelId?: string;
   channelTitle?: string;
   channelUrl?: string;
@@ -18,7 +20,39 @@ export interface YouTubeVideo {
   };
 }
 
-export const allVideos: YouTubeVideo[] = Array.isArray(youtubeData) ? (youtubeData as YouTubeVideo[]) : [];
+export function parsePublishedTimestamp(published?: string): number {
+  if (!published) return 0;
+  const s = String(published).trim();
+  let m = s.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/);
+  if (m) return Date.UTC(+m[3], +m[1] - 1, +m[2]);
+
+  m = s.match(/^(\d{1,2})\.(\d{1,2})\.(\d{4})$/);
+  if (m) return Date.UTC(+m[3], +m[2] - 1, +m[1]);
+
+  m = s.match(/^(\d+)\s+(year|month|week|day)s?\s+ago$/i);
+  if (m) {
+    const n = +m[1];
+    const unit = m[2].toLowerCase();
+    const days = unit === 'year' ? n * 365 : unit === 'month' ? n * 30 : unit === 'week' ? n * 7 : n;
+    return Date.UTC(2024, 10, 1) - days * 86400000;
+  }
+
+  const parsed = Date.parse(s);
+  return Number.isNaN(parsed) ? 0 : parsed;
+}
+
+export function isShortVideo(video: YouTubeVideo): boolean {
+  if (typeof video.isShort === 'boolean') return video.isShort;
+  return (video.tags || []).some((t) => t.toLowerCase() === 'shorts');
+}
+
+export const allVideos: YouTubeVideo[] = (Array.isArray(youtubeData) ? (youtubeData as YouTubeVideo[]) : [])
+  .map((video, index) => ({ video, ts: parsePublishedTimestamp(video.published), index }))
+  .sort((a, b) => b.ts - a.ts || a.index - b.index)
+  .map(({ video }) => video);
+
+export const regularVideos: YouTubeVideo[] = allVideos.filter((v) => !isShortVideo(v));
+export const shortVideos: YouTubeVideo[] = allVideos.filter((v) => isShortVideo(v));
 
 const STOPWORDS = new Set([
   'this',

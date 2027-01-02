@@ -1,5 +1,5 @@
 ---
-import youtube from '@config/youtube.json';
+import { allVideos, regularVideos, shortVideos, type YouTubeVideo } from '../utils/videos';
 
 interface Props {
   title?: string;
@@ -17,15 +17,18 @@ const {
   showAllButton = false,
 } = Astro.props;
 
-const allVideos = youtube;
-const filtered = filterTag
-  ? allVideos.filter((v) => {
-      const needle = filterTag.toLowerCase();
-      return (v.tags || []).some((t) => t.toLowerCase() === needle) || v.title.toLowerCase().includes(needle);
-    })
-  : allVideos;
+const matchesTag = (v: YouTubeVideo) => {
+  if (!filterTag) return true;
+  const needle = filterTag.toLowerCase();
+  return (v.tags || []).some((t) => t.toLowerCase() === needle) || v.title.toLowerCase().includes(needle);
+};
 
-const videos = limit ? filtered.slice(0, limit) : filtered;
+const filteredVideos = regularVideos.filter(matchesTag);
+const filteredShorts = shortVideos.filter(matchesTag);
+
+const videos = limit ? filteredVideos.slice(0, limit) : filteredVideos;
+const shorts = limit ? [] : filteredShorts;
+const totalDisplayed = videos.length + shorts.length;
 const hasMore = allVideos.length > videos.length;
 ---
 
@@ -38,8 +41,8 @@ const hasMore = allVideos.length > videos.length;
         </svg>
         <span>
           {limit
-            ? `Featured Videos • 3 of ${allVideos.length}`
-            : `YouTube Channel • ${videos.length} ${filterTag ? `"${filterTag}" ` : ''}Video${videos.length !== 1 ? 's' : ''}`}
+            ? `Featured Videos • ${videos.length} of ${regularVideos.length}`
+            : `YouTube Channel • ${videos.length} Video${videos.length !== 1 ? 's' : ''}${shorts.length > 0 ? ` • ${shorts.length} Short${shorts.length !== 1 ? 's' : ''}` : ''}`}
         </span>
       </div>
       <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-zinc-900 dark:text-white">{title}</h2>
@@ -97,15 +100,28 @@ const hasMore = allVideos.length > videos.length;
       <div class="text-xs text-zinc-500 dark:text-zinc-400 self-end sm:self-center font-medium">
         Showing{' '}
         <span id="video-count" class="font-bold text-zinc-900 dark:text-zinc-100">
-          {videos.length}
+          {totalDisplayed}
         </span>{' '}
-        of {videos.length} videos
+        of {totalDisplayed} {shorts.length > 0 ? 'videos & shorts' : 'videos'}
       </div>
     </div>
   )}
 
-  <!-- Grid of Videos -->
-  <ul id="video-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+  <!-- Block 1: Regular Videos -->
+  <div id="videos-section">
+    {!limit && shorts.length > 0 && (
+      <div class="flex items-center justify-between mb-4">
+        <div class="flex items-center gap-2.5">
+          <h3 class="text-lg sm:text-xl font-bold tracking-tight text-zinc-900 dark:text-white">Videos</h3>
+          <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-zinc-100 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300">
+            {videos.length}
+          </span>
+        </div>
+        <span class="text-xs text-zinc-500 dark:text-zinc-400">Newest first</span>
+      </div>
+    )}
+
+    <ul id="video-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
     {videos.map((item) => (
       <li
         class="video-card group relative flex flex-col overflow-hidden rounded-2xl bg-white dark:bg-zinc-900/90 border border-zinc-200 dark:border-zinc-800 hover:border-red-500/50 dark:hover:border-red-500/40 shadow-sm hover:shadow-xl hover:shadow-red-500/5 transition-all duration-300 hover:-translate-y-1"
@@ -183,6 +199,95 @@ const hasMore = allVideos.length > videos.length;
       </li>
     ))}
   </ul>
+  </div>
+
+  <!-- Block 2: YouTube Shorts (separate block on same page) -->
+  {!limit && shorts.length > 0 && (
+    <div id="shorts-section" class="mt-14 pt-10 border-t border-zinc-200 dark:border-zinc-800">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6">
+        <div class="flex items-center gap-2.5">
+          <span class="inline-flex items-center justify-center w-8 h-8 rounded-xl bg-red-500/10 text-red-600 dark:text-red-400 border border-red-500/20">
+            <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24">
+              <path d="M17.77 10.32l-1.2-.5L18 9.06a3.74 3.74 0 0 0-1.68-6.98c-.68 0-1.36.18-1.97.54L6.32 7.26a3.74 3.74 0 0 0-.29 6.32l1.2.5L5.8 14.84a3.74 3.74 0 0 0 1.68 6.98c.68 0 1.36-.18 1.97-.54l8.03-4.64a3.74 3.74 0 0 0 .29-6.32zM10 14.65v-5.3L14.6 12 10 14.65z" />
+            </svg>
+          </span>
+          <div>
+            <div class="flex items-center gap-2">
+              <h3 class="text-lg sm:text-xl font-bold tracking-tight text-zinc-900 dark:text-white">Shorts</h3>
+              <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-red-500/10 text-red-600 dark:text-red-400 border border-red-500/20">
+                {shorts.length}
+              </span>
+            </div>
+            <p class="text-xs text-zinc-500 dark:text-zinc-400">Quick vertical clips &amp; hardware snapshots, newest first.</p>
+          </div>
+        </div>
+        <a
+          href="https://www.youtube.com/@robby.roboter/shorts"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-1.5 text-xs font-semibold text-red-600 dark:text-red-400 hover:underline self-start sm:self-center"
+        >
+          <span>All Shorts on YouTube</span>
+          <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+          </svg>
+        </a>
+      </div>
+
+      <ul id="shorts-grid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-5">
+        {shorts.map((item) => (
+          <li
+            class="video-card short-card group relative flex flex-col overflow-hidden rounded-2xl bg-white dark:bg-zinc-900/90 border border-zinc-200 dark:border-zinc-800 hover:border-red-500/50 dark:hover:border-red-500/40 shadow-sm hover:shadow-xl hover:shadow-red-500/5 transition-all duration-300 hover:-translate-y-1"
+            data-title={(item.title + ' ' + (item.tags || []).join(' ')).toLowerCase()}
+            data-tags={(item.tags || []).map((t) => t.toLowerCase()).join(',')}
+          >
+            <a
+              href={`/videos/${item.videoId}/`}
+              class="relative aspect-[9/16] w-full overflow-hidden bg-zinc-950 block cursor-pointer"
+              aria-label={`Play Short: ${item.title}`}
+            >
+              <img
+                src={`https://i.ytimg.com/vi/${item.videoId}/hqdefault.jpg`}
+                alt={item.title}
+                width={360}
+                height={640}
+                referrerpolicy="no-referrer"
+                class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                loading="lazy"
+                decoding="async"
+              />
+              <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/15 to-transparent group-hover:from-black/80 transition-colors flex items-center justify-center">
+                <div class="w-11 h-11 rounded-full bg-red-600/90 text-white flex items-center justify-center shadow-lg opacity-85 group-hover:opacity-100 group-hover:scale-110 transition-all duration-300">
+                  <svg class="w-5 h-5 fill-current ml-0.5" viewBox="0 0 24 24">
+                    <path d="M8 5v14l11-7z" />
+                  </svg>
+                </div>
+              </div>
+              <span class="absolute top-2.5 left-2.5 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-white bg-red-600/90 backdrop-blur-md rounded-md shadow-sm">
+                Short
+              </span>
+            </a>
+
+            <div class="p-3.5 flex-1 flex flex-col justify-between">
+              <h4 class="text-xs sm:text-sm font-semibold text-zinc-900 dark:text-zinc-100 group-hover:text-red-600 dark:group-hover:text-red-400 transition-colors line-clamp-2 leading-snug">
+                <a href={`/videos/${item.videoId}/`} class="hover:underline">
+                  {item.title}
+                </a>
+              </h4>
+
+              <div class="relative z-10 mt-2.5 pt-2.5 border-t border-zinc-100 dark:border-zinc-800/80 flex items-center justify-between text-[11px] text-zinc-500 dark:text-zinc-400">
+                <div class="flex items-center gap-1 truncate">
+                  {item.views && <span>{item.views}</span>}
+                  {item.views && item.published && <span class="text-zinc-300 dark:text-zinc-600">•</span>}
+                  {item.published && <span>{item.published}</span>}
+                </div>
+              </div>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </div>
+  )}
 
   <!-- Big Button "All Videos" -->
   {(showAllButton || (limit && hasMore)) && (
@@ -233,6 +338,8 @@ const hasMore = allVideos.length > videos.length;
   function setupVideoSearch() {
     const input = document.getElementById('video-search-input') as HTMLInputElement | null;
     const cards = document.querySelectorAll('.video-card') as NodeListOf<HTMLElement>;
+    const videosSection = document.getElementById('videos-section');
+    const shortsSection = document.getElementById('shorts-section');
     const countEl = document.getElementById('video-count');
     const emptyState = document.getElementById('video-empty-state');
 
@@ -241,17 +348,25 @@ const hasMore = allVideos.length > videos.length;
     input.addEventListener('input', () => {
       const query = (input.value || '').toLowerCase().trim();
       let visible = 0;
+      let visibleVideos = 0;
+      let visibleShorts = 0;
 
       cards.forEach((card) => {
         const title = card.getAttribute('data-title') || '';
-        if (!query || title.includes(query)) {
-          card.style.display = '';
+        const matches = !query || title.includes(query);
+        card.style.display = matches ? '' : 'none';
+        if (matches) {
           visible++;
-        } else {
-          card.style.display = 'none';
+          if (card.classList.contains('short-card')) {
+            visibleShorts++;
+          } else {
+            visibleVideos++;
+          }
         }
       });
 
+      if (videosSection) videosSection.classList.toggle('hidden', visibleVideos === 0);
+      if (shortsSection) shortsSection.classList.toggle('hidden', visibleShorts === 0);
       if (countEl) countEl.textContent = String(visible);
       if (emptyState) {
         emptyState.classList.toggle('hidden', visible > 0);

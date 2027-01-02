@@ -11,9 +11,25 @@ const pageDescription =
   title={pageTitle}
   meta_title={pageTitle}
   description={pageDescription}
+  image="/antimony/preview.png"
   hideHero={true}
   hideVideos={true}
   fullWidth={false}
 >
+  <script
+    type="application/ld+json"
+    set:html={JSON.stringify({
+      '@context': 'https://schema.org',
+      '@type': 'SoftwareApplication',
+      name: 'Antimony CAD',
+      description: pageDescription,
+      url: 'https://begemotik.ee/software/antimony/',
+      image: 'https://begemotik.ee/antimony/preview.png',
+      applicationCategory: 'DesignApplication',
+      operatingSystem: 'Windows, Linux, macOS',
+      softwareVersion: '0.9.7',
+      offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+    })}
+  ></script>
   <AntimonyPage client:load />
 </Base>
