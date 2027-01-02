@@ -13,6 +13,7 @@ const blog = defineCollection({
     tags: z.array(z.string()).default(['others']),
     authors: z.array(z.string()).default(['gndx']),
     comments: z.boolean().default(true),
+    draft: z.boolean().default(false),
   }),
 });
 

@@ -1988,8 +1988,8 @@ import Base from '@layouts/Base.astro';
       `;
 
       pathsSvg += `
-        <path d="M 116 114 C 149 114, 149 64, 182 64" fill="none" stroke="${pllA.active ? '#22d3ee' : '#334155'}" stroke-width="${pllA.active ? 2.2 : 1.2}"/>
-        <path d="M 116 140 C 149 140, 149 190, 182 190" fill="none" stroke="${pllB.active ? '#fbbf24' : '#334155'}" stroke-width="${pllB.active ? 2.2 : 1.2}"/>
+        <path d="M 116 114 C 152 114, 146 64, 182 64" fill="none" stroke="${pllA.active ? '#22d3ee' : '#334155'}" stroke-width="${pllA.active ? 2.2 : 1.2}" stroke-linecap="round"/>
+        <path d="M 116 140 C 152 140, 146 190, 182 190" fill="none" stroke="${pllB.active ? '#fbbf24' : '#334155'}" stroke-width="${pllB.active ? 2.2 : 1.2}" stroke-linecap="round"/>
       `;
 
       blocksSvg += `
@@ -2014,15 +2014,18 @@ import Base from '@layouts/Base.astro';
 
         if (active) {
           if (comp.bypass) {
-            pathsSvg += `<path d="M 116 127 C 240 127, 290 ${y}, 382 ${y}" fill="none" stroke="${color}" stroke-width="2" stroke-dasharray="5,3"/>`;
+            pathsSvg += `<path d="M 116 127 C 215 127, 275 ${y}, 382 ${y}" fill="none" stroke="${color}" stroke-width="2" stroke-dasharray="5,3" stroke-linecap="round"/>`;
           } else {
             const startY = ch.pll === 'A' ? 64 : 190;
             const pllStroke = ch.pll === 'A' ? '#22d3ee' : '#fbbf24';
-            pathsSvg += `<path d="M 318 ${startY} C 348 ${startY}, 352 ${y}, 382 ${y}" fill="none" stroke="${pllStroke}" stroke-width="2"/>`;
+            pathsSvg += `<path d="M 318 ${startY} C 356 ${startY}, 344 ${y}, 382 ${y}" fill="none" stroke="${pllStroke}" stroke-width="2" stroke-linecap="round"/>`;
           }
           pathsSvg += `
-            <line x1="502" y1="${y}" x2="530" y2="${y}" stroke="${color}" stroke-width="2"/>
-            <line x1="586" y1="${y}" x2="616" y2="${y}" stroke="${color}" stroke-width="2.2"/>
+            <path d="M 502 ${y} C 512 ${y}, 520 ${y}, 530 ${y}" fill="none" stroke="${color}" stroke-width="2" stroke-linecap="round"/>
+            <path d="M 586 ${y} C 596 ${y}, 606 ${y}, 616 ${y}" fill="none" stroke="${color}" stroke-width="2.2" stroke-linecap="round"/>
+            <circle cx="382" cy="${y}" r="2.5" fill="${color}"/>
+            <circle cx="530" cy="${y}" r="2.2" fill="${color}"/>
+            <circle cx="616" cy="${y}" r="2.5" fill="${color}"/>
           `;
         }
 

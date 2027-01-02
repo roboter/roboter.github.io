@@ -15,6 +15,8 @@ export interface Props {
   description?: string;
   image?: string;
   noindex?: boolean;
+  /** When noindex is set, still let crawlers follow links ("noindex, follow"). */
+  noindexFollow?: boolean;
   canonical?: string;
   blogpost?: boolean;
   hideHero?: boolean;
@@ -29,6 +31,7 @@ const {
   description,
   image,
   noindex,
+  noindexFollow = false,
   canonical,
   blogpost,
   hideHero = false,
@@ -82,7 +85,7 @@ const resolvedOgImage = image
     <link rel="canonical" href={canonicalUrl} item-prop="url" />
 
     {noindex ? (
-      <meta name="robots" content="noindex, nofollow" />
+      <meta name="robots" content={noindexFollow ? 'noindex, follow' : 'noindex, nofollow'} />
     ) : (
       <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
     )}

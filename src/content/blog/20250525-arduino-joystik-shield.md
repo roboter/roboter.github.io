@@ -1,6 +1,6 @@
 ---
-title: 'Arduino joystick shield'
-description: 'Quick and easy way to create joystick for remote controlled car'
+title: 'Arduino Joystick Shield Pinout & Nokia 5110 LCD Demo'
+description: 'Complete Arduino Joystick Shield pinout, internal pull-up button wiring, and working Nokia 5110 (PCD8544) live coordinate display sketch.'
 pubDate: '2025-05-25T21:28:32.000Z'
 heroImage: '/images/20250525-joystick/joystick.png'
 categories: ['ARDUINO']
@@ -8,13 +8,39 @@ tags: ['ARDUINO', 'Joystick', 'shield']
 author: '["robby.roboter"]'
 ---
 
-#### 🚀 Explore the Arduino Joystick Shield!
+The **Arduino Joystick Shield** is one of the fastest ways to turn an Arduino Uno into a handheld remote controller or test console. It combines a **2-axis analog thumbstick**, **six tactile push-buttons (`A`–`F`)**, a dedicated **Nokia 5110 (`PCD8544`) LCD header**, and sockets for **nRF24L01** wireless, **I²C**, and **UART** serial modules—all on a single plug-in shield.
 
-This versatile shield features a 2-axis joystick with a built-in push button, multiple tactile buttons (A–F), and headers for I2C, serial, and analog connections. It even includes a dedicated interface for a Nokia 5110 (PCD8544) LCD display and support for the nRF24L01 wireless module, making it perfect for creating remote controls, game controllers, and interactive projects.
+Watch the companion walkthrough on the site: [Arduino Joystick Shield v1.0 Video Review](/videos/FjimpLuksX4/).
 
-#### 👉 Whether you’re building a robot, wireless gamepad, or display interface, this shield is packed with possibilities.
+## Shield Pinout Mapping
 
-🎮 Watch the video for a full walkthrough and demo!
+The example sketch below maps every button, analog axis, and Nokia 5110 LCD signal directly to standard Arduino Uno pins:
+
+| Function | Arduino Pin | Notes |
+| :--- | :---: | :--- |
+| **Button A** | `D2` | Active-low with internal pull-up enabled |
+| **Button B** | `D3` | Active-low with internal pull-up enabled |
+| **Button C** | `D4` | Active-low with internal pull-up enabled |
+| **Button D** | `D5` | Active-low with internal pull-up enabled |
+| **Button E** | `D6` | Active-low with internal pull-up enabled |
+| **Button F** | `D7` | Active-low with internal pull-up enabled |
+| **Joystick X Axis** | `A0` | 10-bit ADC (`0`–`1023`, ~512 centered) |
+| **Joystick Y Axis** | `A1` | 10-bit ADC (`0`–`1023`, ~512 centered) |
+| **Nokia 5110 `CLK`** | `D9` | Software/bit-banged SPI clock |
+| **Nokia 5110 `DIN`** | `D10` | Serial data input |
+| **Nokia 5110 `DC`** | `D11` | Data / Command select |
+| **Nokia 5110 `RST`** | `D12` | Display reset |
+| **Nokia 5110 `CE`** | `D13` | Chip enable |
+
+## How the Code Works
+
+1. **Nokia 5110 (`PCD8544`) Initialization:** `Adafruit_PCD8544` drives the `84×48` monochrome LCD with contrast set to `63`. During `setup()`, `drawRoundRect()` draws three fixed boxes (`- X -`, `- Y -`, and `- BUTTONS -`) so the static borders never need to be redrawn inside `loop()`.
+2. **Internal Pull-Ups on Buttons `A`–`F`:** Each button pin (`D2`–`D7`) is configured as `INPUT` with `digitalWrite(pin, HIGH)` to enable the ATmega328P's internal pull-up resistor. When unpressed, `digitalRead()` returns `HIGH`; pressing a button pulls the pin to `GND` (`LOW`).
+3. **Partial Screen Redraws in `loop()`:** Every `200 ms`, the sketch clears only the interior regions (`fillRect(..., 0)`) of the `X`, `Y`, and `BUTTONS` boxes, reads `analogRead(A0)` and `analogRead(A1)`, updates the Nokia 5110 LCD, and mirrors all button and axis values to `Serial` at `57600` baud.
+
+> **Tip:** If your Nokia 5110 LCD looks too faint or completely dark, adjust `display.setContrast(63)` in `setup()` (values between `45` and `65` work well depending on the panel and supply voltage).
+
+## Complete Arduino Sketch
 
 ```c
 #include <Adafruit_GFX.h>

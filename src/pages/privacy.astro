@@ -1,0 +1,105 @@
+---
+import Base from '@layouts/Base.astro';
+
+const pageTitle = 'Privacy Policy — Robby roboter';
+const pageDescription =
+  'Privacy policy for begemotik.ee covering Google AdSense cookies, embedded YouTube videos, GitHub Giscus comments, and local browser storage.';
+const lastUpdated = '2027-01-02';
+---
+
+<Base
+  title={pageTitle}
+  meta_title={pageTitle}
+  description={pageDescription}
+  hideHero={true}
+  hideVideos={true}
+>
+  <article class="py-6 max-w-3xl mx-auto prose prose-zinc dark:prose-invert">
+    <div class="not-prose mb-8">
+      <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border border-emerald-500/20 mb-3">
+        Legal &amp; Privacy
+      </span>
+      <h1 class="text-3xl sm:text-4xl font-bold tracking-tight text-zinc-900 dark:text-white">
+        Privacy Policy
+      </h1>
+      <p class="mt-2 text-sm text-zinc-500 dark:text-zinc-400">
+        Last updated: {lastUpdated} · Applies to <code>https://begemotik.ee</code>
+      </p>
+    </div>
+
+    <h2>1. Overview</h2>
+    <p>
+      <strong>Robby roboter Blog</strong> (<code>begemotik.ee</code>) is a static technical website publishing
+      electronics tutorials, microcontroller guides, open-source engineering software, and browser-based hardware tools.
+      We do not require user accounts, sell personal data, or run our own tracking database.
+    </p>
+
+    <h2>2. Advertising &amp; Google AdSense</h2>
+    <p>
+      We use <strong>Google AdSense</strong> to display advertisements on this website. Third-party vendors,
+      including Google, use cookies or similar identifiers to serve ads based on a visitor&apos;s prior visits to
+      this site or other websites.
+    </p>
+    <ul>
+      <li>
+        Google&apos;s use of advertising cookies enables it and its partners to serve ads based on your visit to
+        <code>begemotik.ee</code> and/or other sites on the Internet.
+      </li>
+      <li>
+        You may opt out of personalized advertising at any time by visiting{' '}
+        <a href="https://adssettings.google.com/" target="_blank" rel="noopener noreferrer">
+          Google Ads Settings
+        </a>{' '}
+        or{' '}
+        <a href="https://www.aboutads.info/choices/" target="_blank" rel="noopener noreferrer">
+          aboutads.info
+        </a>.
+      </li>
+      <li>
+        For more information on how Google handles data in partner sites, see{' '}
+        <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener noreferrer">
+          How Google uses information from sites or apps that use our services
+        </a>.
+      </li>
+    </ul>
+
+    <h2>3. Embedded Content &amp; Third-Party Services</h2>
+    <ul>
+      <li>
+        <strong>YouTube Videos:</strong> Some articles and video pages embed videos from YouTube. Interacting with an
+        embedded player may allow YouTube/Google to set cookies and collect playback telemetry in accordance with
+        Google&apos;s Privacy Policy.
+      </li>
+      <li>
+        <strong>Giscus Comments (GitHub Discussions):</strong> Article comments are powered by{' '}
+        <a href="https://giscus.app/" target="_blank" rel="noopener noreferrer">
+          Giscus
+        </a>
+        , which uses GitHub Discussions. Posting a comment requires signing in with your GitHub account and is
+        governed by GitHub&apos;s Privacy Statement.
+      </li>
+      <li>
+        <strong>Google Fonts &amp; Hosting:</strong> Static assets are hosted on GitHub Pages, and typography may be
+        loaded from Google Fonts. Standard HTTP request metadata (such as IP address and user agent) may be processed
+        by the hosting provider for delivery and security.
+      </li>
+    </ul>
+
+    <h2>4. Local Storage &amp; Offline Cache</h2>
+    <p>
+      Interactive tools on this site (such as the OLED Simulator, LCD Character Generator, Label Generator, and
+      Si5351A Workbench) run entirely in your browser. Theme preference (light/dark mode) and offline Progressive Web
+      App (PWA) assets are stored locally on your device and are not transmitted to our servers.
+    </p>
+    <p>
+      For desktop and mobile applications distributed on this site, see also app-specific notices such as the{' '}
+      <a href="/software/circuitflow/privacy/">CircuitFlow Privacy Policy</a>.
+    </p>
+
+    <h2>5. Contact</h2>
+    <p>
+      If you have questions about this privacy policy or would like to get in touch regarding site content, please
+      reach out via the <a href="/contact/">Contact page</a>.
+    </p>
+  </article>
+</Base>

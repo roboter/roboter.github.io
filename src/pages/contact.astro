@@ -1,0 +1,125 @@
+---
+import Base from '@layouts/Base.astro';
+import social from '@config/social';
+import { Code2, Play, Send, MessageSquare, Cpu } from 'lucide-react';
+
+const pageTitle = 'Contact — Robby roboter';
+const pageDescription =
+  'Get in touch with Robby roboter regarding embedded electronics tutorials, open-source hardware projects, KiCad PCBs, or software tools.';
+---
+
+<Base
+  title={pageTitle}
+  meta_title={pageTitle}
+  description={pageDescription}
+  hideHero={true}
+  hideVideos={true}
+>
+  <div class="py-6 max-w-3xl mx-auto">
+    <div class="mb-8">
+      <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border border-emerald-500/20 mb-3">
+        Get in Touch
+      </span>
+      <h1 class="text-3xl sm:text-4xl font-bold tracking-tight text-zinc-900 dark:text-white">
+        Contact &amp; Project Inquiries
+      </h1>
+      <p class="mt-3 text-base text-zinc-600 dark:text-zinc-400 leading-relaxed">
+        Have a question about a microcontroller tutorial, KiCad schematic, firmware bug, or one of the desktop/web
+        tools on <code>begemotik.ee</code>? Reach out through any of the channels below.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-10">
+      <a
+        href="https://github.com/roboter/roboter.github.io/issues"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="rounded-2xl border border-zinc-200/80 dark:border-zinc-800/80 bg-white dark:bg-zinc-900/70 p-5 hover:border-emerald-500/50 transition-all shadow-sm flex items-start gap-3.5"
+      >
+        <div class="p-2.5 rounded-xl bg-zinc-100 dark:bg-zinc-800 text-zinc-800 dark:text-zinc-200 shrink-0">
+          <Code2 class="w-5 h-5" />
+        </div>
+        <div>
+          <h2 class="text-base font-semibold text-zinc-900 dark:text-white">GitHub Issues &amp; Code</h2>
+          <p class="mt-1 text-xs text-zinc-600 dark:text-zinc-400 leading-relaxed">
+            Report article typos, broken links, or tool bugs in the site repository, or browse hardware repos under{' '}
+            <code>github.com/roboter</code>.
+          </p>
+        </div>
+      </a>
+
+      <a
+        href="https://t.me/robby_roboter"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="rounded-2xl border border-zinc-200/80 dark:border-zinc-800/80 bg-white dark:bg-zinc-900/70 p-5 hover:border-emerald-500/50 transition-all shadow-sm flex items-start gap-3.5"
+      >
+        <div class="p-2.5 rounded-xl bg-sky-500/10 text-sky-600 dark:text-sky-400 shrink-0">
+          <Send class="w-5 h-5" />
+        </div>
+        <div>
+          <h2 class="text-base font-semibold text-zinc-900 dark:text-white">Telegram</h2>
+          <p class="mt-1 text-xs text-zinc-600 dark:text-zinc-400 leading-relaxed">
+            Direct message <code>@robby_roboter</code> for quick questions, hardware collaborations, or feedback.
+          </p>
+        </div>
+      </a>
+
+      <a
+        href="https://www.youtube.com/@robby.roboter"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="rounded-2xl border border-zinc-200/80 dark:border-zinc-800/80 bg-white dark:bg-zinc-900/70 p-5 hover:border-emerald-500/50 transition-all shadow-sm flex items-start gap-3.5"
+      >
+        <div class="p-2.5 rounded-xl bg-red-500/10 text-red-600 dark:text-red-400 shrink-0">
+          <Play class="w-5 h-5" />
+        </div>
+        <div>
+          <h2 class="text-base font-semibold text-zinc-900 dark:text-white">YouTube Channel</h2>
+          <p class="mt-1 text-xs text-zinc-600 dark:text-zinc-400 leading-relaxed">
+            Watch hardware build demos and leave comments or questions directly under the corresponding project video.
+          </p>
+        </div>
+      </a>
+
+      <a
+        href="https://github.com/roboter/roboter.github.io/discussions"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="rounded-2xl border border-zinc-200/80 dark:border-zinc-800/80 bg-white dark:bg-zinc-900/70 p-5 hover:border-emerald-500/50 transition-all shadow-sm flex items-start gap-3.5"
+      >
+        <div class="p-2.5 rounded-xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 shrink-0">
+          <MessageSquare class="w-5 h-5" />
+        </div>
+        <div>
+          <h2 class="text-base font-semibold text-zinc-900 dark:text-white">GitHub Discussions</h2>
+          <p class="mt-1 text-xs text-zinc-600 dark:text-zinc-400 leading-relaxed">
+            Discuss projects, share your own builds, or ask firmware questions (also powers article comments).
+          </p>
+        </div>
+      </a>
+    </div>
+
+    <div class="rounded-2xl border border-zinc-200/80 dark:border-zinc-800/80 bg-zinc-50/70 dark:bg-zinc-900/40 p-6">
+      <div class="flex items-center gap-2 text-sm font-semibold text-zinc-900 dark:text-white mb-2">
+        <Cpu class="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
+        <span>All Social Profiles</span>
+      </div>
+      <p class="text-xs text-zinc-600 dark:text-zinc-400 mb-4">
+        You can also connect on X, LinkedIn, Instagram, Twitch, or Discord:
+      </p>
+      <div class="flex flex-wrap items-center gap-4">
+        {social.networks.map((item) => (
+          <a
+            href={item.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={item.name}
+            title={item.name}
+            set:html={item.svg}
+          />
+        ))}
+      </div>
+    </div>
+  </div>
+</Base>

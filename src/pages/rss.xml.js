@@ -3,7 +3,7 @@ import { getCollection } from 'astro:content';
 import config from '@config/config.json';
 
 export async function GET(context) {
-  const posts = await getCollection('blog');
+  const posts = await getCollection('blog', ({ data }) => !data.draft);
   return rss({
     title: config.site.title,
     description: config.site.description,

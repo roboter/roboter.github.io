@@ -3,6 +3,7 @@ import Base from '@layouts/Base.astro';
 import config from '@config/config.json';
 import { tagToSlug } from '@utils/taxonomy';
 import { allVideos, getSimilarVideos, type YouTubeVideo } from '../../utils/videos';
+import { isThinVideo } from '../../utils/contentQuality.mjs';
 import { Play, ArrowLeft, Clock, Eye, Calendar, Sparkles, ExternalLink, Tag, Youtube } from 'lucide-react';
 
 export async function getStaticPaths() {
@@ -28,6 +29,7 @@ const pageDescription =
   `Watch ${video.title} directly on Robby roboter. Hands-on hardware tutorial and embedded engineering guide.`;
 const ogImage = `https://i.ytimg.com/vi/${video.videoId}/hqdefault.jpg`;
 const currentUrl = `https://begemotik.ee/videos/${video.videoId}/`;
+const thinVideo = isThinVideo(video);
 ---
 
 <Base
@@ -35,6 +37,8 @@ const currentUrl = `https://begemotik.ee/videos/${video.videoId}/`;
   meta_title={pageTitle}
   description={pageDescription}
   image={ogImage}
+  noindex={thinVideo}
+  noindexFollow={thinVideo}
   hideHero={true}
   hideVideos={true}
 >
